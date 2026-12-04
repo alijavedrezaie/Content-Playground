@@ -143,3 +143,14 @@ body>aside{position:relative;inset:auto;width:100%;height:auto;padding:20px 32px
 @media(max-width:480px){.cards{grid-template-columns:1fr}body>aside nav{gap:4px}body>aside nav button{font-size:11px;padding:9px 7px}.workspace{padding:18px}.heading{align-items:flex-start}h1{font-size:30px}.card .cardvisual{height:190px}}
 
 #accountBar .sticker{display:none}#accountBar .aside-bottom{margin:0}#accountBar .aside-bottom>p{display:none}.rich-wrap [hidden]{display:none}
+
+/* Compact cards: full descriptions are available in the editor only. */
+#content .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:16px;align-items:stretch}
+#content .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;height:auto;min-height:0}
+#content .card .cardvisual{height:140px;min-height:140px;max-height:140px}
+#content .card .cardbody{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+#content .card .cardbody h3{font:600 16px/1.4 'Space Grotesk',sans-serif;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-height:2.8em}
+#content .card .cardmeta{margin-top:auto;padding-top:6px;gap:8px;font-size:11px}
+#content .card .pill{font-size:10px;align-self:flex-start}
+#content .card .eyebrow{font-size:10px;letter-spacing:1px}
+#content .addcard{min-height:235px;padding:18px;gap:10px}
