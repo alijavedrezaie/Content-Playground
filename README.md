@@ -62,7 +62,7 @@ Run the local migration and mocked sync checks with `node tests/cloud-data.test.
 
 ## Designed slide exports
 
-Export plan uses the approved cream-and-pastel landscape playbook layout. Preview / Save as PDF opens a separate read-only preview with cover, monthly overview, production notes, content briefs, full scripts/captions, shot sequences, shot details, references, and adjustment comments. Only the selected client and month are exported. Long text continues onto extra slides; rich text is sanitized and emphasis/color are retained.
+Export plan uses the approved cream-and-pastel landscape playbook layout. Preview / Save as PDF opens a separate read-only preview with cover, monthly overview, production notes, content briefs, full scripts/captions, shot sequences, shot details, references, and adjustment comments. Only the selected client and month are exported. Each content card is arranged on one compact landscape slide with its script, shots, references and comments. Text size adapts within a readable range; continuation slides are added only when the measured content still overflows. Rich text is sanitized and emphasis/color are retained.
 
 Use Print / Save as PDF in the preview. Print CSS sets a 16:9 page; disable browser headers/footers and enable background graphics. Download slides (.html) saves the same design for reopening or sharing. This replaces the previous HTML-based Word download. Reference images remain remote unless originally uploaded as embedded data, so network access may be required. Exports do not change planner state or cloud records.
 
