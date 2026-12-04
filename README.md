@@ -73,3 +73,11 @@ The renderer is in `src/export.js`; `scripts/build.py` copies it to `dist/` and 
 Choose Edit slides in the export preview or downloaded HTML file. Select text, a card, an image or a cover illustration element. The inspector supports text and emphasis, font/size/alignment, fill/background/border, opacity, corner radius, size, movement, rotation and scale. Use Drag mode to reposition and the blue corner to resize. Add text, shapes or uploaded images, replace an image, select a container, duplicate, delete, bring forward, undo or redo.
 
 Save editable slides downloads an HTML copy containing the current design and the editor itself. Reopening that file preserves the edited layout without running automatic fitting again. Print / Save as PDF keeps the edited appearance; the PDF is a finished print copy. Export edits never update the original planner or account records. Remote reference images still need a connection unless replaced with an uploaded image.
+
+## Rescheduling content
+
+Move content in the Monthly planner, Storyboard or Shoot day toolbar opens a checklist for the current client and month. Select some or all cards, choose a destination month, and move them without duplication. Existing publish dates shift to the new month by default while keeping the day; a shorter month uses its last day, and unscheduled content stays unscheduled. You can keep existing publish dates or set one publish date for the selected cards. Existing destination cards are retained. Scripts, shots, images and comments remain on their original card IDs.
+
+The planner switches to the destination after a successful move. Undo move restores the previous month/dates while the current workspace and records still match. The operation uses the existing browser/account save path; cloud moves follow the normal revision-checked sync behavior. Individual editors also include a Planning month field. Shared shoot-day settings are separate from the cards and are not automatically moved.
+
+Run `node tests/content-moves.test.cjs` for date edge cases and client/month scoping.

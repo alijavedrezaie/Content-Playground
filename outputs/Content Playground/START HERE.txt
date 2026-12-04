@@ -14,3 +14,6 @@ The planner works locally. Google Fonts requires an internet connection; system 
 
 EDIT YOUR EXPORT
 Use Edit slides in the export preview to change text, images, colors, typography and layout. Select an element, then use the inspector, Drag mode or the blue resize corner. Save editable slides downloads an HTML copy you can reopen and continue editing. Save that copy before closing. PDF captures the final appearance. These adjustments apply to the exported copy only, not the planner.
+
+MOVE CONTENT TO ANOTHER MONTH
+Select the client and original month, then click Move content. Select some or all cards, choose the destination month and move. Existing publish dates follow the new month by default, or you can set one date for all selected cards. Existing destination content is kept. Use Undo move to reverse the move in the current workspace. Individual content editors also have a Planning month field. Exports follow the selected month automatically.
