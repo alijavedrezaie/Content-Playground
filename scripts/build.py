@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import shutil
+import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
@@ -20,6 +21,7 @@ def main():
         shutil.copyfile(SOURCE / name, DIST / name)
 
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
+    html = re.sub(r'(style\.css|app\.js|cloud-config\.js|cloud\.js)\?v=[^"\s]+', r'\1', html)
     html = html.replace(
         '<link rel="stylesheet" href="style.css">',
         "<style>" + (SOURCE / "style.css").read_text(encoding="utf-8") + "</style>",
