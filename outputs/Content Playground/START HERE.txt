@@ -6,7 +6,7 @@ The first month contains 12 editable starter ideas, inspired by your restaurant 
 
 Click any card to edit its brief, image reference, script, props and shot list. Inspiration library keeps links and uploaded screenshots. Shoot day groups the shots by location. Clients & templates lets you add clients and customize monthly content counts.
 
-Export plan offers browser Print / Save as PDF and an editable Word-compatible .doc download. The Word export is HTML-based, not .docx; Word may show a format notice when opening it.
+Export plan opens a designed horizontal content playbook with a cover, overview grid, scripts, shot lists, references and comments. Preview / Save as PDF opens the slides in a new tab; use its Print / Save as PDF button, turn off browser headers and footers, and enable background graphics. Download slides saves a self-contained HTML playbook with the same design. Long content continues onto additional slides. Remote reference images need an internet connection. The export includes the selected client and month.
 
 Data lives in this browser on this device. Clearing browser data can remove plans. Use Backup regularly. Restore replaces the studio with the selected backup.
 
