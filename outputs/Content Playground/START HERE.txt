@@ -11,3 +11,6 @@ Export plan opens a designed horizontal content playbook with a cover, overview 
 Data lives in this browser on this device. Clearing browser data can remove plans. Use Backup regularly. Restore replaces the studio with the selected backup.
 
 The planner works locally. Google Fonts requires an internet connection; system fonts are used offline. Reference links open the original sites. No social account connection, automated research, or publishing is included.
+
+EDIT YOUR EXPORT
+Use Edit slides in the export preview to change text, images, colors, typography and layout. Select an element, then use the inspector, Drag mode or the blue resize corner. Save editable slides downloads an HTML copy you can reopen and continue editing. Save that copy before closing. PDF captures the final appearance. These adjustments apply to the exported copy only, not the planner.

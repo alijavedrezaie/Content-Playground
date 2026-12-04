@@ -67,3 +67,9 @@ Export plan uses the approved cream-and-pastel landscape playbook layout. Previe
 Use Print / Save as PDF in the preview. Print CSS sets a 16:9 page; disable browser headers/footers and enable background graphics. Download slides (.html) saves the same design for reopening or sharing. This replaces the previous HTML-based Word download. Reference images remain remote unless originally uploaded as embedded data, so network access may be required. Exports do not change planner state or cloud records.
 
 The renderer is in `src/export.js`; `scripts/build.py` copies it to `dist/` and embeds it in the standalone app.
+
+### Editing exported slides
+
+Choose Edit slides in the export preview or downloaded HTML file. Select text, a card, an image or a cover illustration element. The inspector supports text and emphasis, font/size/alignment, fill/background/border, opacity, corner radius, size, movement, rotation and scale. Use Drag mode to reposition and the blue corner to resize. Add text, shapes or uploaded images, replace an image, select a container, duplicate, delete, bring forward, undo or redo.
+
+Save editable slides downloads an HTML copy containing the current design and the editor itself. Reopening that file preserves the edited layout without running automatic fitting again. Print / Save as PDF keeps the edited appearance; the PDF is a finished print copy. Export edits never update the original planner or account records. Remote reference images still need a connection unless replaced with an uploaded image.
