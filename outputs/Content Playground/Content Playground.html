@@ -577,7 +577,7 @@ function openMoveContents(){
    const ids=[...dialog.querySelectorAll('[name=contentId]:checked')].map(b=>b.value);if(!ids.length)throw Error('Select at least one card.');
    const changes=planContentMove(state.items,clientId,month,ids,$('#moveMonth').value,{shiftDates:$('#moveShiftDates').checked,date:$('#moveDate').value});if(!changes.length)throw Error('Choose a different month or a new publish date.');
    changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.month;item.date=change.date});month=$('#moveMonth').value;
-   if(!save()){changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.beforeMonth;item.date=change.beforeDate});month=originalMonth;throw Error('Could not save the move. Your original content is unchanged. Download a backup and try again.')}
+   if(!save()){changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.beforeMonth;item.date=change.beforeDate});month=originalMonth;state.selectedMonth=originalMonth;throw Error('Could not save the move. Your original content is unchanged. Download a backup and try again.')}
    lastContentMove={changes,state,key:originalKey,clientId,sourceMonth:originalMonth};filter='All';dialog.close();render();toast(changes.length+' content cards moved.');
   }catch(error){$('#moveError').textContent=error.message}
  };
@@ -587,7 +587,7 @@ function undoContentMove(){
  const move=lastContentMove;if(!move||move.state!==state||move.key!==(window.PlannerCloud?.storageKey()||null))return;
  const valid=move.changes.every(change=>{const item=state.items.find(i=>i.id===change.id);return item&&item.month===change.month&&(item.date||'')===change.date});if(!valid){toast('Some dates changed after this move. Move those cards again to adjust them.');return}
  move.changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.beforeMonth;item.date=change.beforeDate});const currentMonth=month;month=move.sourceMonth;
- if(!save()){move.changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.month;item.date=change.date});month=currentMonth;toast('Could not save the undo. Try again.');return}
+ if(!save()){move.changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.month;item.date=change.date});month=currentMonth;state.selectedMonth=currentMonth;toast('Could not save the undo. Try again.');return}
  lastContentMove=null;render();toast('Content move undone.');
 }
 </script><script>/* Account access and revision-checked cloud sync. No passwords enter planner state. */
