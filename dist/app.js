@@ -256,7 +256,7 @@ function undoContentMove(){
 (()=>{
  const toggle=$('#navToggle'),nav=$('#primaryNavigation'),bar=toggle.closest('aside'),compact=window.matchMedia('(max-width: 1024px)');
  const isOpen=()=>bar.classList.contains('nav-open');
- const setOpen=open=>{const expanded=compact.matches&&open;bar.classList.toggle('nav-open',expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Close navigation menu':'Open navigation menu');$('#navToggleIcon').textContent=expanded?'×':'☰';nav.setAttribute('aria-hidden',String(compact.matches&&!expanded));};
+ const setOpen=open=>{const expanded=compact.matches&&open;bar.classList.toggle('nav-open',expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Close navigation menu':'Open navigation menu');$('#navToggleIcon').textContent=expanded?'×':'☰';nav.setAttribute('aria-hidden',String(compact.matches&&!expanded));nav.inert=compact.matches&&!expanded;};
  toggle.onclick=()=>setOpen(!isOpen());
  nav.addEventListener('click',event=>{if(!event.target.closest('button')||!compact.matches)return;setOpen(false);const profileOpen=!!$('#accountBar')&&!$('#accountBar').hidden;const target=profileOpen?$('#accountBar'):$('#pageTitle');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&compact.matches&&isOpen()){setOpen(false);toggle.focus()}});
