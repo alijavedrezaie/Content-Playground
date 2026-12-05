@@ -392,7 +392,7 @@ window.PlannerProfile=(()=>{
   const fill=(form,values)=>Object.entries(values).forEach(([name,value])=>{if(form.elements.namedItem(name))form.elements.namedItem(name).value=value});
   const date=value=>{if(!value)return '—';const parsed=new Date(value);return Number.isFinite(parsed.getTime())?parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—'};
   function receive(next){
-   const changed=account?.id!==next?.id;account=next;
+   const previousEmail=account?.email,previousPending=account?.pendingEmail,changed=account?.id!==next?.id;account=next;
    if(changed){personalDirty=false;preferencesDirty=false;emailDirty=false;busy=false;details.reset();preferences.reset();emailForm.reset();passwordForm.reset();host.querySelectorAll('[role=status]').forEach(node=>node.textContent='')}
    const profile=normalize(account?.profile||{}),name=profile.displayName||account?.email?.split('@')[0]||'Your profile';
    $('profileDisplayName').textContent=name;$('profileSummaryEmail').textContent=account?.email||'Sign in to manage your account';$('profileCurrentEmail').value=account?.email||'';
@@ -400,7 +400,7 @@ window.PlannerProfile=(()=>{
    $('profileVerified').textContent=account?.emailConfirmed?'Email verified':'Email not verified';$('profileVerified').classList.toggle('verified',!!account?.emailConfirmed);
    $('profileMemberSince').textContent=date(account?.createdAt);$('profileLastSignIn').textContent=date(account?.lastSignInAt);$('profileWorkspaceCount').textContent=account?String(account.workspaceCount||0):'—';
    if(!personalDirty)fill(details,profile);if(!preferencesDirty)fill(preferences,profile.preferences);
-   if(!emailDirty){emailForm.elements.email.value='';if(account?.pendingEmail)message('profileEmailMessage','Pending change to '+account.pendingEmail+'. Check your inbox to confirm it.')}
+   if(!emailDirty){emailForm.elements.email.value='';if(account?.pendingEmail)message('profileEmailMessage','Pending change to '+account.pendingEmail+'. Check your inbox to confirm it.');else if(!changed&&(previousPending||previousEmail!==account?.email))message('profileEmailMessage',previousEmail!==account?.email?'Email address updated.':'No email change is pending.')}
    const signature=JSON.stringify(profile.preferences);if(signature!==lastPreferences||changed){lastPreferences=signature;if(typeof applyAccountPreferences==='function')applyAccountPreferences(profile.preferences,changed&&!!account)}
    setBusy(busy);
   }
