@@ -1,0 +1,8 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context=vm.createContext({window:{}});vm.runInContext(fs.readFileSync('src/profile.js','utf8'),context);
+const normalize=value=>JSON.parse(JSON.stringify(context.window.PlannerProfile.normalize(value)));
+const empty=normalize();assert.equal(empty.displayName,'');assert.equal(empty.phone,'');assert.deepEqual(empty.preferences,{landing:'board',textSize:'normal',dateFormat:'readable',motion:'system'});
+const input={displayName:'  Jamie Rivera  ',phone:'+44 20 5555 0123',bio:'Creative producer',avatarColor:'#eFA3b6',preferences:{landing:'storyboard',textSize:'larger',dateFormat:'iso',motion:'reduce'},is_admin:true,other_user_id:'someone-else'},before=JSON.stringify(input),profile=normalize(input);assert.equal(profile.displayName,'Jamie Rivera');assert.equal(profile.phone,input.phone);assert.equal(profile.preferences.landing,'storyboard');assert.equal(profile.preferences.motion,'reduce');assert.equal(profile.avatarColor,'#eFA3b6');assert.equal('is_admin' in profile,false);assert.equal('other_user_id' in profile,false);assert.equal(JSON.stringify(input),before);
+const invalid=normalize({avatarColor:'red;display:none',preferences:{landing:'admin',textSize:'huge',dateFormat:'unsafe',motion:'force'}});assert.equal(invalid.avatarColor,'#8aae9d');assert.deepEqual(invalid.preferences,empty.preferences);
+const unicode=normalize({displayName:'🎬'.repeat(90),phone:'x'.repeat(100)});assert.equal(Array.from(unicode.displayName).length,80);assert.equal(unicode.phone.length,40);
+console.log('PASS: profile fields and valid preferences are retained, defaults and length limits are enforced, Unicode is preserved, and unrelated identity/privilege fields are excluded.');

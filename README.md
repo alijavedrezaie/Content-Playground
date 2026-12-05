@@ -81,3 +81,13 @@ Move content in the Monthly planner, Storyboard or Shoot day toolbar opens a che
 The planner switches to the destination after a successful move. Undo move restores the previous month/dates while the current workspace and records still match. The operation uses the existing browser/account save path; cloud moves follow the normal revision-checked sync behavior. Individual editors also include a Planning month field. Shared shoot-day settings are separate from the cards and are not automatically moved.
 
 Run `node tests/content-moves.test.cjs` for date edge cases and client/month scoping.
+
+## Profile & settings
+
+Profile is a full account page for every signed-in user. Personal details include display name, company, role, city/region, contact phone, website, bio and initials color. Account membership/verification dates come from the signed-in account. Preferences include a default landing page, standard/larger interface text, readable/ISO content dates and a reduced-motion setting. Workspace/team access, sync, logout and content backups remain available on this page.
+
+Personal details/preferences are stored in the authenticated user’s `planner_profile` metadata through `auth.updateUser`, outside planner documents and exports. They do not determine authorization. No additional public profile table or database permissions are introduced. Contact phone is an optional profile field and is not a verified phone sign-in credential. Profile UI clears when the account changes, and late updates from another account are ignored.
+
+Email changes follow the Auth service’s confirmation flow. Password changes verify the current password before updating it; password fields are cleared after the request and never enter planner state. Password-reset emails use the configured account redirect. These actions run only when the user submits the corresponding form.
+
+Run `node tests/profile-preferences.test.cjs` for profile normalization and preference defaults. Browser checks use mocked Auth responses for saving, errors, account switching, and email/password actions; they do not modify real accounts or verify real email delivery.

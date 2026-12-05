@@ -17,3 +17,6 @@ Use Edit slides in the export preview to change text, images, colors, typography
 
 MOVE CONTENT TO ANOTHER MONTH
 Select the client and original month, then click Move content. Select some or all cards, choose the destination month and move. Existing publish dates follow the new month by default, or you can set one date for all selected cards. Existing destination content is kept. Use Undo move to reverse the move in the current workspace. Individual content editors also have a Planning month field. Exports follow the selected month automatically.
+
+PROFILE & SETTINGS
+Open Profile to edit your personal details and optional contact phone, manage your sign-in email and password, and save display preferences. Profile details belong to your own account and are kept separate from shared content plans. Email changes may require inbox confirmation. Contact phone is not a verified sign-in number. The page also contains workspace selection, team management, sync, logout and backups.
