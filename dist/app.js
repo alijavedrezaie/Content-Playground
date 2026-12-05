@@ -251,3 +251,15 @@ function undoContentMove(){
  if(!save()){move.changes.forEach(change=>{const item=state.items.find(i=>i.id===change.id);item.month=change.month;item.date=change.date});month=currentMonth;state.selectedMonth=currentMonth;toast('Could not save the undo. Try again.');return}
  lastContentMove=null;render();toast('Content move undone.');
 }
+
+// Compact navigation on phones and tablets; desktop navigation stays visible.
+(()=>{
+ const toggle=$('#navToggle'),nav=$('#primaryNavigation'),bar=toggle.closest('aside'),compact=window.matchMedia('(max-width: 1024px)');
+ const isOpen=()=>bar.classList.contains('nav-open');
+ const setOpen=open=>{const expanded=compact.matches&&open;bar.classList.toggle('nav-open',expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Close navigation menu':'Open navigation menu');$('#navToggleIcon').textContent=expanded?'×':'☰';nav.setAttribute('aria-hidden',String(compact.matches&&!expanded));};
+ toggle.onclick=()=>setOpen(!isOpen());
+ nav.addEventListener('click',event=>{if(!event.target.closest('button')||!compact.matches)return;setOpen(false);const profileOpen=!!$('#accountBar')&&!$('#accountBar').hidden;const target=profileOpen?$('#accountBar'):$('#pageTitle');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&compact.matches&&isOpen()){setOpen(false);toggle.focus()}});
+ document.addEventListener('pointerdown',event=>{if(compact.matches&&isOpen()&&!bar.contains(event.target)){const restore=nav.contains(document.activeElement);setOpen(false);if(restore)toggle.focus()}});
+ const reset=()=>{setOpen(false);if(compact.matches&&nav.contains(document.activeElement))toggle.focus()};let viewportWidth=window.innerWidth;compact.addEventListener('change',reset);window.addEventListener('resize',()=>{if(window.innerWidth!==viewportWidth){viewportWidth=window.innerWidth;reset()}});setOpen(false);
+})();
