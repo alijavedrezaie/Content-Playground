@@ -502,3 +502,12 @@ button>.ic:first-child,a>.ic:first-child{margin-right:.4em}button>.ic:last-child
 @media(max-width:560px){.profile-photo-row{align-items:flex-start}.profile-photo-row .profile-avatar{width:56px;height:56px;font-size:19px}}
 .profile-summary>.profile-avatar-button{margin:0!important;width:auto!important;align-self:center}
 @media(max-width:1024px){html.drawer-open #navToggle{opacity:0;pointer-events:none}#navToggle{transition:opacity .3s ease}}
+.ic-eye{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3C/svg%3E")}
+.ic-eye-off{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20%22/%3E%3C/svg%3E")}
+/* Show / hide password */
+.pw-wrap{position:relative;display:block}
+.pw-wrap>input{width:100%;padding-right:52px!important}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:transparent;color:#6f665a;font-size:18px;cursor:pointer}
+.pw-toggle:hover{background:#f3ecdf;color:#1F1B16}
+.pw-toggle:active:not(:disabled){transform:translateY(-50%) scale(.94)}
+.pw-toggle .ic{margin:0!important}
