@@ -130,3 +130,13 @@ Profile → Plan & billing shows the account's plan and opens Stripe Checkout or
 ## Clock in / clock out
 
 `src/clock.js` adds a Clock in button next to the brand and month pickers. Pick Planning, Shooting or Editing; the timer keeps running across pages, reloads and devices (it is saved in the workspace as `state.time`). Clocking out records an entry for that brand and month. The time-log button shows totals by type, lets you delete entries and exports a CSV. Shoot mode has a one-tap "Clock in for this shoot".
+
+## Live collaboration
+
+Team workspaces update live. When a teammate saves, everyone else's planner refreshes within about a second,
+with a short note such as "Sam moved “Owner story” to Ready". Edits merge per card and per field, so two
+people working on different cards never conflict; if both change the same field, the latest save wins.
+Avatars next to Create content show who's here, and a card shows "Name is editing" while someone has it open.
+
+One-time setup: run `supabase/realtime.sql` in the Supabase SQL Editor. It only lets members of a workspace
+join that workspace's private live channel. Without it the app still works and checks for updates every 30 seconds.
