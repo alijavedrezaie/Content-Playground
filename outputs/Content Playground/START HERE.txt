@@ -1,4 +1,4 @@
-CONTENT PLAYGROUND
+SYMPLESHOT (formerly Content Playground)
 
 Open Content Playground.html in your browser. Keep the file in one location and use the same browser so your locally saved plans remain accessible.
 

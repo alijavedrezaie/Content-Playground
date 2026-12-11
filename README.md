@@ -1,4 +1,10 @@
-# Content Playground
+# Sympleshot
+
+Formerly Content Playground. The app is branded Sympleshot (plan the month, shoot it in a day); file names, storage keys and the GitHub Pages address keep the original Content Playground names so existing plans, backups and sign-in links keep working.
+
+## Brand
+
+Brand colors and fonts follow the Sympleshot brand guide v1.0: ink #1F1B16, cream #FFF8EC, record red #FF4D2E (one main action per screen), golden hour #FFC23D, sage #8FB996; Bricolage Grotesque for headings and Inter for body text. The logo, reversed logo and favicon are embedded as SVG in `src/index.html` and `src/cloud.js`; brand overrides live at the end of `src/style.css`.
 
 A browser-based content planning studio. No package installation is required.
 
