@@ -565,3 +565,28 @@ body[data-view=shoot] #newMonth,body[data-view=shoot] #repeatMonth,body[data-vie
 .clock-list{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.clock-list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.clock-list li>span:first-child{flex:1;display:grid}.clock-list small{color:#626657}.clock-list button{border:0;opacity:.5;padding:2px 8px}
 .sm-clock{margin-top:10px;border-radius:999px;padding:8px 14px;font-size:14px}.sm-clock.on{background:#1F1B16;color:#FFF8EC}.sm-clock b{margin-left:6px;opacity:.75}
 @media(max-width:700px){.clock-chip{width:100%}.clock-chip .clock-in,.clock-chip .clock-run{flex:1;justify-content:center}}
+/* Shoot day on phones */
+@media(max-width:700px){
+.shoot-controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.shoot-controls label{min-width:0;flex:none!important}
+.shoot-controls label:first-child,.shoot-controls label:last-child{grid-column:1/-1}
+.shoot-controls input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:48px;text-align:left}
+.shoot-controls input::-webkit-date-and-time-value{text-align:left}
+.shotrow-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.shotrow-wrap .shotrow{grid-column:1/-1;border-bottom:0!important;padding-bottom:0}
+.shotrow-wrap .sd-setloc{width:100%;min-height:42px;font-size:16px}
+.shotrow-wrap .sd-open{grid-column:2;justify-self:end}
+.shotrow small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shoot-block h3{font-size:20px}
+}
+@media(max-width:700px){
+.sd-top{gap:12px;margin-top:4px}
+.sd-top .workflow-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.sd-top .workflow-actions .rec-button{grid-column:1/-1;justify-content:center;min-height:50px}
+.sd-top .workflow-actions button{justify-content:center;width:100%;font-size:14px;padding:10px 8px}
+}
+@media(max-width:700px){
+.shotrow-wrap .shotrow{grid-column:1;grid-row:1}
+.shotrow-wrap .sd-open{grid-column:2;grid-row:1;align-self:start;margin-top:6px}
+.shotrow-wrap .sd-setloc{grid-column:1/-1;grid-row:2}
+}
