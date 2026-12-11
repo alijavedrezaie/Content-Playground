@@ -20,7 +20,7 @@ function template(demo=false){if(items().length){toast('This month already has c
 if(!accountsEnabled&&!localStorage.getItem('content-playground-v1'))template(true);
 // Browser Back/Forward move between app pages (Planner, Shoot day, ...), each with its own #hash.
 const VIEW_HASH={board:'planner',shoot:'shoot-day',ideas:'inspiration',clients:'brands'};let histView=null,histPopping=false;
-function syncViewHistory(){if(histPopping||!VIEW_HASH[view])return;const cur=location.hash.slice(1),ours=!cur||Object.values(VIEW_HASH).includes(cur);if(!ours)return;
+function syncViewHistory(){if(histPopping||!VIEW_HASH[view])return;const cur=location.hash.slice(1),ours=!/access_token|refresh_token|type=|error/.test(cur);if(!ours)return;
  if(histView===null){const want=Object.keys(VIEW_HASH).find(k=>VIEW_HASH[k]===cur);histView=view;history.replaceState({...(history.state||{}),sympleView:view},'','#'+VIEW_HASH[view]);if(want&&want!==view){view=want;render()}return}
  if(histView!==view){history.pushState({sympleView:view},'','#'+VIEW_HASH[view]);histView=view}}
 window.addEventListener('popstate',e=>{const v=e.state?.sympleView||Object.keys(VIEW_HASH).find(k=>VIEW_HASH[k]===location.hash.slice(1));if(!v||!VIEW_HASH[v])return;document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(typeof closeProfile==='function')closeProfile();histPopping=true;try{view=v;histView=v;render()}finally{histPopping=false}});
