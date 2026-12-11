@@ -97,3 +97,16 @@ Personal details/preferences are stored in the authenticated user’s `planner_p
 Email changes follow the Auth service’s confirmation flow. Password changes verify the current password before updating it; password fields are cleared after the request and never enter planner state. Password-reset emails use the configured account redirect. These actions run only when the user submits the corresponding form.
 
 Run `node tests/profile-preferences.test.cjs` for profile normalization and preference defaults. Browser checks use mocked Auth responses for saving, errors, account switching, and email/password actions; they do not modify real accounts or verify real email delivery.
+
+## Shoot-day workflow (Dec 2026)
+
+`src/workflow.js` adds the shoot-day tools from the business plan. It loads after `app.js`, shares its state and save path, and keeps the same data format, so backups and cloud saves are unchanged.
+
+- **Shoot mode:** Shoot day → Start shoot mode opens a phone-sized checklist. Group shots by location, setup (location, time of day, lighting) or outfit; tap a shot to mark it captured, add a set note, hide captured shots, and see time left to the wrap time.
+- **Client prep brief:** a printable one-page brief with date, call and wrap time, time blocks, outfits, props, people and lines to say. It opens in a new tab (or downloads if pop-ups are blocked).
+- **Post-shoot handoff:** cards whose shots are all captured can be marked Shot (ready to edit), and the month exports as a CSV with dates, captions, hooks, statuses and set notes for scheduler bulk uploads. Cells starting with = + - @ are neutralised.
+- **Repeat last month:** copies the brand's most recent earlier month into the current month with new ids, the same day of month, progress reset to Idea, shots unticked and comments left behind. Existing cards are kept.
+- **Brand deals:** content briefs have an optional Brand partner and Deliverable due date; open deliverables show on the monthly planner and on the card.
+- Workspaces are called **brands** in the interface (a creator has one brand; a freelancer has one per client). Stored field names such as `clientId` are unchanged.
+
+Run `node tests/workflow.test.cjs` for these helpers.
