@@ -737,3 +737,9 @@ html.cloud-resuming #accountGate>*{visibility:hidden}
 html.cloud-resuming #accountGate::after{content:'';position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid rgba(31,27,22,.15);border-top-color:#E85D3F;animation:resumeSpin .8s linear infinite}
 @keyframes resumeSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){html.cloud-resuming #accountGate::after{animation:none}}
+
+/* Smooth crossfade between the landing page and the app (Back/Forward included) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .28s ease-in both}::view-transition-new(root){animation:vtIn .38s ease-out both}
+@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
