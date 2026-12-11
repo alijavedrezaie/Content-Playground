@@ -7,7 +7,7 @@
 // "Verify JWT" must be OFF for this function: Stripe signs its calls instead.
 
 const STRIPE_API = 'https://api.stripe.com/v1';
-const STRIPE_VERSION = '2024-06-20';
+const STRIPE_VERSION = '2025-03-31.basil'; // Managed Payments needs this version or newer
 const TOLERANCE_SECONDS = 300;
 const ACTIVE = ['active', 'trialing', 'past_due'];
 const STATUSES = ['active', 'trialing', 'past_due', 'unpaid', 'canceled', 'incomplete', 'incomplete_expired', 'paused'];
@@ -70,6 +70,9 @@ async function recordSubscription(subscriptionId, fallbackUserId) {
   const info = planFrom(subscription);
   const status = STATUSES.includes(subscription.status) ? subscription.status : 'none';
   const paid = ACTIVE.includes(status) && info;
+  // Since API version 2025-03-31 the renewal date lives on the subscription item.
+  const item = subscription.items && subscription.items.data && subscription.items.data[0] || {};
+  const periodEnd = item.current_period_end || subscription.current_period_end;
   await table('POST', '?on_conflict=user_id', {
     user_id: userId,
     stripe_customer_id: customer || null,
@@ -77,7 +80,7 @@ async function recordSubscription(subscriptionId, fallbackUserId) {
     plan: paid ? info.plan : 'free',
     billing_interval: paid ? info.interval : null,
     status,
-    current_period_end: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null,
+    current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
     cancel_at_period_end: !!subscription.cancel_at_period_end,
     updated_at: new Date().toISOString(),
   });

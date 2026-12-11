@@ -9,7 +9,7 @@
 // itself, so "Verify JWT" can be turned off for this function.
 
 const STRIPE_API = 'https://api.stripe.com/v1';
-const STRIPE_VERSION = '2024-06-20';
+const STRIPE_VERSION = '2025-03-31.basil'; // Managed Payments needs this version or newer
 const ALLOWED_ORIGINS = ['https://sympleshot.com', 'https://www.sympleshot.com', 'https://alijavedrezaie.github.io', 'http://localhost:8766', 'http://localhost:8767', 'http://127.0.0.1:8767'];
 const PLANS = {
   solo: { name: 'Sympleshot Solo', month: 900, year: 7900 },
