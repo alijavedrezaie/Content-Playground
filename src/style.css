@@ -303,3 +303,28 @@ dialog.shoot-mode{width:560px;padding:0;background:var(--paper)}
 .signoff-error{color:#b3260f;min-height:1em}
 .signoff-actions{display:flex;gap:8px;flex-wrap:wrap}
 .rec-cta{background:var(--red);border-color:var(--red);color:#fff;border-radius:999px}.rec-cta:hover{background:#e8401f}.rec-cta:disabled{opacity:.5}
+/* Brand login */
+.account-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0;max-width:1000px;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #1f1b161a;background:#fff}
+.account-wrap .account-card{border:0;border-radius:0;box-shadow:none;max-width:none;margin:0;padding:48px 52px}
+.account-aside{background:var(--ink);color:var(--paper);padding:44px 40px;display:flex;flex-direction:column;gap:26px;position:relative;overflow:hidden}
+.account-aside .brand-logo{height:30px;width:auto;align-self:flex-start}
+.account-kicker{font:800 44px/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:18px 0 0}.account-kicker span{color:var(--gold)}
+.account-aside ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:16px;line-height:1.5;color:#e9e0cf}.account-aside li b{color:#fff}
+.account-aside li{padding-left:22px;position:relative}.account-aside li:before{content:'';position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--red)}.account-aside li:nth-child(2):before{background:var(--gold)}.account-aside li:nth-child(3):before{background:var(--sage)}
+.account-dots{margin-top:auto;display:flex;gap:8px}.account-dots i{width:44px;height:8px;border-radius:99px;background:var(--red)}.account-dots i:nth-child(2){background:var(--gold)}.account-dots i:nth-child(3){background:var(--sage)}
+#accountSubmit.rec-cta{background:var(--red);border-color:var(--red);color:#fff;border-radius:999px;padding:14px 22px;font-weight:600}
+#accountSubmit.rec-cta:hover{background:#e8401f}
+.account-card .filters button.selected{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:860px){.account-wrap{grid-template-columns:1fr;max-width:560px}.account-aside{padding:26px 25px;gap:14px}.account-aside ul,.account-dots{display:none}.account-kicker{font-size:30px;margin:6px 0 0}}
+.account-wrap .account-card>.brand{display:none}
+/* Needs you today */
+.today{margin:0 0 22px}.today h3{font:800 22px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.today-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.today-tile{display:grid;gap:4px;align-content:start;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.today-tile:hover{box-shadow:0 6px 18px #1f1b1612;transform:translateY(-1px)}
+.today-tile .eyebrow{font-size:11px;letter-spacing:.08em;color:#6f665a;margin:0}
+.today-tile b{font:600 17px/1.3 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+.today-tile span:last-child{font-size:14px;color:#4a4339;overflow-wrap:anywhere}
+.today-tile.shoot{border-left-color:var(--red)}.today-tile.change{border-left-color:var(--gold)}.today-tile.due{border-left-color:var(--sage)}.today-tile.due.late{border-left-color:#b3260f}.today-tile.wait{border-left-color:#c9bfae}
+.signoff-done{margin-top:10px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);padding:7px 14px;font-weight:600;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.today-tile:hover{transform:none}}

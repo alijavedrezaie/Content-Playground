@@ -114,3 +114,7 @@ Run `node tests/workflow.test.cjs` for these helpers.
 ## Client sign-off links (Dec 2026)
 
 On the planner, **✓ Client sign-off** creates a link for the selected brand and month. The client opens `approve.html` on any phone, no account, and answers Approve / Change / Skip with a comment per idea. Answers appear as tags on cards, a note at the top of the editor, and a summary in the sign-off dialog; skipped ideas drop out of shoot mode. Needs `supabase/signoff.sql` (see `supabase/SETUP.md`). Only shown when accounts are configured.
+
+## Needs you today and brand polish (Dec 2026)
+
+The planner opens with a **Needs you today** strip across all brands: next shoot day, client change requests (mark them done from the card editor), brand-deal deliverables due within 7 days, and sign-off links with no answers after 2 days. Tiles jump to the right brand and month. Logic lives in `src/today.js` (tested by `tests/today.test.cjs`). The login screen and slide exports now use the Sympleshot colors and heading font.

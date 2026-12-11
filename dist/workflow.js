@@ -24,7 +24,7 @@
    const copy=JSON.parse(JSON.stringify(i));
    copy.id=makeId();copy.month=targetMonth;copy.date=shiftDate(i.date,targetMonth);
    copy.dueDate=shiftDate(i.dueDate,targetMonth);
-   copy.status='Idea';copy.storyComments=[];delete copy.signoff;
+   copy.status='Idea';copy.storyComments=[];delete copy.signoff;delete copy.signoffHandled;
    copy.shots=(copy.shots||[]).map(s=>({...s,id:makeId(),done:false,shootNote:''}));
    return copy;
   });

@@ -44,7 +44,7 @@
  }
  function decision(item){return cache[keyFor(item.clientId,item.month)]?.answers?.[item.id]?.decision||''}
  function badge(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<span class="signoff-tag ${esc(a.decision)}" title="${esc(a.comment||'')}">Client: ${esc(labels[a.decision]||a.decision)}${a.comment?' 💬':''}</span>`}
- function note(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<div class="signoff-note ${esc(a.decision)}"><b>Client ${esc((labels[a.decision]||a.decision).toLowerCase())}</b>${a.client_name?` · ${esc(a.client_name)}`:''}${a.comment?`<p>“${esc(a.comment)}”</p>`:''}</div>`}
+ function note(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<div class="signoff-note ${esc(a.decision)}"><b>Client ${esc((labels[a.decision]||a.decision).toLowerCase())}</b>${a.client_name?` · ${esc(a.client_name)}`:''}${a.comment?`<p>“${esc(a.comment)}”</p>`:''}${a.decision==='change'?(item.signoffHandled&&new Date(item.signoffHandled)>=new Date(a.updated_at)?'<p class="muted">✓ Marked as done</p>':`<button type="button" class="signoff-done" data-signoff-handled="${esc(item.id)}">✓ Mark change as done</button>`):''}</div>`}
  // Called after the planner draws: fetch answers at most once a minute, then redraw once.
  function afterRender(){if(!record()||!cloud())return;const k=keyFor(),c=cache[k];if(c&&Date.now()-c.at<60000)return;refresh().then(r=>{if(r&&keyFor()===k&&['board','storyboard'].includes(view)&&!document.querySelector('dialog[open]'))render()})}
 
