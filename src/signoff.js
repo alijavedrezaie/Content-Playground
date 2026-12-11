@@ -43,8 +43,8 @@
   return fetching;
  }
  function decision(item){return cache[keyFor(item.clientId,item.month)]?.answers?.[item.id]?.decision||''}
- function badge(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<span class="signoff-tag ${esc(a.decision)}" title="${esc(a.comment||'')}">Client: ${esc(labels[a.decision]||a.decision)}${a.comment?' 💬':''}</span>`}
- function note(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<div class="signoff-note ${esc(a.decision)}"><b>Client ${esc((labels[a.decision]||a.decision).toLowerCase())}</b>${a.client_name?` · ${esc(a.client_name)}`:''}${a.comment?`<p>“${esc(a.comment)}”</p>`:''}${a.decision==='change'?(item.signoffHandled&&new Date(item.signoffHandled)>=new Date(a.updated_at)?'<p class="muted">✓ Marked as done</p>':`<button type="button" class="signoff-done" data-signoff-handled="${esc(item.id)}">✓ Mark change as done</button>`):''}</div>`}
+ function badge(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<span class="signoff-tag ${esc(a.decision)}" title="${esc(a.comment||'')}">Client: ${esc(labels[a.decision]||a.decision)}${a.comment?' <i class="ic ic-message" aria-hidden="true"></i>':''}</span>`}
+ function note(item){const a=cache[keyFor(item.clientId,item.month)]?.answers?.[item.id];if(!a)return '';return `<div class="signoff-note ${esc(a.decision)}"><b>Client ${esc((labels[a.decision]||a.decision).toLowerCase())}</b>${a.client_name?` · ${esc(a.client_name)}`:''}${a.comment?`<p>“${esc(a.comment)}”</p>`:''}${a.decision==='change'?(item.signoffHandled&&new Date(item.signoffHandled)>=new Date(a.updated_at)?'<p class="muted"><i class="ic ic-check" aria-hidden="true"></i> Marked as done</p>':`<button type="button" class="signoff-done" data-signoff-handled="${esc(item.id)}"><i class="ic ic-check" aria-hidden="true"></i>Mark change as done</button>`):''}</div>`}
  // Called after the planner draws: fetch answers at most once a minute, then redraw once.
  function afterRender(){if(!record()||!cloud())return;const k=keyFor(),c=cache[k];if(c&&Date.now()-c.at<60000)return;refresh().then(r=>{if(r&&keyFor()===k&&['board','storyboard'].includes(view)&&!document.querySelector('dialog[open]'))render()})}
 
@@ -77,7 +77,7 @@
   ${c?.error?`<p class="signoff-error">Couldn’t load answers: ${esc(c.error)}</p>`:''}
   <ul class="signoff-list">${sent.map(s=>{const a=answers[s.id];return `<li><div><b>${esc(s.title)}</b>${a?.comment?`<p>“${esc(a.comment)}”${a.client_name?` <small>${esc(a.client_name)}</small>`:''}</p>`:''}</div><span class="signoff-tag ${a?esc(a.decision):'waiting'}">${a?esc(labels[a.decision]):'Waiting'}</span></li>`}).join('')}</ul>
   <p id="signoffError" class="signoff-error" role="status"></p>
-  <div class="dialogfoot"><button type="button" data-revoke ${off?'disabled':''}>Turn off link</button><span class="signoff-actions"><button type="button" data-refresh>↻ Refresh</button>${off||expired?`<button type="button" class="rec-cta" data-new>Create a new link</button>`:`<button type="button" class="dark" data-update>${changed?'Send latest cards':'Update link'}</button>`}</span></div>
+  <div class="dialogfoot"><button type="button" data-revoke ${off?'disabled':''}>Turn off link</button><span class="signoff-actions"><button type="button" data-refresh><i class="ic ic-refresh" aria-hidden="true"></i>Refresh</button>${off||expired?`<button type="button" class="rec-cta" data-new>Create a new link</button>`:`<button type="button" class="dark" data-update>${changed?'Send latest cards':'Update link'}</button>`}</span></div>
   ${changed&&!off&&!expired?'<p class="muted">You changed this month since sharing. Send the latest cards so your client sees them. Answers on unchanged cards are kept.</p>':''}`;
   const err=t=>{d.querySelector('#signoffError').textContent=t};
   d.querySelector('[data-close]').onclick=()=>d.close();

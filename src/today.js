@@ -66,7 +66,7 @@
   load().then(ok=>{if(ok&&view==='board'&&!document.querySelector('dialog[open]'))render()});
  }
  function markHandled(id){const it=state.items.find(i=>i.id===id);if(!it)return;const at=new Date().toISOString();it.signoffHandled=at;if(typeof draft!=='undefined'&&draft&&draft.id===id)draft.signoffHandled=at;save();toast('Marked as done. It’s off your “Needs you today” list.')}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-signoff-handled]');if(!b)return;e.preventDefault();markHandled(b.dataset.signoffHandled);b.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:'✓ Marked as done'}))});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-signoff-handled]');if(!b)return;e.preventDefault();markHandled(b.dataset.signoffHandled);b.replaceWith(Object.assign(document.createElement('span'),{className:'muted',innerHTML:'<i class="ic ic-check" aria-hidden="true"></i> Marked as done'}))});
  window.SympleToday={...api,panel,afterRender,markHandled};
  // app.js may already have drawn the first view before this file loaded.
  if(document.getElementById('content')?.childElementCount)render();
