@@ -276,3 +276,5 @@ function applyAccountPreferences(preferences={},landing=false){
  if(!document.body.classList.contains('cloud-locked'))render();
 }
 function formatContentDate(value){if(window.PlannerPreferences?.dateFormat==='iso')return String(value);return new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+/* Only surface the save status when something needs attention. */
+(()=>{const s=document.getElementById('saveState');if(!s)return;const check=()=>s.classList.toggle('warn',/^\s*⚠/.test(s.textContent));new MutationObserver(check).observe(s,{childList:true,characterData:true,subtree:true});check()})();

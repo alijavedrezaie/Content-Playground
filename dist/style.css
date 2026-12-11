@@ -379,3 +379,59 @@ nav .nav-label:first-child{margin-top:4px}
 nav .nav-sep{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 18%,transparent);padding-top:16px;margin-top:16px}
 nav .nav-label{color:#FFF8EC}
 @media(min-width:1025px){nav .nav-label,nav .nav-label:first-child{flex:0 0 1px;width:1px;height:22px;margin:0 10px;padding:0;border:0;font-size:0;align-self:center;background:#FFF8EC;opacity:.22}nav .nav-label:first-child{display:none}}
+/* Quiet top bar: no breadcrumb; save status shows only for problems */
+main>header{display:none!important}
+main>header:has(#saveState.warn){display:flex!important;height:auto;min-height:0;padding:10px 24px;justify-content:center;border-bottom:0;background:transparent}
+main>header:has(#saveState.warn)>span:first-child{display:none}
+#saveState.warn{background:#fff1cc;color:#6b4c00;border:1px solid #f1dc9c;border-radius:999px;padding:6px 14px;font-size:13px}
+
+/* Profile & settings: tabbed layout */
+#accountBar{max-width:1080px}
+#accountBar>.profile-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+#accountBar .profile-page-heading h1{margin:0 0 6px}
+.profile-logout{flex:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;color:#a04434}
+.profile-logout:hover{background:#fbe7e2;border-color:#efc7bd}
+.profile-summary{background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:18px;align-items:center}
+.profile-avatar{width:64px;height:64px;border-radius:50%;font-size:22px;border:0}
+.profile-who{min-width:0;flex:1}
+.profile-summary h2{font-size:24px;margin:0 0 4px}
+.profile-summary p{margin:0;color:#6f746d;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.profile-status{margin:0;font-size:12px;padding:3px 9px}
+dl.profile-stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;padding:0;grid-template-columns:none}
+dl.profile-stats>div{display:block;padding:0;border:0;background:none;border-radius:0}
+dl.profile-stats dt{display:inline;font-size:13px;color:#8a8577;margin:0}
+dl.profile-stats dt:after{content:': '}
+dl.profile-stats dd{display:inline;margin:0;font-size:13px;font-weight:600;color:var(--ink,#1F1B16)}
+.profile-quiet{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;align-self:flex-start}
+#accountBar>.profile-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start;flex-wrap:nowrap}
+.profile-tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px}
+.profile-tabs [role=tab]{text-align:left;background:transparent;border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:500;color:#5b574e;cursor:pointer;position:relative}
+.profile-tabs [role=tab]:hover{background:#f3ecdf;color:#1F1B16}
+.profile-tabs [role=tab][aria-selected=true]{background:#1F1B16;color:#FFF8EC}
+.profile-panels{min-width:0}
+.profile-panel{display:grid;gap:18px;outline:none}
+.profile-panel[hidden]{display:none}
+.profile-panel .profile-card{padding:24px}
+.profile-panel .profile-card h2{font-size:20px;margin-bottom:6px}
+.profile-panel .profile-card .muted{margin-bottom:18px}
+.profile-panel.panel-enter{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.profile-panel .fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-panel .fieldgrid .full{grid-column:1/-1}
+@media(max-width:860px){
+ #accountBar>.profile-layout{grid-template-columns:1fr;gap:16px}
+ .profile-tabs{flex-direction:row;overflow-x:auto;position:static;gap:6px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .profile-tabs::-webkit-scrollbar{display:none}
+ .profile-tabs [role=tab]{white-space:nowrap;flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px}
+ .profile-tabs [role=tab][aria-selected=true]{border-color:#1F1B16}
+ .profile-panel .fieldgrid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ #accountBar .profile-page-heading h1{font-size:26px}
+ #accountBar .profile-page-heading p{display:none}
+ .profile-summary{flex-wrap:nowrap;padding:16px;gap:14px}
+ .profile-avatar{width:52px;height:52px;font-size:19px}
+ .profile-summary>button.profile-quiet{display:none}
+ .profile-summary h2{font-size:20px}
+ dl.profile-stats{gap:4px 14px}
+}
+@media(prefers-reduced-motion:reduce){.profile-panel.panel-enter{animation:none}}
