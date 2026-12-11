@@ -25,7 +25,7 @@
    copy.id=makeId();copy.month=targetMonth;copy.date=shiftDate(i.date,targetMonth);
    copy.dueDate=shiftDate(i.dueDate,targetMonth);
    copy.status='Idea';copy.storyComments=[];delete copy.signoff;delete copy.signoffHandled;
-   copy.shots=(copy.shots||[]).map(s=>({...s,id:makeId(),done:false,shootNote:''}));
+   copy.shots=(copy.shots||[]).map(s=>({...s,id:makeId(),done:false,shootNote:''}));delete copy.shootTask;
    return copy;
   });
  }
@@ -34,10 +34,12 @@
   setup:{label:'Setup',key:(s,i)=>[s.location||i.location||'Location to confirm',s.timeOfDay,s.lighting].filter(Boolean).join(' · ')},
   outfit:{label:'Outfit',key:s=>s.wardrobe?'Outfit: '+s.wardrobe:'No outfit change'}
  };
+ // Content without shots counts as one thing to capture (see shotsOf in app.js).
+ const shotsOf=i=>typeof window!=='undefined'&&window.shotsOf?window.shotsOf(i):(i.shots||[]);
  // Flattens a month's shots into ordered groups for shoot mode.
  function groupShots(list,mode='location'){
   const pick=groupModes[mode]||groupModes.location,groups=new Map();
-  list.forEach(item=>(item.shots||[]).forEach((shot,index)=>{
+  list.forEach(item=>shotsOf(item).forEach((shot,index)=>{
    const key=pick.key(shot,item);if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push({shot,item,index});
   }));
@@ -53,7 +55,7 @@
  }
  // Cards whose every shot is captured move to "Shot" (ready to edit). Later stages are kept.
  function captureHandoff(list){
-  return list.filter(i=>(i.shots||[]).length&&i.shots.every(s=>s.done)&&['Idea','Planned'].includes(i.status||'Idea')).map(i=>i.id);
+  return list.filter(i=>shotsOf(i).length&&shotsOf(i).every(s=>s.done)&&['Idea','Planned'].includes(i.status||'Idea')).map(i=>i.id);
  }
  function deliverablesDue(list,today){
   return list.filter(i=>DAY.test(i.dueDate||'')&&!['Ready','Published'].includes(i.status)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).map(i=>({item:i,overdue:i.dueDate<today}));
@@ -85,7 +87,7 @@
   <div class="sm-controls"><div class="sm-seg" role="group" aria-label="Group shots by">${Object.entries(groupModes).map(([k,v])=>`<button type="button" data-sm-group="${k}" aria-pressed="${groupMode===k}">${v.label}</button>`).join('')}</div><label class="sm-hide"><input type="checkbox" data-sm-hide ${hideDone?'checked':''}> Hide captured</label></div>
   ${groups.map(g=>{const shown=g.shots.filter(s=>!hideDone||!s.shot.done);return shown.length||!hideDone?`<section class="sm-group"><h3>${h(g.name)}<small>${g.left?g.left+' left':'done <i class="ic ic-check" aria-hidden="true"></i>'}</small></h3>${shown.map(({shot,item})=>{const extra=[['Outfit',shot.wardrobe],['Props',shot.props||item.props],['Talent',shot.talent||item.talent],['Say',shot.dialogue],['Hook',item.hook]].filter(([,v])=>v);return `<article class="sm-shot ${shot.done?'done':''}"><button type="button" class="sm-tick" data-sm-tick="${h(shot.id)}" data-sm-item="${h(item.id)}" aria-pressed="${!!shot.done}"><span class="sm-box" aria-hidden="true">${shot.done?'<i class="ic ic-check" aria-hidden="true"></i>':''}</span><span class="sm-text"><b>${h(shot.title||shot.description||'Untitled shot')}</b>${shot.title&&shot.description?`<span>${h(shot.description)}</span>`:''}<small>${h(item.title)}${[shot.type,shot.angle,shot.move,shot.duration].filter(Boolean).length?' · '+h([shot.type,shot.angle,shot.move,shot.duration].filter(Boolean).join(' · ')):''}</small></span></button>${extra.length?`<dl>${extra.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>`:''}<details class="sm-note" ${shot.shootNote?'open':''}><summary>${shot.shootNote?'Set note':'<i class="ic ic-plus" aria-hidden="true"></i>Add a note'}</summary><textarea data-sm-note="${h(shot.id)}" data-sm-item="${h(item.id)}" rows="2" placeholder="Take 3 was the one. Reshoot in better light…">${h(shot.shootNote||'')}</textarea></details></article>`}).join('')}</section>`:''}).join('')||'<div class="empty">Your shoot starts with a shot list.<p class="muted">Open a content brief or storyboard and add shots.</p></div>'}
   <div class="sm-foot"><button type="button" data-sm-handoff><i class="ic ic-share" aria-hidden="true"></i>Handoff</button><button type="button" class="dark" data-sm-close>Done for now</button></div>`;
-  const find=(itemId,shotId)=>state.items.find(i=>i.id===itemId)?.shots?.find(s=>s.id===shotId);
+  const find=(itemId,shotId)=>{const it=state.items.find(i=>i.id===itemId);return it?shotsOf(it).find(s=>s.id===shotId):null};
   d.querySelectorAll('[data-sm-close]').forEach(b=>b.onclick=()=>d.close());
   d.querySelectorAll('[data-sm-group]').forEach(b=>b.onclick=()=>{groupMode=b.dataset.smGroup;localStorage.setItem('sympleshot-shoot-group',groupMode);drawShootMode()});
   d.querySelector('[data-sm-hide]').onchange=e=>{hideDone=e.target.checked;drawShootMode()};
@@ -95,10 +97,10 @@
  }
 
  function openHandoff(){
-  const d=dialog('handoffDialog'),list=items(),ready=captureHandoff(list),rows=list.filter(i=>(i.shots||[]).length);
+  const d=dialog('handoffDialog'),list=items(),ready=captureHandoff(list),rows=list;
   d.innerHTML=`<div class="dialoghead"><div><p class="eyebrow">POST-SHOOT HANDOFF</p><h2>From in the can to ready to edit.</h2></div><button type="button" class="close" data-close aria-label="Close">×</button></div>
   <p>${ready.length?`${ready.length} card${ready.length===1?' has':'s have'} every shot captured. Mark ${ready.length===1?'it':'them'} <b>Shot</b> so ${ready.length===1?'it shows':'they show'} as ready to edit.`:'No new cards are fully captured yet. Cards already moving through editing keep their status.'}</p>
-  <ul class="handoff-list">${rows.map(i=>{const s=i.shots,done=s.filter(x=>x.done).length;return `<li><b>${h(i.title)}</b><span class="pill ${done===s.length?'ready':'progress'}">${done} of ${s.length} shots</span><small>${h(i.status==='Shot'?'Ready to edit':i.status||'Idea')}</small></li>`}).join('')||'<li class="muted">No shot lists this month yet.</li>'}</ul>
+  <ul class="handoff-list">${rows.map(i=>{const s=shotsOf(i),done=s.filter(x=>x.done).length;return `<li><b>${h(i.title)}</b><span class="pill ${done===s.length?'ready':'progress'}">${done} of ${s.length} shots</span><small>${h(i.status==='Shot'?'Ready to edit':i.status||'Idea')}</small></li>`}).join('')||'<li class="muted">No shot lists this month yet.</li>'}</ul>
   <div class="dialogfoot"><button type="button" data-csv><i class="ic ic-download" aria-hidden="true"></i>Export CSV for your scheduler</button><button type="button" class="dark" data-mark ${ready.length?'':'disabled'}>Mark ${ready.length||''} ready to edit</button></div>
   <p class="muted">The CSV has one row per card (date, caption, hook, format, status and shot notes). Paste the columns into the bulk upload sheet of Buffer, Metricool or Later.</p>`;
   d.querySelector('[data-close]').onclick=()=>d.close();
@@ -110,7 +112,7 @@
  function prepBriefHTML(){
   const c=client()||{},i=info(),list=items(),groups=groupShots(list,'location');
   const uniq=a=>{const seen=new Map();a.flatMap(v=>String(v||'').split(/\s*[,•]\s*/)).map(v=>v.trim()).filter(Boolean).forEach(v=>{const k=v.toLowerCase();if(!seen.has(k))seen.set(k,v.charAt(0).toUpperCase()+v.slice(1))});return [...seen.values()]};
-  const shots=list.flatMap(x=>x.shots||[]),outfits=uniq(shots.map(s=>s.wardrobe)),props=uniq([...list.map(x=>x.props),...shots.map(s=>s.props)]),talent=uniq([...list.map(x=>x.talent),...shots.map(s=>s.talent)]);
+  const shots=list.flatMap(x=>shotsOf(x)),outfits=uniq(shots.map(s=>s.wardrobe)),props=uniq([...list.map(x=>x.props),...shots.map(s=>s.props)]),talent=uniq([...list.map(x=>x.talent),...shots.map(s=>s.talent)]);
   const lines=[...list.filter(x=>x.hook).map(x=>({who:x.title,say:x.hook})),...shots.filter(s=>s.dialogue).map(s=>({who:s.title||s.description||'Shot',say:s.dialogue}))].filter((l,n,all)=>all.findIndex(o=>o.say.trim().toLowerCase()===l.say.trim().toLowerCase())===n);
   const li=a=>a.length?`<ul>${a.map(v=>`<li>${h(v)}</li>`).join('')}</ul>`:'<p class="none">Nothing needed.</p>';
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(c.name||'Shoot')} · shoot prep · ${h(monthLabel())}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>

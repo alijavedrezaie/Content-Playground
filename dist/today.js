@@ -11,7 +11,7 @@
   const byId=Object.fromEntries(items.map(i=>[i.id,i]));
   const shoots=Object.entries(data.shoots||{}).map(([key,s])=>{const [brandId,month]=key.split('|');return {brandId,month,brand:brands[brandId],date:s?.date,time:s?.time||''}})
    .filter(s=>s.brand&&DAY.test(s.date||'')&&s.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  const next=shoots[0]?{...shoots[0],inDays:daysBetween(today,shoots[0].date),open:items.filter(i=>i.clientId===shoots[0].brandId&&i.month===shoots[0].month).reduce((n,i)=>n+(i.shots||[]).filter(s=>!s.done).length,0)}:null;
+  const next=shoots[0]?{...shoots[0],inDays:daysBetween(today,shoots[0].date),open:items.filter(i=>i.clientId===shoots[0].brandId&&i.month===shoots[0].month).reduce((n,i)=>n+(typeof window!=='undefined'&&window.shotsOf?window.shotsOf(i):i.shots||[]).filter(s=>!s.done).length,0)}:null;
   const soon=addDays(today,7);
   const due=items.filter(i=>brands[i.clientId]&&DAY.test(i.dueDate||'')&&i.dueDate<=soon&&!['Ready','Published'].includes(i.status))
    .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).map(i=>({item:i,brand:brands[i.clientId],overdue:i.dueDate<today}));
