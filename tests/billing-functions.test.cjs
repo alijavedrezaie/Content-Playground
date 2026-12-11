@@ -25,6 +25,7 @@ const post=(url,body,headers={})=>new Request(url,{method:'POST',body:typeof bod
     [(u,o)=>u.endsWith('/v1/customers'),{body:{id:'cus_New1'}}],
     [u=>u.includes('/v1/prices?'),{body:{data:[]}}],
     [u=>u.endsWith('/v1/products'),{status:400,body:{error:{code:'resource_already_exists',message:'exists'}}}],
+    [u=>u.endsWith('/v1/products/sympleshot_solo'),{body:{id:'sympleshot_solo'}}],
     [u=>u.endsWith('/v1/prices'),{body:{id:'price_solo_m'}}],
     [u=>u.endsWith('/v1/checkout/sessions'),{body:{url:'https://checkout.stripe.com/c/test'}}]]);
    const r=await handler(post('https://x/billing',{plan:'solo',interval:'month',returnUrl:'https://evil.example/steal'},{origin:'https://sympleshot.com',authorization:'Bearer usertoken'}));
@@ -34,7 +35,8 @@ const post=(url,body,headers={})=>new Request(url,{method:'POST',body:typeof bod
    assert.equal(p.get('subscription_data[metadata][user_id]'),'user-1');assert.equal(p.get('success_url'),'https://sympleshot.com/src/?billing=success');
    const price=calls.find(c=>c.url.endsWith('/v1/prices')&&c.method==='POST');const pp=new URLSearchParams(price.body);assert.equal(pp.get('unit_amount'),'900');assert.equal(pp.get('recurring[interval]'),'month');assert.equal(pp.get('lookup_key'),'sympleshot_solo_month');
    const save=calls.find(c=>c.url.includes('/rest/v1/planner_billing')&&c.method==='POST');assert.equal(save.headers.apikey,'service-jwt');assert.equal(JSON.parse(save.body).stripe_customer_id,'cus_New1');
-   assert.equal(r.headers.get('access-control-allow-origin'),'https://sympleshot.com');}
+   assert.equal(r.headers.get('access-control-allow-origin'),'https://sympleshot.com');
+   const upd=calls.find(c=>c.url.endsWith('/v1/products/sympleshot_solo'));assert.equal(new URLSearchParams(upd.body).get('tax_code'),'txcd_10103001');}
   // --- billing: rejects unknown plans
   {const {handler}=load('billing',ENV,[[u=>u.includes('/auth/v1/user'),{body:{id:'user-1'}}],[u=>u.includes('/rest/v1/'),{body:[{user_id:'user-1',stripe_customer_id:'cus_A1',status:'none'}]}]]);
    const r=await handler(post('https://x/billing',{plan:'platinum',interval:'month'},{authorization:'Bearer t'}));assert.equal(r.status,400);}

@@ -73,13 +73,25 @@ async function signedInUser(req) {
 
 // Products and prices are created in Stripe the first time they are needed, so there is
 // nothing to set up by hand. Their fixed IDs and lookup keys keep this safe to repeat.
+// Stripe needs a tax category on each product (required when Stripe Managed Payments is on).
+const TAX_CODE = 'txcd_10103001'; // Software as a service (SaaS), business use
+const readyProducts = new Set();
+async function ensureProduct(plan) {
+  const product = `sympleshot_${plan}`;
+  if (readyProducts.has(product)) return product;
+  try { await stripe('POST', '/products', { id: product, name: PLANS[plan].name, tax_code: TAX_CODE, metadata: { sympleshot_plan: plan } }); }
+  catch (error) {
+    if (error.code !== 'resource_already_exists') throw error;
+    await stripe('POST', '/products/' + product, { tax_code: TAX_CODE });
+  }
+  readyProducts.add(product);
+  return product;
+}
 async function ensurePrice(plan, interval) {
   const lookup = `sympleshot_${plan}_${interval}`;
+  const product = await ensureProduct(plan);
   const found = await stripe('GET', '/prices', { lookup_keys: [lookup], active: 'true', limit: 1 });
   if (found.data && found.data[0]) return found.data[0].id;
-  const product = `sympleshot_${plan}`;
-  try { await stripe('POST', '/products', { id: product, name: PLANS[plan].name, metadata: { sympleshot_plan: plan } }); }
-  catch (error) { if (error.code !== 'resource_already_exists') throw error; }
   const price = await stripe('POST', '/prices', { product, currency: 'usd', unit_amount: PLANS[plan][interval], recurring: { interval }, lookup_key: lookup, transfer_lookup_key: 'true', metadata: { sympleshot_plan: plan, sympleshot_interval: interval } });
   return price.id;
 }

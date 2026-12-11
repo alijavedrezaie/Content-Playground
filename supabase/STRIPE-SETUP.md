@@ -60,7 +60,7 @@ Do this twice, once for each function:
 3. You come back to Plan & billing, and within a few seconds it shows **Solo**.
 4. **Manage billing** opens Stripe's page to switch plan, change card, see invoices or cancel.
 
-The Solo and Studio products and their four prices are created in Stripe automatically the first time someone opens checkout.
+The Solo and Studio products and their four prices are created in Stripe automatically the first time someone opens checkout. Each product gets the tax category "Software as a service, business use" (`txcd_10103001`), which Stripe requires when its Managed Payments option is on.
 
 ## Going live later
 
