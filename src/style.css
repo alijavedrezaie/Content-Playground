@@ -534,3 +534,6 @@ button>.ic:first-child,a>.ic:first-child{margin-right:.4em}button>.ic:last-child
 .billing-plan button{margin-top:auto;border-radius:999px}
 .billing-fine{font-size:13px;margin:14px 0 0!important}
 @media(max-width:640px){.billing-plans{grid-template-columns:1fr}}
+
+/* Planner shot list tools */
+.shoteditor h4{display:flex;align-items:center;justify-content:space-between;gap:10px}.shot-actions{display:flex;gap:6px;flex-wrap:wrap}.shot-actions button{font-size:12px;padding:6px 10px;min-width:32px}.shot-actions button:disabled{opacity:.35;cursor:default}

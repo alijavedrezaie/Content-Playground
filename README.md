@@ -82,7 +82,7 @@ Save editable slides downloads an HTML copy containing the current design and th
 
 ## Rescheduling content
 
-Move content in the Monthly planner, Storyboard or Shoot day toolbar opens a checklist for the current client and month. Select some or all cards, choose a destination month, and move them without duplication. Existing publish dates shift to the new month by default while keeping the day; a shorter month uses its last day, and unscheduled content stays unscheduled. You can keep existing publish dates or set one publish date for the selected cards. Existing destination cards are retained. Scripts, shots, images and comments remain on their original card IDs.
+Move content in the Monthly planner or Shoot day toolbar opens a checklist for the current client and month. Select some or all cards, choose a destination month, and move them without duplication. Existing publish dates shift to the new month by default while keeping the day; a shorter month uses its last day, and unscheduled content stays unscheduled. You can keep existing publish dates or set one publish date for the selected cards. Existing destination cards are retained. Scripts, shots, images and comments remain on their original card IDs.
 
 The planner switches to the destination after a successful move. Undo move restores the previous month/dates while the current workspace and records still match. The operation uses the existing browser/account save path; cloud moves follow the normal revision-checked sync behavior. Individual editors also include a Planning month field. Shared shoot-day settings are separate from the cards and are not automatically moved.
 
