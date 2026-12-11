@@ -78,7 +78,7 @@
  function openShootMode(){const d=dialog('shootMode');d.classList.add('shoot-mode');drawShootMode();if(!d.open)d.showModal();clearInterval(timer);timer=setInterval(()=>{const t=d.querySelector('#smTime');if(t)t.textContent=timeLeftText()},30000)}
  function timeLeftText(){const i=info(),left=minutesUntil(i.date,i.wrap,new Date());if(left===null)return i.wrap?'Wrap at '+i.wrap:'Add a wrap time to see time left';if(i.date!==todayISO())return 'Shoot day '+formatContentDate(i.date)+(i.time?' · call '+i.time:'');return left>=0?fmtDuration(left)+' to wrap':'Wrap was '+fmtDuration(left)+' ago'}
  function drawShootMode(){
-  const d=dialog('shootMode'),list=items(),groups=groupShots(list,groupMode),total=groups.reduce((n,g)=>n+g.shots.length,0),left=groups.reduce((n,g)=>n+g.left,0),pct=total?Math.round((total-left)/total*100):0;
+  const d=dialog('shootMode'),list=items().filter(i=>window.SympleSignoff?.decision(i)!=='skip'),groups=groupShots(list,groupMode),total=groups.reduce((n,g)=>n+g.shots.length,0),left=groups.reduce((n,g)=>n+g.left,0),pct=total?Math.round((total-left)/total*100):0;
   d.innerHTML=`<div class="sm-head"><div><p class="eyebrow">SHOOT MODE · ${h(brandName().toUpperCase())}</p><h2>${total?left?`${left} shot${left===1?'':'s'} left`:'That’s a wrap.':'No shots yet'}</h2><p class="sm-time"><span class="rec-dot" aria-hidden="true"></span><span id="smTime">${h(timeLeftText())}</span></p></div><button type="button" class="close" data-sm-close aria-label="Close shoot mode">×</button></div>
   <div class="sm-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Shots captured"><span style="width:${pct}%"></span></div>
   <p class="sm-count">${total-left} of ${total} captured</p>

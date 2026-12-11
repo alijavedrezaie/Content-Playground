@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const s=require('../src/signoff.js');
+const items=[{id:'a',title:'  Latte pour ',type:'Reel',date:'2026-12-05',concept:'Idea',caption:'Cap',hook:'Hi',pillar:'Craft',image:'data:image/png;base64,AAAA',previewImage:'https://example.com/a.jpg',talent:'Owner',props:'Cup',storyComments:[{text:'internal note'}],shots:[{description:'Pour',notes:'secret edit note',talent:'Sam'}]},{id:'b',title:'',date:'bad',previewImage:'javascript:alert(1)',shots:[]}];
+const snap=s.buildSnapshot({brand:'Cafe',month:'2026-12',monthLabel:'December 2026',shoot:{date:'2026-12-20',notes:'private'}},items);
+const text=JSON.stringify(snap);
+for(const hidden of ['internal note','secret edit note','Owner','Sam','data:image','private','javascript:'])assert.ok(!text.includes(hidden),'snapshot leaks '+hidden);
+assert.equal(snap.cards[0].title,'Latte pour');assert.equal(snap.cards[0].cover,'https://example.com/a.jpg');assert.deepEqual(snap.cards[0].shots,['Pour']);
+assert.equal(snap.cards[1].title,'Untitled idea');assert.equal(snap.cards[1].date,'');assert.equal(snap.cards[1].cover,'');assert.equal(snap.shootDate,'2026-12-20');
+assert.ok(Buffer.byteLength(JSON.stringify(s.buildSnapshot({brand:'x'.repeat(500),month:'2026-12',monthLabel:'D'},Array.from({length:300},(_,n)=>({id:'i'+n,title:'t'.repeat(500),concept:'c'.repeat(5000),caption:'c'.repeat(5000),shots:Array.from({length:40},()=>({description:'d'.repeat(500)}))})))))<2000000,'snapshot stays under the database limit');
+assert.deepEqual(s.summarize(snap.cards,{a:{decision:'approve'}}),{approve:1,change:0,skip:0,waiting:1});
+console.log('PASS: sign-off snapshots share only client-safe fields, stay under the size limit, and summaries count answers.');

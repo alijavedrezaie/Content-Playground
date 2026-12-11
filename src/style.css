@@ -288,3 +288,18 @@ dialog.shoot-mode{width:560px;padding:0;background:var(--paper)}
 .due-tag{display:inline-block;margin:-2px 0 8px;font-size:12px;font-weight:600;background:#fff1cc;color:#6b4c00;border-radius:999px;padding:3px 10px}
 @media(max-width:760px){.deliverables{grid-template-columns:1fr}}
 @media(min-width:760px) and (max-width:1439px){body>aside nav button{font-size:15px;padding:11px 12px}}
+/* Client sign-off */
+.signoff-tag{display:inline-block;align-self:flex-start;width:fit-content;margin:0 6px 8px 0;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#eeeae2;color:#4a4339}
+.signoff-tag.approve{background:#e3efe4;color:#2f5b36}.signoff-tag.change{background:#fff1cc;color:#6b4c00}.signoff-tag.skip{background:#ece9e4;color:#5b5247;text-decoration:line-through}.signoff-tag.waiting{background:#f3eee5;color:#6f665a}
+.signoff-note{border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#f3eee5}.signoff-note.approve{background:#e3efe4}.signoff-note.change{background:#fff1cc}.signoff-note p{margin:6px 0 0}
+.signoff-points{padding-left:20px;color:#4a4339;line-height:1.6}
+.signoff-link{display:flex;gap:8px;margin:4px 0 6px}.signoff-link input{flex:1;min-width:0;font-size:13px}
+.signoff-sum{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}.signoff-sum span{border-radius:999px;padding:5px 12px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600}
+.signoff-sum .approve{background:#e3efe4;border-color:#cfe0d1}.signoff-sum .change{background:#fff1cc;border-color:#f3dc9c}
+.signoff-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.signoff-list li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.signoff-list li div{min-width:0;overflow-wrap:anywhere}.signoff-list li p{margin:4px 0 0;color:#4a4339}.signoff-list li small{color:#6f665a}.signoff-list .signoff-tag{margin:0;flex:none}
+.signoff-nudge{background:#fff6dc;border-radius:12px;padding:12px 14px;margin:12px 0}.signoff-nudge p{margin:6px 0 10px;font-size:14px;color:#4a4339}
+.signoff-error{color:#b3260f;min-height:1em}
+.signoff-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rec-cta{background:var(--red);border-color:var(--red);color:#fff;border-radius:999px}.rec-cta:hover{background:#e8401f}.rec-cta:disabled{opacity:.5}

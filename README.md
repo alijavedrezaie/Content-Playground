@@ -110,3 +110,7 @@ Run `node tests/profile-preferences.test.cjs` for profile normalization and pref
 - Workspaces are called **brands** in the interface (a creator has one brand; a freelancer has one per client). Stored field names such as `clientId` are unchanged.
 
 Run `node tests/workflow.test.cjs` for these helpers.
+
+## Client sign-off links (Dec 2026)
+
+On the planner, **✓ Client sign-off** creates a link for the selected brand and month. The client opens `approve.html` on any phone, no account, and answers Approve / Change / Skip with a comment per idea. Answers appear as tags on cards, a note at the top of the editor, and a summary in the sign-off dialog; skipped ideas drop out of shoot mode. Needs `supabase/signoff.sql` (see `supabase/SETUP.md`). Only shown when accounts are configured.

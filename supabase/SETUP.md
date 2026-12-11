@@ -40,3 +40,12 @@ Changes are cached per account/workspace and uploaded after a short delay. Focus
 Local data and mocked synchronization tests run with `node tests/cloud-data.test.cjs`. End-to-end sign-up, email delivery, two-account database isolation and two-device migration must be verified against the configured Supabase project before production use. The local tests alone do not verify deployed permissions or email delivery.
 
 The legacy browser data is not protected by the new login until it is imported and you deliberately remove that old browser copy after verifying backups. Other account caches are not shown through the app, but shared computers should use separate OS/browser profiles. Accounts and plan data live in your Supabase project and are subject to its storage and service limits.
+
+## Client sign-off links (Dec 2026)
+
+Lets you send a brand's month to a client who taps Approve, Change or Skip on each idea without an account.
+
+1. In SQL Editor, run all of `supabase/signoff.sql` once. It adds `planner_signoff_links` and `planner_signoff_answers` plus six functions. Existing tables, policies and Auth settings are not changed.
+2. Run `supabase/verify-signoff.sql`. It uses synthetic users and rolls back. It must finish with no FAIL error.
+
+What a client link can do: only call `planner_signoff_view` and `planner_signoff_answer` with its 64-character code. The code lives only in the link (after `#`, so it is not sent to web servers in logs) and the database stores a SHA-256 hash of it. Links expire after 30 days and can be turned off from the planner. A link shares a frozen copy of titles, ideas, captions, hooks, dates, pillars and shot titles; internal comments, people, notes and uploaded images are left out. The client page is `src/approve.html`; no new redirect URL is needed.
