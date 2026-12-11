@@ -17,11 +17,11 @@ def main():
     for directory in (DIST, STANDALONE, RELEASES):
         directory.mkdir(parents=True, exist_ok=True)
 
-    for name in ("index.html", "style.css", "app.js", "cloud-config.js", "cloud.js", "export-editor.js", "export.js", "profile.js", "workflow.js", "signoff.js", "today.js", "clock.js", "approve.html", "approve.js"):
+    for name in ("index.html", "style.css", "app.js", "cloud-config.js", "cloud.js", "export-editor.js", "export.js", "profile.js", "workflow.js", "signoff.js", "today.js", "clock.js", "brandswitch.js", "approve.html", "approve.js"):
         shutil.copyfile(SOURCE / name, DIST / name)
 
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
-    html = re.sub(r'(style\.css|app\.js|cloud-config\.js|cloud\.js|export\.js|export-editor\.js|profile\.js|workflow\.js|signoff\.js|today\.js|clock\.js)\?v=[^"\s]+', r'\1', html)
+    html = re.sub(r'(style\.css|app\.js|cloud-config\.js|cloud\.js|export\.js|export-editor\.js|profile\.js|workflow\.js|signoff\.js|today\.js|clock\.js|brandswitch\.js)\?v=[^"\s]+', r'\1', html)
     html = html.replace(
         '<link rel="stylesheet" href="style.css">',
         "<style>" + (SOURCE / "style.css").read_text(encoding="utf-8") + "</style>",
@@ -29,7 +29,7 @@ def main():
         '<script src="app.js"></script>',
         "<script>" + (SOURCE / "app.js").read_text(encoding="utf-8") + "</script>",
     )
-    for name in ("cloud-config.js", "cloud.js", "export-editor.js", "export.js", "profile.js", "workflow.js", "signoff.js", "today.js", "clock.js"):
+    for name in ("cloud-config.js", "cloud.js", "export-editor.js", "export.js", "profile.js", "workflow.js", "signoff.js", "today.js", "clock.js", "brandswitch.js"):
         html = html.replace('<script src="' + name + '"></script>',
                             "<script>" + (SOURCE / name).read_text(encoding="utf-8") + "</script>")
     (STANDALONE / "Content Playground.html").write_text(html, encoding="utf-8")
