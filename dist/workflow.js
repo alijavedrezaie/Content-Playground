@@ -82,7 +82,7 @@
  function timeLeftText(){const i=info(),left=minutesUntil(i.date,i.wrap,new Date());if(left===null)return i.wrap?'Wrap at '+i.wrap:'Add a wrap time to see time left';if(i.date!==todayISO())return 'Shoot day '+formatContentDate(i.date)+(i.time?' · call '+i.time:'');return left>=0?fmtDuration(left)+' to wrap':'Wrap was '+fmtDuration(left)+' ago'}
  function drawShootMode(){
   const d=dialog('shootMode'),list=items().filter(i=>window.SympleSignoff?.decision(i)!=='skip'),groups=groupShots(list,groupMode,info().order||[]),total=groups.reduce((n,g)=>n+g.shots.length,0),left=groups.reduce((n,g)=>n+g.left,0),pct=total?Math.round((total-left)/total*100):0;
-  d.innerHTML=`<div class="sm-head"><div><p class="eyebrow">SHOOT MODE · ${h(brandName().toUpperCase())}</p><h2>${total?left?`${left} shot${left===1?'':'s'} left`:'That’s a wrap.':'No shots yet'}</h2><p class="sm-time"><span class="rec-dot" aria-hidden="true"></span><span id="smTime">${h(timeLeftText())}</span></p></div><button type="button" class="close" data-sm-close aria-label="Close shoot mode">×</button></div>
+  d.innerHTML=`<div class="sm-head"><div><p class="eyebrow">SHOOT MODE · ${h(brandName().toUpperCase())}</p><h2>${total?left?`${left} shot${left===1?'':'s'} left`:'That’s a wrap.':'No shots yet'}</h2><p class="sm-time"><span class="rec-dot" aria-hidden="true"></span><span id="smTime">${h(timeLeftText())}</span></p>${window.SympleClock?(window.SympleClock.active()?`<button type="button" class="sm-clock on" data-sm-clock>Clocked in · ${h(window.SympleClock.active().kind)} <b>Clock out</b></button>`:`<button type="button" class="sm-clock" data-sm-clock>Clock in for this shoot</button>`):''}</div><button type="button" class="close" data-sm-close aria-label="Close shoot mode">×</button></div>
   <div class="sm-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Shots captured"><span style="width:${pct}%"></span></div>
   <p class="sm-count">${total-left} of ${total} captured</p>
   <div class="sm-controls"><div class="sm-seg" role="group" aria-label="Group shots by">${Object.entries(groupModes).map(([k,v])=>`<button type="button" data-sm-group="${k}" aria-pressed="${groupMode===k}">${v.label}</button>`).join('')}</div><label class="sm-hide"><input type="checkbox" data-sm-hide ${hideDone?'checked':''}> Hide captured</label></div>
@@ -95,6 +95,7 @@
   d.querySelectorAll('[data-sm-tick]').forEach(b=>b.onclick=()=>{const s=find(b.dataset.smItem,b.dataset.smTick);if(!s)return;s.done=!s.done;save();const y=d.scrollTop;drawShootMode();d.scrollTop=y;if(navigator.vibrate&&s.done)navigator.vibrate(15)});
   d.querySelectorAll('[data-sm-note]').forEach(t=>t.onchange=()=>{const s=find(t.dataset.smItem,t.dataset.smNote);if(!s)return;s.shootNote=t.value.slice(0,500);save();toast('Note saved.')});
   d.querySelector('[data-sm-handoff]').onclick=()=>openHandoff();
+  d.querySelector('[data-sm-clock]')?.addEventListener('click',()=>{const c=window.SympleClock;if(c.active())c.clockOut();else c.clockIn('Shooting');drawShootMode()});
  }
 
  function openHandoff(){

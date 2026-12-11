@@ -552,3 +552,16 @@ body[data-view=shoot] #newMonth,body[data-view=shoot] #repeatMonth,body[data-vie
 .sd-tools{display:flex;align-items:center;gap:6px;font:500 12px 'Inter',sans-serif}.sd-tools label{display:flex;align-items:center;gap:6px;color:#626657}.sd-tools input{width:64px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fffef9}.sd-tools button{padding:5px 8px}.sd-tools button:disabled{opacity:.35;cursor:default}
 .shotrow-wrap{display:flex;align-items:center;gap:8px}.shotrow-wrap .shotrow{flex:1;min-width:0}.sd-open{flex:none;padding:7px 9px;border-radius:999px}.sd-setloc{width:150px;flex:none;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fffef9}
 @media(max-width:700px){.shoot-controls label:last-child{flex:1 1 100%!important}.sd-progress{flex:none;min-width:0}.sd-grid{grid-template-columns:1fr}.sd-top{flex-direction:column;align-items:stretch}.sd-top .workflow-actions{order:-1}.shotrow-wrap{flex-wrap:wrap}.sd-setloc{flex:1}}
+
+/* Clock in / out */
+.clock-chip{position:relative;display:inline-flex;align-items:center;gap:6px}
+.clock-chip button{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.clock-dot{width:8px;height:8px;border-radius:50%;background:#849b55}
+.clock-run{background:#1F1B16;color:#FFF8EC;border-color:#1F1B16}.clock-run b{font-variant-numeric:tabular-nums;font-weight:600}.clock-run .clock-out{opacity:.7;font-size:12px;border-left:1px solid #fff3;padding-left:8px}
+.clock-log{padding:8px 10px!important}
+.clock-pick{position:absolute;top:calc(100% + 8px);left:0;z-index:30;background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 14px 40px #292a2622;display:grid;gap:6px;min-width:220px}
+.clock-pick p{margin:0 0 4px;font-size:13px;color:#626657}.clock-pick button{text-align:left;border-radius:10px;padding:9px 12px}.clock-pick button:hover,.clock-pick button:focus-visible{background:#1F1B16;color:#FFF8EC}
+#clockDialog{width:min(560px,100%)}.clock-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}.clock-totals div{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px}.clock-totals span{font-size:12px;color:#626657}.clock-totals b{font:700 20px 'Bricolage Grotesque',sans-serif}
+.clock-list{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.clock-list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.clock-list li>span:first-child{flex:1;display:grid}.clock-list small{color:#626657}.clock-list button{border:0;opacity:.5;padding:2px 8px}
+.sm-clock{margin-top:10px;border-radius:999px;padding:8px 14px;font-size:14px}.sm-clock.on{background:#1F1B16;color:#FFF8EC}.sm-clock b{margin-left:6px;opacity:.75}
+@media(max-width:700px){.clock-chip{width:100%}.clock-chip .clock-in,.clock-chip .clock-run{flex:1;justify-content:center}}

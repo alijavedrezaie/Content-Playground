@@ -126,3 +126,7 @@ The site lives at https://sympleshot.com (custom domain via the root `CNAME`). T
 ## Plans and billing (Stripe, test mode)
 
 Profile → Plan & billing shows the account's plan and opens Stripe Checkout or the Stripe customer portal. The Stripe secret key lives only in Supabase Edge Function secrets. Server pieces: `supabase/billing.sql` (+ `verify-billing.sql`), `supabase/functions/billing` and `supabase/functions/stripe-webhook`. Setup steps: `supabase/STRIPE-SETUP.md`. Until billing.sql is run, the tab says paid plans aren't switched on yet. Plan limits are not enforced in the app yet.
+
+## Clock in / clock out
+
+`src/clock.js` adds a Clock in button next to the brand and month pickers. Pick Planning, Shooting or Editing; the timer keeps running across pages, reloads and devices (it is saved in the workspace as `state.time`). Clocking out records an entry for that brand and month. The time-log button shows totals by type, lets you delete entries and exports a CSV. Shoot mode has a one-tap "Clock in for this shoot".
