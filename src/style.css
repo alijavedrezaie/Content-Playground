@@ -731,3 +731,9 @@ body[data-view=ideas] .toolbar>div+div,body[data-view=clients] .toolbar>div+div{
 .cd-actions .cd-delete{background:#D94A2D!important;border-color:#D94A2D!important;color:#fff!important}.cd-actions .cd-delete:hover{background:#B8361C!important}
 @media(max-width:700px){.bulkbar{top:auto;bottom:12px;position:sticky}.select-toggle{margin-left:0}}
 @media(max-width:700px){.bulkbar{gap:6px;padding:8px 8px 8px 12px;flex-wrap:nowrap}.bulkbar>span{font-size:13px;white-space:nowrap}.bulkbar button{padding:8px 9px!important;font-size:12.5px!important;white-space:nowrap}.bulkbar .bulk-delete .ic{display:none}}
+
+/* Returning users: show a calm loading screen instead of flashing the sign-in card */
+html.cloud-resuming #accountGate>*{visibility:hidden}
+html.cloud-resuming #accountGate::after{content:'';position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid rgba(31,27,22,.15);border-top-color:#E85D3F;animation:resumeSpin .8s linear infinite}
+@keyframes resumeSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html.cloud-resuming #accountGate::after{animation:none}}
