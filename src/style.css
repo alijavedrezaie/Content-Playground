@@ -373,3 +373,9 @@ dialog[open]::backdrop{animation:fade-in .4s ease both}
 #accountSubmit.rec-cta:hover,#newContent:hover{transform:translateY(-2px);box-shadow:0 10px 24px #ff4d2e40}
 .today-tile{transition:transform .5s var(--expo),box-shadow .5s var(--expo)}
 @media(prefers-reduced-motion:reduce){#accountGate .account-wrap,.account-aside>*,.account-wrap .account-card>*{animation:none!important}#accountSubmit.rec-cta:hover,#newContent:hover{transform:none}}
+/* Organized menu */
+nav .nav-label{margin:18px 0 6px;padding:0 12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+nav .nav-label:first-child{margin-top:4px}
+nav .nav-sep{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 18%,transparent);padding-top:16px;margin-top:16px}
+nav .nav-label{color:#FFF8EC}
+@media(min-width:1025px){nav .nav-label,nav .nav-label:first-child{flex:0 0 1px;width:1px;height:22px;margin:0 10px;padding:0;border:0;font-size:0;align-self:center;background:#FFF8EC;opacity:.22}nav .nav-label:first-child{display:none}}
