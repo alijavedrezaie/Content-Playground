@@ -701,3 +701,33 @@ body[data-view=ideas] .toolbar>div+div,body[data-view=clients] .toolbar>div+div{
 @media(max-width:700px){.pc-tile{width:64px;height:80px}.pcard .cardtitle{font-size:17px}}
 .pcard{align-items:stretch!important}.pc-steps,.pc-foot{width:100%}
 .pcard.pc-reel{--bg:#FADBD2;--fg:#1F1B16;--sub:#6E2E1F;--tile:#E2553A;--tileink:#fff;--chip:#D94A2D;--chipink:#fff;--bar:#D94A2D;--barbg:rgba(217,74,45,.2);--line:rgba(217,74,45,.2);--btn:#fff;--btnink:#B8361C;box-shadow:0 10px 26px rgba(217,74,45,.14)}
+/* Select, delete, confirm */
+.ic-trash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+.pcard{position:relative}
+.pc-actions{display:flex;align-items:center;gap:6px;flex:none}
+.pc-del{display:grid;place-items:center;width:32px;height:32px;padding:0!important;border:0!important;border-radius:10px!important;background:rgba(255,255,255,.7)!important;color:#8A2A16!important;cursor:pointer}
+.pc-del .ic{width:15px;height:15px}.pc-del:hover{background:#fff!important;color:#B8361C!important}
+@media(hover:hover) and (min-width:701px){.pc-del{opacity:0;transition:opacity .15s}.pcard:hover .pc-del,.pcard:focus-within .pc-del{opacity:1}}
+.pc-check{display:none;position:absolute;top:10px;left:10px;z-index:2;width:26px;height:26px;border-radius:8px;background:#fff;border:2px solid #1F1B16;place-items:center;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pc-check .ic{width:15px;height:15px;opacity:0}
+.pcards.selecting .pc-check{display:grid}
+.pcards.selecting .pc-actions{display:none}
+.pcards.selecting .pcard:hover{transform:none}
+.pcard.picked{outline:3px solid #1F1B16;outline-offset:2px}
+.pcard.picked .pc-check{background:#1F1B16}.pcard.picked .pc-check .ic{opacity:1}
+.select-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:6px;border:1px solid var(--line)!important;border-radius:999px!important}
+.select-toggle .ic{width:14px;height:14px}.select-toggle.on{background:#1F1B16!important;color:#FFF8EC!important;border-color:#1F1B16!important}
+.bulkbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:10px 12px 10px 18px;background:#1F1B16;color:#FFF8EC;border-radius:16px;box-shadow:0 12px 30px rgba(31,27,22,.25)}
+.bulkbar>span{margin-right:auto;font-size:14px}.bulkbar button{border:1px solid rgba(255,255,255,.25)!important;color:#FFF8EC!important;background:transparent!important;border-radius:10px!important;padding:8px 12px!important;font-size:13px!important}
+.bulkbar .bulk-delete{display:inline-flex;align-items:center;gap:6px;background:#D94A2D!important;border-color:#D94A2D!important}.bulkbar .bulk-delete .ic{width:14px;height:14px}
+.bulkbar button:disabled{opacity:.45;cursor:default}
+.confirm-dialog{width:min(400px,calc(100vw - 32px));border:0;border-radius:22px;padding:26px 24px 20px;text-align:center;background:#fffef9;color:#1F1B16;box-shadow:0 30px 80px rgba(31,27,22,.3)}
+.confirm-dialog::backdrop{background:rgba(31,27,22,.45)}
+.cd-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:#FADBD2;color:#B8361C;display:grid;place-items:center}.cd-icon .ic{width:24px;height:24px}
+.confirm-dialog h2{margin:0 0 8px;font:700 20px/1.25 'Bricolage Grotesque',sans-serif}
+.confirm-dialog p{margin:0 0 20px;color:#5E5A50;font-size:14px;line-height:1.5}
+.cd-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd-actions button{min-height:46px;border-radius:12px!important;font-weight:600}
+.cd-actions .cd-delete{background:#D94A2D!important;border-color:#D94A2D!important;color:#fff!important}.cd-actions .cd-delete:hover{background:#B8361C!important}
+@media(max-width:700px){.bulkbar{top:auto;bottom:12px;position:sticky}.select-toggle{margin-left:0}}
+@media(max-width:700px){.bulkbar{gap:6px;padding:8px 8px 8px 12px;flex-wrap:nowrap}.bulkbar>span{font-size:13px;white-space:nowrap}.bulkbar button{padding:8px 9px!important;font-size:12.5px!important;white-space:nowrap}.bulkbar .bulk-delete .ic{display:none}}
