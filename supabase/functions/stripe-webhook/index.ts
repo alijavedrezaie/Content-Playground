@@ -72,7 +72,9 @@ async function recordSubscription(subscriptionId, fallbackUserId) {
   const paid = ACTIVE.includes(status) && info;
   // Since API version 2025-03-31 the renewal date lives on the subscription item.
   const item = subscription.items && subscription.items.data && subscription.items.data[0] || {};
-  const periodEnd = item.current_period_end || subscription.current_period_end;
+  // A cancellation can be stored as cancel_at (a date) instead of cancel_at_period_end.
+  const cancelling = !!(subscription.cancel_at_period_end || subscription.cancel_at);
+  const periodEnd = subscription.cancel_at || item.current_period_end || subscription.current_period_end;
   await table('POST', '?on_conflict=user_id', {
     user_id: userId,
     stripe_customer_id: customer || null,
@@ -81,7 +83,7 @@ async function recordSubscription(subscriptionId, fallbackUserId) {
     billing_interval: paid ? info.interval : null,
     status,
     current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
-    cancel_at_period_end: !!subscription.cancel_at_period_end,
+    cancel_at_period_end: cancelling,
     updated_at: new Date().toISOString(),
   });
   return 'recorded';

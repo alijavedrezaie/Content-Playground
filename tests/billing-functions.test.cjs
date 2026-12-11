@@ -71,6 +71,9 @@ const post=(url,body,headers={})=>new Request(url,{method:'POST',body:typeof bod
   // --- webhook: newer API versions keep the renewal date on the subscription item
   {const {handler,calls}=hook({...sub,current_period_end:undefined,items:{data:[{current_period_end:1900000000,price:sub.items.data[0].price}]}});const body=JSON.stringify({type:'customer.subscription.updated',data:{object:{id:'sub_A1'}}});
    await handler(post('https://x/h',body,{'stripe-signature':sign(body)}));assert.equal(JSON.parse(calls.find(c=>c.method==='POST').body).current_period_end,new Date(1900000000000).toISOString());}
+  // --- webhook: a cancellation stored as cancel_at shows as ending on that date
+  {const {handler,calls}=hook({...sub,cancel_at_period_end:false,cancel_at:1890000000});const body=JSON.stringify({type:'customer.subscription.updated',data:{object:{id:'sub_A1'}}});
+   await handler(post('https://x/h',body,{'stripe-signature':sign(body)}));const row=JSON.parse(calls.find(c=>c.method==='POST').body);assert.equal(row.cancel_at_period_end,true);assert.equal(row.plan,'studio');assert.equal(row.current_period_end,new Date(1890000000000).toISOString());}
   // --- webhook: other events are acknowledged and ignored
   {const {handler,calls}=hook(sub);const body=JSON.stringify({type:'invoice.paid',data:{object:{}}});assert.equal((await handler(post('https://x/h',body,{'stripe-signature':sign(body)}))).status,200);assert.equal(calls.length,0);}
   console.log('billing functions: all checks passed');
