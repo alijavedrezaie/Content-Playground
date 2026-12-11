@@ -700,3 +700,4 @@ body[data-view=ideas] .toolbar>div+div,body[data-view=clients] .toolbar>div+div{
 @media(hover:hover) and (min-width:701px){.pc-next{opacity:0;transform:translateX(4px);transition:opacity .15s,transform .15s}.pcard:hover .pc-next,.pcard:focus-within .pc-next{opacity:1;transform:none}}
 @media(max-width:700px){.pc-tile{width:64px;height:80px}.pcard .cardtitle{font-size:17px}}
 .pcard{align-items:stretch!important}.pc-steps,.pc-foot{width:100%}
+.pcard.pc-reel{--bg:#FADBD2;--fg:#1F1B16;--sub:#6E2E1F;--tile:#E2553A;--tileink:#fff;--chip:#D94A2D;--chipink:#fff;--bar:#D94A2D;--barbg:rgba(217,74,45,.2);--line:rgba(217,74,45,.2);--btn:#fff;--btnink:#B8361C;box-shadow:0 10px 26px rgba(217,74,45,.14)}
