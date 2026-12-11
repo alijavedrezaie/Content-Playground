@@ -122,3 +122,7 @@ The planner opens with a **Needs you today** strip across all brands: next shoot
 ## Landing page and domain (Dec 2026)
 
 The site lives at https://sympleshot.com (custom domain via the root `CNAME`). The root `index.html` is the marketing landing page; its screenshots are in `assets/`. The app stays at `/src/` so existing sign-in emails, Supabase redirect URLs and sign-off links keep working. `/src/#signup` opens the app on the Sign up tab.
+
+## Plans and billing (Stripe, test mode)
+
+Profile → Plan & billing shows the account's plan and opens Stripe Checkout or the Stripe customer portal. The Stripe secret key lives only in Supabase Edge Function secrets. Server pieces: `supabase/billing.sql` (+ `verify-billing.sql`), `supabase/functions/billing` and `supabase/functions/stripe-webhook`. Setup steps: `supabase/STRIPE-SETUP.md`. Until billing.sql is run, the tab says paid plans aren't switched on yet. Plan limits are not enforced in the app yet.
