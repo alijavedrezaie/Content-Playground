@@ -612,7 +612,10 @@ body[data-view=shoot] #newMonth,body[data-view=shoot] #repeatMonth,body[data-vie
 .bs-foot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;display:grid;gap:2px}
 .bs-foot [data-bs-manage]{color:#626657;font-size:14px;padding-left:64px}
 .bs-plus{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1.5px dashed #b9b8ab;font-size:20px;color:#626657}
-@media(max-width:900px){.brand-switch{order:2}body>aside #navToggle{order:3}.bs-button{max-width:170px;padding:5px 10px 5px 5px;font-size:14px}.bs-button .bs-avatar{width:30px;height:30px;font-size:12px;border-radius:9px}}
-@media(max-width:420px){.bs-button .bs-name{max-width:80px}}
 .bs-panel{left:0;right:auto}
-@media(max-width:900px){.bs-panel{position:fixed;top:78px;left:12px;right:12px;width:auto}}
+/* Brand switcher inside the phone/tablet menu drawer */
+.brand-switch.in-drawer{margin:6px 0 14px;width:100%}
+.brand-switch.in-drawer .bs-button{width:100%;max-width:none;padding:8px 14px 8px 8px;border-radius:14px;font-size:16px}
+.brand-switch.in-drawer .bs-button .bs-name{flex:1;text-align:left}
+.brand-switch.in-drawer .bs-panel{position:static;width:auto;margin-top:8px;box-shadow:none;animation:none}
+body>aside .brand{cursor:pointer}
