@@ -21,7 +21,7 @@ async function start(){
   const {data,error}=await sdk.rpc('planner_signoff_view',{p_token:token});
   if(error)throw error;
   if(!data){message('This link has expired or was turned off.','Ask the person who sent it for a new link.');return}
-  plan=data.plan||{cards:[]};answers=data.answers||{};draw();
+  plan=data.plan||{cards:[]};answers=data.answers||{};draw();setTimeout(()=>app.classList.remove('fresh'),800);
  }catch(e){message('We couldn’t open this plan.','Check your connection and reload the page.')}
 }
 

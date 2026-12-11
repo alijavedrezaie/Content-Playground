@@ -328,3 +328,23 @@ dialog.shoot-mode{width:560px;padding:0;background:var(--paper)}
 .today-tile.shoot{border-left-color:var(--red)}.today-tile.change{border-left-color:var(--gold)}.today-tile.due{border-left-color:var(--sage)}.today-tile.due.late{border-left-color:#b3260f}.today-tile.wait{border-left-color:#c9bfae}
 .signoff-done{margin-top:10px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);padding:7px 14px;font-weight:600;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.today-tile:hover{transform:none}}
+/* Smooth motion */
+html{scroll-behavior:smooth}
+body{animation:page-in .35s ease-out both}
+body.leaving{opacity:0;transition:opacity .2s ease}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
+button,a,input,select,textarea,.card,.today-tile,.signoff-tag,.deliverables li button,nav button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .2s ease,transform .18s ease,opacity .18s ease}
+button:active:not(:disabled){transform:scale(.97)}
+#content.view-enter>*{animation:rise .32s cubic-bezier(.22,.7,.2,1) both}
+#content.view-enter>*:nth-child(2){animation-delay:.04s}#content.view-enter>*:nth-child(3){animation-delay:.08s}#content.view-enter>*:nth-child(n+4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+dialog[open]{animation:dialog-in .24s cubic-bezier(.22,.7,.2,1) both}
+dialog[open]::backdrop{animation:fade-in .24s ease both}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+#toast{animation:toast-in .25s cubic-bezier(.22,.7,.2,1) both}
+#toast.out{animation:toast-out .25s ease both}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toast-out{to{opacity:0;transform:translate(-50%,10px)}}
+#accountGate .account-wrap{animation:rise .4s cubic-bezier(.22,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,#content.view-enter>*,dialog[open],dialog[open]::backdrop,#toast,#toast.out,#accountGate .account-wrap{animation:none!important}button:active:not(:disabled){transform:none}body.leaving{transition:none}}
