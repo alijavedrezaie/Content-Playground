@@ -21,7 +21,7 @@
  if(typeof module!=='undefined')module.exports=api;
  if(typeof window==='undefined'||typeof document==='undefined')return;
 
- const LIVE='https://alijavedrezaie.github.io/Content-Playground/src/approve.html';
+ const LIVE='https://sympleshot.com/src/approve.html';
  const cache={};let fetching=null;
  const keyFor=(brand=clientId,m=month)=>brand+'|'+m;
  const record=()=>state.signoff?.[keyFor()]||null;
