@@ -675,3 +675,28 @@ body[data-view=ideas] .toolbar>div+div,body[data-view=clients] .toolbar>div+div{
 @media(max-width:700px){.pcards{grid-template-columns:1fr;gap:10px}.pcard{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:12px;border-radius:16px}.pc-date{min-height:60px}.pc-date b{font-size:21px}.pc-thumb{width:52px;height:52px}.pc-add{min-height:0;padding:12px}.pc-add>.ic{width:52px;height:52px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.pcard{transition:none}.pcard:hover{transform:none}}
 .metric>i{color:#4c5043!important}.metric>i .ic{background:currentColor!important}
+
+/* Planner cards v2: coral Reels, richer Carousels and Posts */
+.pcard{--bg:#F8DFB4;--fg:#1F1B16;--sub:#5C4518;--tile:#E9A93B;--tileink:#1F1B16;--chip:#1F1B16;--chipink:#F6D48E;--bar:#B57A12;--barbg:rgba(181,122,18,.2);--line:rgba(181,122,18,.22);--btn:#fff;--btnink:#7A520A;display:flex!important;flex-direction:column;gap:12px;grid-template-columns:none!important;background:var(--bg)!important;color:var(--fg);border:0!important;border-radius:22px!important;padding:14px!important;box-shadow:0 10px 26px rgba(31,27,22,.08)}
+.pcard.pc-carousel{--bg:#E4DAF5;--sub:#4E3F6E;--tile:#6B4FA0;--tileink:#fff;--chip:#6B4FA0;--chipink:#fff;--bar:#6B4FA0;--barbg:rgba(107,79,160,.2);--line:rgba(107,79,160,.2);--btnink:#563B8A}
+.pcard.pc-reel{--bg:#D94A2D;--fg:#fff;--sub:#FFF1EC;--tile:#EB7357;--tileink:#fff;--chip:#fff;--chipink:#B8361C;--bar:#fff;--barbg:rgba(255,255,255,.3);--line:rgba(255,255,255,.25);--btn:#1F1B16;--btnink:#FFF8EC;box-shadow:0 16px 34px rgba(217,74,45,.28)}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(31,27,22,.16)}
+.pcard:focus-visible{outline:3px solid #1F1B16;outline-offset:3px}
+.pc-row{display:flex;gap:14px;min-width:0}
+.pc-tile{flex:none;width:84px;height:104px;border-radius:14px;background:var(--tile);color:var(--tileink);display:grid;place-items:center;overflow:hidden}
+.pc-tile .ic{width:30px;height:30px}.pc-tile img{width:100%;height:100%;object-fit:cover}
+.pcard .pc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pcard .pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard .pc-type{background:var(--chip);color:var(--chipink);border-radius:999px;padding:4px 9px;font:700 10px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pc-when{font:600 12px 'Inter',sans-serif;color:var(--sub);white-space:nowrap}
+.pcard .cardtitle{color:var(--fg);font-size:19px}
+.pcard .pc-idea{color:var(--sub);font-size:13px}
+.pc-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.pc-steps span{height:6px;border-radius:3px;background:var(--barbg)}.pc-steps span.on{background:var(--bar)}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;min-height:40px}
+.pc-info{font-size:12.5px;color:var(--sub);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc-info b{color:var(--fg)}
+.pc-next{flex:none;background:var(--btn)!important;color:var(--btnink)!important;border:0!important;border-radius:10px!important;padding:7px 11px!important;font:600 12px 'Inter',sans-serif!important;min-height:32px;cursor:pointer}
+.pc-next:hover{filter:brightness(.94)}
+.pcard .signoff-tag,.pcard .due-tag{align-self:flex-start}
+@media(hover:hover) and (min-width:701px){.pc-next{opacity:0;transform:translateX(4px);transition:opacity .15s,transform .15s}.pcard:hover .pc-next,.pcard:focus-within .pc-next{opacity:1;transform:none}}
+@media(max-width:700px){.pc-tile{width:64px;height:80px}.pcard .cardtitle{font-size:17px}}
+.pcard{align-items:stretch!important}.pc-steps,.pc-foot{width:100%}
