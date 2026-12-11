@@ -118,3 +118,7 @@ On the planner, **✓ Client sign-off** creates a link for the selected brand an
 ## Needs you today and brand polish (Dec 2026)
 
 The planner opens with a **Needs you today** strip across all brands: next shoot day, client change requests (mark them done from the card editor), brand-deal deliverables due within 7 days, and sign-off links with no answers after 2 days. Tiles jump to the right brand and month. Logic lives in `src/today.js` (tested by `tests/today.test.cjs`). The login screen and slide exports now use the Sympleshot colors and heading font.
+
+## Landing page and domain (Dec 2026)
+
+The site lives at https://sympleshot.com (custom domain via the root `CNAME`). The root `index.html` is the marketing landing page; its screenshots are in `assets/`. The app stays at `/src/` so existing sign-in emails, Supabase redirect URLs and sign-off links keep working. `/src/#signup` opens the app on the Sign up tab.
