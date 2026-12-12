@@ -36,3 +36,14 @@ const del=structuredClone(b);del.items=del.items.filter(i=>i.id!=='two');const o
 const del2=structuredClone(b);del2.items=del2.items.filter(i=>i.id!=='two');const out3=m.merge3(b,mine,del2);assert.ok(!out3.items.some(i=>i.id==='two'),'A teammate deleting a card I did not touch removes it');
 const clash=structuredClone(b),clash2=structuredClone(b);clash.items[0].title='Mine';clash2.items[0].title='Theirs';assert.equal(m.merge3(b,clash,clash2).items[0].title,'Mine','Same field: the newest save wins');
 console.log('PASS: live merge keeps both people\'s edits per card and per field.');}
+// Copying brands from private plans into a team: adds selected brands once, removes the empty placeholder.
+{const start=source.indexOf('  function copyInto('),end=source.indexOf('  function copySection(');
+const team={version:1,clients:[{id:'ph',name:'My first brand',counts:[4,4,4]}],items:[],ideas:[],shoots:{'ph|2026-10':{notes:''}},selectedClient:'ph',selectedMonth:'2026-10'};
+const mine=data();mine.clients.push({id:'other',name:'Other brand',counts:[1,1,1]});mine.items.push({id:'o1',clientId:'other',type:'Post',month:'2026-10',title:'Not picked',shots:[]});
+const k=vm.createContext({state:team,clientId:'ph',structuredClone});vm.runInContext(start>0?source.slice(start,end):'',k);
+const r=k.copyInto(mine,['client']);assert.equal(r.brands,1);assert.equal(r.cards,1);
+assert.deepEqual(k.state.clients.map(c=>c.id),['client'],'Placeholder brand is replaced, unpicked brands stay private');
+assert.equal(k.state.items.length,1);assert.equal(k.state.ideas.length,1);assert.ok(k.state.shoots['client|2026-10']);assert.ok(!k.state.shoots['ph|2026-10']);assert.equal(k.clientId,'client');
+const again=k.copyInto(mine,['client']);assert.equal(again.brands,0);assert.equal(k.state.items.length,1,'Copying twice does not duplicate');
+assert.equal(mine.items.length,2,'Private plans are untouched');
+console.log('PASS: copying brands into a team adds them once and leaves private plans untouched.');}

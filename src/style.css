@@ -758,3 +758,22 @@ html.cloud-resuming #accountGate::after{content:'';position:fixed;left:50%;top:5
 .live-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#5a4410;font-size:13px}
 @media(max-width:700px){.lp-label{display:none}.live-peers{margin-right:8px}}
 @media(prefers-reduced-motion:reduce){.pc-live::before{animation:none}}
+
+/* Team roles: view-only mode, people list, copy plans */
+body.view-only #newContent,body.view-only .pc-actions,body.view-only #selectToggle,body.view-only .pc-add,body.view-only .toolbar>div+div,body.view-only #editor .dialogfoot{display:none!important}
+body.view-only #pageTitle::after{content:'View only';display:inline-block;vertical-align:middle;margin-left:12px;padding:4px 10px;border-radius:999px;background:#ece6d8;color:#4c5043;font-size:12px;font-weight:700;letter-spacing:.02em}
+.team-rows{display:grid;gap:8px;margin:8px 0 4px}
+.team-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line,#e7e0d2);border-radius:12px;background:#fff}
+.team-row.pending{background:transparent;border-style:dashed}
+.team-row .tr-who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-row select{width:auto;max-width:210px}
+.team-row button{white-space:nowrap}
+.tr-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef2e4;color:#3d4a26}
+.tr-badge.tr-owner{background:#1f1b16;color:#fff}.tr-badge.tr-viewer{background:#ece6d8;color:#5b5446}
+.invite-form{display:grid;gap:10px}
+.copy-plans{margin-top:22px;padding-top:6px;border-top:1px solid var(--line,#e7e0d2)}
+.copy-list{display:grid;gap:8px;margin:10px 0 14px}
+.copy-row{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line,#e7e0d2);border-radius:12px;background:#fff;cursor:pointer}
+.copy-row span{display:grid}.copy-row small{color:#7a7468;font-size:12px}
+.copy-row.done{opacity:.6;cursor:default}
+@media(max-width:700px){.team-row{flex-wrap:wrap}.team-row .tr-who{flex-basis:100%}}

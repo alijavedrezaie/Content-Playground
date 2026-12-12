@@ -140,3 +140,13 @@ Avatars next to Create content show who's here, and a card shows "Name is editin
 
 One-time setup: run `supabase/realtime.sql` in the Supabase SQL Editor. It only lets members of a workspace
 join that workspace's private live channel. Without it the app still works and checks for updates every 30 seconds.
+
+## Team roles and copying plans
+
+Team owners invite people as an **Editor** (can change plans) or a **Viewer** (can only look), and can change
+a role or remove someone in Manage team. Viewers see a "View only" tag; edits they try are undone with a note,
+and the database refuses their saves and sign-off links. Existing members stay Editors.
+One-time setup: run `supabase/roles.sql` in the Supabase SQL Editor (after `realtime.sql`).
+
+In a team workspace, Manage team → **Bring in your existing plans** copies chosen brands from your private
+plans (content, inspiration, shoot days). Private plans are not changed, and copying twice doesn't duplicate.
