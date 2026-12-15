@@ -45,7 +45,7 @@
   document.querySelectorAll('[data-cal-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();const open=b.parentNode.querySelector('.cal-menu');closeMenu();if(open)return;
    const iso=b.dataset.calAdd,key=clientId+'|'+month,cur=state.shoots?.[key]?.date;
    const m=document.createElement('div');m.className='cal-menu';m.setAttribute('role','menu');
-   m.innerHTML=`<p>${h(new Date(iso+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</p>${['Reel','Carousel','Post'].map(t=>`<button type="button" role="menuitem" data-new="${t}"><i class="t-dot t-${t.toLowerCase()}"></i>${t}</button>`).join('')}<button type="button" role="menuitem" data-shoot><i class="t-dot t-shoot"></i>${cur&&cur!==iso?'Move shoot day here':cur===iso?'Open shoot day':'Shoot day'}</button>`;
+   m.innerHTML=`<p>${h(new Date(iso+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</p>${['Reel','Carousel','Post','YouTube','Other'].map(t=>`<button type="button" role="menuitem" data-new="${t}"><i class="t-dot t-${t.toLowerCase()}"></i>${t==='YouTube'?'YouTube video':t}</button>`).join('')}<button type="button" role="menuitem" data-shoot><i class="t-dot t-shoot"></i>${cur&&cur!==iso?'Move shoot day here':cur===iso?'Open shoot day':'Shoot day'}</button>`;
    b.parentNode.appendChild(m);m.querySelector('button').focus();
    m.querySelectorAll('[data-new]').forEach(x=>x.onclick=()=>{closeMenu();openItem(null,{type:x.dataset.new,date:iso,month,clientId})});
    m.querySelector('[data-shoot]').onclick=()=>{closeMenu();state.shoots=state.shoots||{};state.shoots[key]={...(state.shoots[key]||{}),date:iso};save();view='shoot';window.render();toast&&toast('Shoot day set for '+new Date(iso+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})+'.')}});
@@ -102,3 +102,32 @@
  menu.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>set(false))});
  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest?.('.more-wrap'))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});})();
+
+/* Shoot location: address suggestions while typing (Photon, OpenStreetMap data; no key, only the typed text is sent) */
+(()=>{
+  const MIN=3,API='https://photon.komoot.io/api/';
+  const fmt=p=>{const street=[p.housenumber,p.street].filter(Boolean).join(' ');const first=p.name&&p.name!==street?p.name:'';
+    const line1=first||street||p.city||p.state||p.country||'';const rest=[first&&street?street:'',!p.city&&p.district?p.district:'',p.city&&p.city!==line1?p.city:'',[p.state,p.postcode].filter(Boolean).join(' '),p.country].filter(Boolean);
+    return {line1,line2:[...new Set(rest)].join(', '),full:[line1,...new Set(rest)].join(', ')}};
+  function attach(input){
+    if(input.dataset.places)return;input.dataset.places='1';input.setAttribute('autocomplete','off');input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
+    const host=input.closest('.field')||input.parentElement;host.classList.add('places-host');
+    const list=document.createElement('div');list.className='places-list';list.setAttribute('role','listbox');list.id='placesList'+Math.random().toString(36).slice(2,7);list.hidden=true;host.append(list);input.setAttribute('aria-controls',list.id);
+    let timer=0,ctrl=null,items=[],active=-1,last='';
+    const close=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');active=-1};
+    const choose=k=>{const it=items[k];if(!it)return;input.value=it.full;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));last=it.full;close()};
+    const paint=()=>{list.innerHTML=items.map((it,k)=>`<button type="button" role="option" tabindex="-1" aria-selected="${k===active}" data-k="${k}"><i class="ic ic-pin" aria-hidden="true"></i><span><b></b><small></small></span></button>`).join('')+'<p class="places-credit">Suggestions from OpenStreetMap</p>';
+      [...list.querySelectorAll('button')].forEach((b,k)=>{b.querySelector('b').textContent=items[k].line1;b.querySelector('small').textContent=items[k].line2;b.onmousedown=e=>e.preventDefault();b.onclick=()=>choose(k)});
+      list.hidden=!items.length;input.setAttribute('aria-expanded',String(!!items.length))};
+    const search=async q=>{ctrl?.abort();ctrl=new AbortController();
+      try{const lang=(navigator.language||'en').slice(0,2).toLowerCase();const u=new URL(API);u.searchParams.set('q',q);u.searchParams.set('limit','5');if(['en','de','fr'].includes(lang))u.searchParams.set('lang',lang);
+        const r=await fetch(u,{signal:ctrl.signal,referrerPolicy:'no-referrer'});if(!r.ok)return close();const data=await r.json();
+        const seen=new Set();items=(data.features||[]).map(f=>fmt(f.properties||{})).filter(x=>x.line1&&!seen.has(x.full)&&seen.add(x.full));active=-1;
+        if(input.value.trim()!==q||document.activeElement!==input)return;paint()}catch(e){if(e.name!=='AbortError')close()}};
+    input.addEventListener('input',()=>{clearTimeout(timer);const q=input.value.trim();if(q===last)return;if(q.length<MIN){ctrl?.abort();items=[];close();return}timer=setTimeout(()=>search(q),280)});
+    input.addEventListener('keydown',e=>{if(list.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;paint();list.querySelectorAll('button')[active]?.scrollIntoView({block:'nearest'})}
+      else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(active)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}});
+    input.addEventListener('blur',()=>setTimeout(close,120));
+  }
+  document.addEventListener('focusin',e=>{const t=e.target;if(t instanceof HTMLInputElement&&t.name==='location'&&t.closest('#editor'))attach(t)});
+})();
