@@ -1640,8 +1640,7 @@ function formatContentDate(value){if(window.PlannerPreferences?.dateFormat==='is
  function go(brandId,m,then){if(!state.clients.some(c=>c.id===brandId))return;clientId=brandId;month=m;filter='All';save();then()}
  function panel(){
   const d=digest(state,answersByLink,iso()),tiles=[];
-  if(d.next){const n=d.next,when=n.inDays===0?'Today':n.inDays===1?'Tomorrow':`In ${n.inDays} days`;
-   tiles.push(`<button type="button" class="today-tile shoot" data-today-shoot="${esc(n.brandId)}|${esc(n.month)}"><span class="eyebrow">NEXT SHOOT · ${esc(when.toUpperCase())}</span><b>${esc(fmt(n.date))}${n.time?' · '+esc(n.time):''}</b><span>${esc(n.brand)} · ${n.open} shot${n.open===1?'':'s'} to capture</span></button>`)}
+  // The next-shoot reminder was removed (Shoot day already covers it); only things that need action show here.
   if(d.changes.length){const c=d.changes[0];
    tiles.push(`<button type="button" class="today-tile change" data-today-item="${esc(c.item.id)}"><span class="eyebrow">CLIENT CHANGES · ${d.changes.length}</span><b>${esc(c.item.title||'Untitled idea')}</b><span>${esc(c.brand)}${c.comment?' · “'+esc(c.comment.slice(0,70))+(c.comment.length>70?'…':'')+'”':''}</span></button>`)}
   if(d.due.length){const x=d.due[0],late=d.due.filter(v=>v.overdue).length;
