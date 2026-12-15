@@ -918,3 +918,25 @@ body[data-view=calendar] .toolbar>div+div{display:none!important}
 @media(min-width:1025px){body>aside nav{flex-wrap:nowrap}}
 @media(min-width:1025px) and (max-width:1440px){body>aside nav button{font-size:14px;padding:10px 12px}nav .nav-label,nav .nav-label:first-child{margin:0 4px}}
 @media(min-width:1025px) and (max-width:1180px){body>aside nav button{font-size:13px;padding:9px 9px}body>aside .bs-name{max-width:110px;overflow:hidden;text-overflow:ellipsis}}
+
+/* Dark mode: the page is inverted to a soft dark grey; photos, logos, colour swatches
+   and the already-dark header/cards are flipped back so they keep their real colours. */
+html.dark{filter:invert(.9) hue-rotate(180deg);background:#fff}
+html.dark main img,html.dark main video,html.dark main canvas,html.dark main iframe,
+html.dark dialog img,html.dark dialog video,html.dark dialog canvas,
+html.dark main [style*="background-image"],html.dark dialog [style*="background-image"],
+html.dark main .brand-badge,html.dark dialog .brand-badge,
+html.dark body>aside,html.dark .ck-panel,html.dark .mp-panel,html.dark #toast
+{filter:hue-rotate(180deg) invert(1) contrast(1.25)}
+html.dark dialog{filter:invert(.9) hue-rotate(180deg)}
+html.dark dialog::backdrop{background:#000a}
+#themeToggle{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#themeToggle svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#themeToggle .tt-sun,html.dark #themeToggle .tt-moon{display:none}
+html.dark #themeToggle .tt-sun{display:block}
+@media(min-width:1025px){body>aside nav #themeToggle{width:40px;height:40px;padding:0!important;margin-left:2px}#themeToggle .tt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(prefers-reduced-motion:no-preference){html{transition:filter .25s}}
+@media(min-width:1025px) and (max-width:1440px){body>aside nav button{font-size:13px;padding:9px 10px}body>aside nav #themeToggle{width:36px;height:36px}}
+/* Phones/tablets: a filter on the header would trap the fixed menu drawer, so flip its parts instead */
+@media(max-width:1024px){html.dark body>aside{filter:none;background:#f4f4f4!important;border-color:#e6e6e6!important}
+ html.dark body>aside>*{filter:hue-rotate(180deg) invert(1) contrast(1.25)}}

@@ -45,3 +45,10 @@
  }
  window.SympleCalendar={render,events};
 })();
+
+// Dark mode toggle (saved per device). The <head> script applies it before first paint.
+(function(){const b=document.getElementById('themeToggle');if(!b)return;
+ const paint=()=>{const on=document.documentElement.classList.contains('dark');b.setAttribute('aria-pressed',String(on));b.title=on?'Light mode':'Dark mode';b.querySelector('.tt-label').textContent=on?'Light mode':'Dark mode';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',on?'#161616':'#1F1B16')};
+ b.addEventListener('click',()=>{const on=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',on);try{localStorage.setItem('sym-theme',on?'dark':'light')}catch{}paint()});
+ paint()})();
