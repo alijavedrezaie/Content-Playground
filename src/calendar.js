@@ -94,3 +94,11 @@
  document.addEventListener('click',e=>{if(document.getElementById('profileMenu')&&!e.target.closest?.('#profileMenu,#profileNav'))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('profileMenu')){close();btn.focus()}});
  btn.setAttribute('aria-haspopup','menu')})();
+
+// Planner toolbar: secondary actions live in a "More" dropdown next to Export plan.
+(function(){const btn=document.getElementById('moreActions'),menu=document.getElementById('moreMenu');if(!btn||!menu)return;
+ const set=open=>{menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))};
+ btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;set(open);if(open)menu.querySelector('button:not([hidden]):not(:disabled)')?.focus()});
+ menu.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>set(false))});
+ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest?.('.more-wrap'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});})();
