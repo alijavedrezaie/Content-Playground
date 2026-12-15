@@ -4,7 +4,7 @@
  const COLORS=['#E85D3F','#849b55','#3F6FB5','#B0568F','#D99A2B','#2F8A7E','#7A5CC2','#5B6B73'];
  const initials=n=>(String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('')||'?').toUpperCase();
  const colorOf=c=>{let x=0;for(const ch of String(c.id||c.name))x=(x*31+ch.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
- const avatar=(c,cls='bs-avatar')=>`<span class="${cls}" style="background:${colorOf(c)}" aria-hidden="true">${h(initials(c.name))}</span>`;
+ const avatar=(c,cls='bs-avatar')=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.logo||'')?`<span class="${cls} has-logo" aria-hidden="true"><img src="${c.logo}" alt=""></span>`:`<span class="${cls}" style="background:${colorOf(c)}" aria-hidden="true">${h(initials(c.name))}</span>`;
  const countFor=id=>state.items.filter(i=>i.clientId===id&&i.month===month).length;
  let host;const compact=window.matchMedia('(max-width: 1024px)');
  // Phones and tablets: the switcher lives inside the Menu drawer. Desktop: next to the logo.

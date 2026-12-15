@@ -836,3 +836,17 @@ button:not(.pc-add):not(.addcard):not(.today-tile):not(.close):not(.profile-avat
 .bs-list button,.nav-reveal nav#primaryNavigation button{border-radius:12px!important}
 @media(min-width:1025px){.nav-reveal nav#primaryNavigation button{border-radius:999px!important}}
 @media(max-width:700px){body>main #newContent{border-radius:50%!important}}
+
+/* Round brand avatars with optional logo */
+.bs-avatar,.bs-list .bs-avatar{border-radius:50%!important;overflow:hidden}
+.bs-avatar.has-logo,.brand-badge.has-logo{background:#fff!important;box-shadow:inset 0 0 0 1px #00000014}
+.bs-avatar img,.brand-badge img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.brand-badge{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#fff;font:700 14px 'Inter',sans-serif;letter-spacing:.02em}
+.brand-badge.big{width:72px;height:72px;font-size:24px}
+.clientbox-head{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.clientbox-head h3{margin:0}
+.logo-field{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px}
+.logo-field b{display:block;margin-bottom:2px}
+.logo-field .form-hint{margin:0 0 8px}
+.logo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.logo-actions button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px}
