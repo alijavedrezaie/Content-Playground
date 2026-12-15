@@ -99,15 +99,15 @@ function openItem(id,from){
       ${field('date','Publish date',draft.date,'date')}
       ${field('editDate','Edit by',draft.editDate||'','date')}
       ${field('location','Shoot location',draft.location||'')}
+      ${field('reference','Inspiration link',draft.reference,'url',true)}
+      ${safeURL(draft.reference)?`<a class="full" target="_blank" rel="noopener noreferrer" href="${esc(draft.reference)}">Open inspiration<i class="ic ic-external" aria-hidden="true"></i></a>`:''}
     </div>
     <details class="optional-details" ${draft.shots?.length?'open':''}><summary>Shot list <span>Optional</span></summary>
       <p class="form-hint">Every piece of content shows on Shoot day. Break it into shots only if that helps.</p>
       <div id="shotsEditor"></div><button type="button" id="addShot"><i class="ic ic-plus" aria-hidden="true"></i>Add a shot</button>
     </details>
-    <details class="optional-details" ${moreOpen?'open':''}><summary>More <span>Inspiration, image, brand due date</span></summary>
+    <details class="optional-details" ${moreOpen?'open':''}><summary>More <span>Image, brand due date</span></summary>
       <div class="fieldgrid">
-        ${field('reference','Inspiration link',draft.reference,'url',true)}
-        ${safeURL(draft.reference)?`<a class="full" target="_blank" rel="noopener noreferrer" href="${esc(draft.reference)}">Open inspiration<i class="ic ic-external" aria-hidden="true"></i></a>`:''}
         ${imageField()}
         ${field('dueDate','Due to the brand by',draft.dueDate||'','date')}
         ${(draft.slides||'').trim()?field('slides','Slides / script (older notes)',draft.slides,'textarea',true):''}
