@@ -1170,3 +1170,18 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 .pcards>.pcard,.pc-row,.pc-main,.pc-foot,.pc-info{min-width:0}
 .pc-info{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:700px){.pcards{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Workspace delete (team owners only) */
+.ws-row{display:flex;align-items:center;gap:8px}
+.ws-row>.ws-item{flex:1;min-width:0}
+.ws-del{flex:none;display:grid;place-items:center;width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:#fff!important;color:#8A2A16!important;cursor:pointer}
+.ws-del:hover{background:#FBEAE5!important;border-color:#F0C7BC!important}
+.ws-del .ic{width:16px;height:16px}
+.ws-del-dialog{text-align:left}
+.ws-del-dialog .cd-icon,.ws-del-dialog h2{margin-left:auto;margin-right:auto;text-align:center}
+.ws-del-dialog>p{text-align:center}
+.ws-del-field{display:grid;gap:8px;margin:16px 0 4px;font-size:13.5px;font-weight:500;color:#4a443a}
+.ws-del-field input{border:1px solid #E6E1D6;border-radius:12px;padding:11px 13px;font-size:16px;background:#FBFAF6}
+.ws-del-field input:focus{outline:none;border-color:#E2553A;box-shadow:0 0 0 4px rgba(226,85,58,.12);background:#fff}
+.ws-del-msg:empty{display:none}
+.cd-delete:disabled{opacity:.45;cursor:not-allowed}

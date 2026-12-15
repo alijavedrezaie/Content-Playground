@@ -17,9 +17,24 @@
   function paintWorkspaces(){const box=node('workspaceCards');if(!box)return;const sel=node('workspaceSelect');
    const icon=team=>team?'<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 6.2a3 3 0 0 1 0 5.6M17 14a5 5 0 0 1 3.5 5"/></svg>':'<svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
    const role=w=>w.owner_id===user?.id?'Owner':(workspace?.id===w.id?(myRole==='viewer'?'Viewer':'Editor'):'Member');
-   box.innerHTML=(workspaces||[]).map(w=>{const team=w.kind!=='personal',on=workspace?.id===w.id;return `<button type="button" role="radio" aria-checked="${on}" class="ws-item${on?' on':''}" data-ws="${esc(w.id)}"><span class="ws-ic${team?' team':''}" aria-hidden="true">${icon(team)}</span><span class="ws-text"><b>${esc(team?w.name:'My private plans')}</b><small>${team?'Team workspace · '+role(w):'Private · only you can see it'}</small></span>${on?'<span class="ws-current">Current</span>':'<span class="ws-switch">Switch</span>'}</button>`}).join('')||'<p class="muted">Sign in to see your workspaces.</p>';
+   box.innerHTML=(workspaces||[]).map(w=>{const team=w.kind!=='personal',on=workspace?.id===w.id;const canDel=team&&w.owner_id===user?.id;return `<div class="ws-row${canDel?' can-del':''}"><button type="button" role="radio" aria-checked="${on}" class="ws-item${on?' on':''}" data-ws="${esc(w.id)}"><span class="ws-ic${team?' team':''}" aria-hidden="true">${icon(team)}</span><span class="ws-text"><b>${esc(team?w.name:'My private plans')}</b><small>${team?'Team workspace · '+role(w):'Private · only you can see it'}</small></span>${on?'<span class="ws-current">Current</span>':'<span class="ws-switch">Switch</span>'}</button>${canDel?`<button type="button" class="ws-del" data-ws-del="${esc(w.id)}" aria-label="Delete workspace ${esc(w.name)}" title="Delete workspace"><i class="ic ic-trash" aria-hidden="true"></i></button>`:''}</div>`}).join('')||'<p class="muted">Sign in to see your workspaces.</p>';
    box.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{if(b.dataset.ws===workspace?.id)return;sel.value=b.dataset.ws;sel.dispatchEvent(new Event('change'))});
+   box.querySelectorAll('[data-ws-del]').forEach(b=>b.onclick=()=>deleteWorkspace(b.dataset.wsDel));
    const st=node('wsSyncState');if(st){const waiting=dirty||saving;st.classList.toggle('waiting',waiting);st.lastChild.textContent=waiting?'Changes waiting to sync':'Everything is synced'}}
+  function confirmWorkspaceDelete(w){return new Promise(res=>{let d=document.getElementById('wsDeleteDialog');if(!d){d=document.createElement('dialog');d.id='wsDeleteDialog';d.className='confirm-dialog ws-del-dialog';document.body.append(d)}
+    d.innerHTML=`<div class="cd-icon" aria-hidden="true"><i class="ic ic-trash"></i></div><h2>Delete “${esc(w.name)}”?</h2><p>This permanently deletes the workspace for everyone in it: all its brands, monthly plans, shot lists, team members, invitations and client sign-off links. It can’t be undone.</p><label class="field ws-del-field"><span>Type <b>${esc(w.name)}</b> to confirm</span><input type="text" autocomplete="off" spellcheck="false" aria-label="Workspace name"></label><p class="ws-del-msg" role="alert"></p><div class="cd-actions"><button type="button" data-cd="no">Cancel</button><button type="button" class="cd-delete" data-cd="yes" disabled>Delete</button></div>`;
+    const input=d.querySelector('input'),yes=d.querySelector('[data-cd=yes]');let done=false;const finish=v=>{if(done)return;done=true;d.close();res(v)};
+    input.oninput=()=>{yes.disabled=input.value!==w.name};input.onkeydown=e=>{if(e.key==='Enter'&&!yes.disabled){e.preventDefault();yes.click()}};
+    d.querySelector('[data-cd=no]').onclick=()=>finish(null);yes.onclick=()=>finish(input.value);d.oncancel=e=>{e.preventDefault();finish(null)};d.onclick=e=>{if(e.target===d)finish(null)};d.showModal();input.focus()})}
+  async function deleteWorkspace(id){const w=(workspaces||[]).find(x=>x.id===id);if(!w||!user||w.kind==='personal'||w.owner_id!==user.id)return;
+    const typed=await confirmWorkspaceDelete(w);if(typed==null)return;
+    const wasCurrent=workspace?.id===id;
+    const {error}=await sdk.rpc('planner_delete_workspace',{p_workspace:id,p_confirm_name:typed});
+    if(error){toast(/planner_delete_workspace|function/i.test(error.message)&&/not find|does not exist|schema cache/i.test(error.message)?'Deleting workspaces isn’t switched on yet. Run supabase/delete-workspace.sql in Supabase first.':error.message);return}
+    try{localStorage.removeItem('content-playground-account:'+user.id+':'+id)}catch{}
+    await refreshWorkspaces();
+    if(wasCurrent){const personal=workspaces.find(x=>x.kind==='personal')||workspaces[0];if(personal)await loadWorkspace(personal.id,true)}
+    toast('“'+w.name+'” was deleted.')}
   window.SympleWorkspaces={paint:()=>{try{paintWorkspaces()}catch(e){}}};
   // ---- Plan & billing (Stripe through the "billing" Supabase function) ----
   let billingFor=null,billingRow=null,billingCycle='month',billingBusy=false;

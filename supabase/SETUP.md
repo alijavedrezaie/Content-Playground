@@ -49,3 +49,7 @@ Lets you send a brand's month to a client who taps Approve, Change or Skip on ea
 2. Run `supabase/verify-signoff.sql`. It uses synthetic users and rolls back. It must finish with no FAIL error.
 
 What a client link can do: only call `planner_signoff_view` and `planner_signoff_answer` with its 64-character code. The code lives only in the link (after `#`, so it is not sent to web servers in logs) and the database stores a SHA-256 hash of it. Links expire after 30 days and can be turned off from the planner. A link shares a frozen copy of titles, ideas, captions, hooks, dates, pillars and shot titles; internal comments, people, notes and uploaded images are left out. The client page is `src/approve.html`; no new redirect URL is needed.
+
+## Deleting a team workspace
+
+Run `supabase/delete-workspace.sql` once in the SQL Editor. It adds `planner_delete_workspace`, which only the owner of a team workspace can use, and only after typing the workspace's exact name. Private workspaces can't be deleted this way. Deleting removes the workspace's plans, members, invitations and sign-off links, and it cannot be undone.
