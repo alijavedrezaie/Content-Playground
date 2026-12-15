@@ -1217,10 +1217,11 @@ window.PlannerProfile=(()=>{
   const $=id=>document.getElementById(id),details=$('profileDetailsForm'),preferences=$('profilePreferencesForm'),emailForm=$('profileEmailForm'),passwordForm=$('profilePasswordForm');
   let account=null,busy=false,personalDirty=false,preferencesDirty=false,emailDirty=false,lastPreferences='';
   const message=(id,text,error=false)=>{const node=$(id);node.textContent=text;node.classList.toggle('profile-error',error)};
-  const setBusy=value=>{busy=value;host.querySelectorAll('button,input,textarea,select').forEach(button=>button.disabled=value||!account)};
+  const controls=[...host.querySelectorAll('button,input,textarea,select')];const setBusy=value=>{busy=value;controls.forEach(button=>button.disabled=value||!account)};
   const fill=(form,values)=>Object.entries(values).forEach(([name,value])=>{if(form.elements.namedItem(name))form.elements.namedItem(name).value=value});
   const date=value=>{if(!value)return '—';const parsed=new Date(value);return Number.isFinite(parsed.getTime())?parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—'};
-  function receive(next){
+  function receive(next){try{receiveInner(next)}finally{setBusy(busy)}}
+  function receiveInner(next){
    const previousEmail=account?.email,previousPending=account?.pendingEmail,changed=account?.id!==next?.id;account=next;
    if(changed){personalDirty=false;preferencesDirty=false;emailDirty=false;busy=false;details.reset();preferences.reset();emailForm.reset();passwordForm.reset();host.querySelectorAll('[role=status]').forEach(node=>node.textContent='')}
    const profile=normalize(account?.profile||{}),name=profile.displayName||account?.email?.split('@')[0]||'Your profile';
@@ -1230,14 +1231,14 @@ window.PlannerProfile=(()=>{
    $('profileMemberSince').textContent=date(account?.createdAt);$('profileLastSignIn').textContent=date(account?.lastSignInAt);$('profileWorkspaceCount').textContent=account?String(account.workspaceCount||0):'—';
    if(!personalDirty)fill(details,profile);if(!preferencesDirty)fill(preferences,profile.preferences);
    if(!emailDirty){emailForm.elements.email.value='';if(account?.pendingEmail)message('profileEmailMessage','Pending change to '+account.pendingEmail+'. Check your inbox to confirm it.');else if(!changed&&(previousPending||previousEmail!==account?.email))message('profileEmailMessage',previousEmail!==account?.email?'Email address updated.':'No email change is pending.')}
-   const signature=JSON.stringify(profile.preferences);if(signature!==lastPreferences||changed){lastPreferences=signature;if(typeof applyAccountPreferences==='function')applyAccountPreferences(profile.preferences,changed&&!!account)}
+   const signature=JSON.stringify(profile.preferences);if(signature!==lastPreferences||changed){lastPreferences=signature;if(typeof applyAccountPreferences==='function'){try{applyAccountPreferences(profile.preferences,changed&&!!account)}catch(error){console.error('Could not apply account preferences',error)}}}
    setBusy(busy);
   }
   async function run(statusId,operation,success){
-   if(busy||!account)return;const id=account.id;setBusy(true);message(statusId,'Saving…');
+   if(busy||!account)return;const id=account.id;setBusy(true);const unstick=setTimeout(()=>{if(busy&&account?.id===id){setBusy(false);message(statusId,'This is taking longer than usual. You can keep editing.',true)}},30000);message(statusId,'Saving…');
    try{const result=await operation();if(account?.id!==id)return;success(result);}
    catch(error){if(account?.id===id)message(statusId,error.message||'Could not save. Please try again.',true)}
-   finally{if(account?.id===id)setBusy(false)}
+   finally{clearTimeout(unstick);if(account?.id===id)setBusy(false)}
   }
   details.oninput=()=>personalDirty=true;preferences.oninput=()=>preferencesDirty=true;emailForm.oninput=()=>emailDirty=true;
   details.onsubmit=event=>{event.preventDefault();const values=Object.fromEntries(new FormData(details));if(values.website){try{const url=new URL(values.website);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw Error();}catch{message('profileDetailsMessage','Enter a complete http or https website address.',true);return}}
