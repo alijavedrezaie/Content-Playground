@@ -25,7 +25,7 @@
   const wk=Array.from({length:7},(_,k)=>new Date(2024,0,1+k).toLocaleDateString(undefined,{weekday:'short'}));
   const cells=[];for(let k=0;k<lead;k++)cells.push('<div class="cal-cell pad" aria-hidden="true"></div>');
   for(let d=1;d<=days;d++){const iso=month+'-'+pad(d),evs=by[iso]||[],more=evs.length>3?evs.length-3:0;
-   cells.push(`<div class="cal-cell${iso===today?' today':''}${evs.length?' has':''}" data-cal-day="${iso}"><span class="cal-d">${d}</span><div class="cal-evs">${evs.slice(0,more?2:3).map(e=>chip(e,all)).join('')}${more?`<button type="button" class="cal-more" data-cal-dayopen="${iso}">+${more+1} more</button>`:''}</div></div>`)}
+   cells.push(`<div class="cal-cell${iso===today?' today':''}${evs.length?' has':''}" data-cal-day="${iso}"><div class="cal-top"><button type="button" class="cal-add" data-cal-add="${iso}" aria-label="Add something on ${h(new Date(y,mo-1,d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}" aria-haspopup="menu">+</button><span class="cal-d">${d}</span></div><div class="cal-evs">${evs.slice(0,more?2:3).map(e=>chip(e,all)).join('')}${more?`<button type="button" class="cal-more" data-cal-dayopen="${iso}">+${more+1} more</button>`:''}</div></div>`)}
   while(cells.length%7)cells.push('<div class="cal-cell pad" aria-hidden="true"></div>');
   const counts={shoot:0,edit:0,publish:0,due:0};list.forEach(e=>counts[e.kind]++);
   const agenda=list.length?Object.keys(by).sort().map(iso=>{const dt=new Date(iso+'T12:00:00');return `<div class="cal-aday${iso===today?' today':''}"><div class="cal-adate"><b>${dt.getDate()}</b><span>${h(dt.toLocaleDateString(undefined,{weekday:'short'}))}</span></div><div class="cal-aevs">${by[iso].map(e=>chip(e,all)).join('')}</div></div>`}).join(''):'';
@@ -41,7 +41,15 @@
    root.querySelectorAll('[data-cal-shoot]').forEach(b=>b.onclick=()=>{const [bid,m]=b.dataset.calShoot.split('|');if(state.clients.some(c=>c.id===bid)){clientId=bid;month=m;save()}view='shoot';window.render()});
    root.querySelectorAll('[data-cal-dayopen]').forEach(b=>b.onclick=()=>{const cell=b.closest('.cal-cell'),box=cell.querySelector('.cal-evs');box.innerHTML=(by[b.dataset.calDayopen]||[]).map(x=>chip(x,all)).join('');cell.classList.add('expanded');wire(box)})};
   wire(document.getElementById('content'));
-  document.querySelectorAll('.cal-cell[data-cal-day]').forEach(c=>c.ondblclick=e=>{if(e.target.closest('button'))return;openItem(null,{date:c.dataset.calDay,month})});
+  const closeMenu=()=>document.querySelector('.cal-menu')?.remove();
+  document.querySelectorAll('[data-cal-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();const open=b.parentNode.querySelector('.cal-menu');closeMenu();if(open)return;
+   const iso=b.dataset.calAdd,key=clientId+'|'+month,cur=state.shoots?.[key]?.date;
+   const m=document.createElement('div');m.className='cal-menu';m.setAttribute('role','menu');
+   m.innerHTML=`<p>${h(new Date(iso+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</p>${['Reel','Carousel','Post'].map(t=>`<button type="button" role="menuitem" data-new="${t}"><i class="t-dot t-${t.toLowerCase()}"></i>${t}</button>`).join('')}<button type="button" role="menuitem" data-shoot><i class="t-dot t-shoot"></i>${cur&&cur!==iso?'Move shoot day here':cur===iso?'Open shoot day':'Shoot day'}</button>`;
+   b.parentNode.appendChild(m);m.querySelector('button').focus();
+   m.querySelectorAll('[data-new]').forEach(x=>x.onclick=()=>{closeMenu();openItem(null,{type:x.dataset.new,date:iso,month,clientId})});
+   m.querySelector('[data-shoot]').onclick=()=>{closeMenu();state.shoots=state.shoots||{};state.shoots[key]={...(state.shoots[key]||{}),date:iso};save();view='shoot';window.render();toast&&toast('Shoot day set for '+new Date(iso+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})+'.')}});
+  if(!render.bound){render.bound=true;document.addEventListener('click',e=>{if(!e.target.closest?.('.cal-menu'))document.querySelector('.cal-menu')?.remove()});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.cal-menu')?.remove()})}
  }
  window.SympleCalendar={render,events};
 })();

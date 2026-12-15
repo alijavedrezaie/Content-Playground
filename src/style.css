@@ -989,3 +989,20 @@ html.dark #themeToggle .tt-sun{display:block}
  .workspace .heading{padding-right:140px}
  html.dark body>aside .nav-avatar.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25)}
 }
+/* Calendar: + on hover to add something on that day */
+.cal-cell{position:relative}
+.cal-top{display:flex;align-items:center;justify-content:space-between}
+.cal-top .cal-d{margin-left:auto}
+.cal-add{width:26px;height:26px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid var(--line)!important;background:#fff!important;color:#1F1B16!important;font-size:17px;line-height:1;font-weight:500;opacity:0;transform:scale(.85);transition:opacity .15s,transform .15s}
+.cal-cell:hover .cal-add,.cal-add:focus-visible,.cal-add[aria-expanded=true],.cal-cell:has(.cal-menu) .cal-add{opacity:1;transform:none}
+.cal-add:hover{background:#1F1B16!important;color:#fff!important;border-color:#1F1B16!important}
+@media(hover:none){.cal-add{opacity:.6;transform:none}}
+.cal-menu{position:absolute;top:38px;left:8px;z-index:20;min-width:180px;padding:6px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px #1f1b1626;display:grid;gap:2px;animation:ckIn .18s cubic-bezier(.2,.8,.2,1)}
+.cal-grid .cal-cell:nth-child(7n) .cal-menu,.cal-grid .cal-cell:nth-child(7n+6) .cal-menu{left:auto;right:8px}
+.cal-menu p{margin:4px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a857b}
+.cal-menu button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;border:0!important;background:transparent!important;padding:9px 12px!important;font-size:14px;border-radius:10px!important}
+.cal-menu button:hover,.cal-menu button:focus-visible{background:#f3f3f1!important}
+.t-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#999}
+.t-dot.t-reel{background:#E2553A}.t-dot.t-carousel{background:#6B4FA0}.t-dot.t-post{background:#D99A2B}.t-dot.t-shoot{background:#1F1B16}
+.cal-grid{overflow:visible}
+.cal-grid>.cal-wk:first-child{border-top-left-radius:17px}.cal-grid>.cal-wk:nth-child(7){border-top-right-radius:17px}
