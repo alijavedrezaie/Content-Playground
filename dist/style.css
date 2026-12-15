@@ -1085,3 +1085,26 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
  body>main .metric div>span{display:block;margin-top:3px;font-size:11.5px!important;line-height:1.25!important;color:#6f6a60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body>main .metric .m-long{display:none}
 }
+
+/* Phones: month, Clock in, Export and More on one row */
+.mp-short{display:none}
+@media(max-width:700px){
+ body[data-view=board] .toolbar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important}
+ body[data-view=board] .toolbar>div:first-child{flex:1 1 auto;min-width:0;display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+ body[data-view=board] .toolbar>.toolbar-actions{flex:none;gap:6px!important;padding:0!important}
+ body[data-view=board] .mp-long{display:none}
+ body[data-view=board] .mp-short{display:inline}
+ body[data-view=board] .mp-chip{padding:8px 12px 8px 10px!important;gap:6px;font-size:14px!important}
+ body[data-view=board] #clockToggle{padding-left:12px!important;padding-right:12px!important;font-size:14px!important;white-space:nowrap}
+ body[data-view=board] .toolbar .tb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ body[data-view=board] #export,body[data-view=board] #moreActions{width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;justify-content:center;border-radius:50%!important;flex:none}
+ body[data-view=board] .toolbar-actions .ic{margin:0!important}
+}
+@media(max-width:700px){
+ body[data-view=board] .toolbar>.toolbar-actions{width:auto!important;max-width:none!important;margin:0!important;flex:0 0 auto!important}
+ body[data-view=board] .toolbar>div:first-child{width:auto!important;flex:1 1 0!important;overflow:visible}
+ body[data-view=board] .toolbar>div:first-child .mp{flex:0 1 auto!important;min-width:0}
+ body[data-view=board] .toolbar>div:first-child .mp-chip{width:auto!important}
+ body[data-view=board] .toolbar #export{display:grid!important;place-items:center}
+}
+@media(max-width:700px){body[data-view=board] .more-menu{left:auto!important;right:0!important}}
