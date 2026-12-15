@@ -973,3 +973,19 @@ html.dark #themeToggle .tt-sun{display:block}
  html.dark body>aside{filter:none}
  html.dark body>aside .bs-avatar,html.dark body>aside img:not(.brand-logo-ink){filter:hue-rotate(180deg) invert(1) contrast(1.25)}
 }
+
+/* Profile picture instead of the word Profile; Create content at the top of the sidebar */
+.nav-avatar{width:30px!important;height:30px!important;border-radius:50%!important;font-size:11px!important;flex:none;display:inline-grid!important;place-items:center;color:#fff;background-color:#8aae9d;background-size:cover;background-position:center;font-weight:700}
+@media(max-width:1024px){body>aside #profileNav{display:flex;align-items:center;gap:12px}}
+@media(min-width:1025px){
+ body>aside #profileNav{width:44px!important;height:44px!important;padding:0!important;justify-content:center;border-radius:50%!important;right:28px;top:20px}
+ body>aside #profileNav .nav-avatar{width:36px!important;height:36px!important;font-size:13px!important}
+ body>aside #profileNav .pn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ body>aside #profileNav[aria-expanded="true"],body>aside #profileNav.active{background:#fff!important;border-color:#1F1B16!important;box-shadow:0 0 0 2px #1F1B16}
+ body>aside nav #themeToggle{right:84px;top:21px}
+ body>main #newContent{margin-right:0}
+ body>aside #newContent.side-create{width:100%!important;height:46px!important;margin:0 0 20px!important;padding:0 16px!important;font-size:15px!important;font-weight:600;border-radius:999px!important;display:flex!important;align-items:center;justify-content:center;gap:8px;position:static}
+ body>aside #newContent.side-create .ic{width:18px!important;height:18px!important;position:static;margin:0!important}
+ .workspace .heading{padding-right:140px}
+ html.dark body>aside .nav-avatar.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25)}
+}

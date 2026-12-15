@@ -52,3 +52,8 @@
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',on?'#161616':'#1F1B16')};
  b.addEventListener('click',()=>{const on=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',on);try{localStorage.setItem('sym-theme',on?'dark':'light')}catch{}paint()});
  paint()})();
+
+// Desktop: Create content lives at the top of the left sidebar; phones keep the round + in the page header.
+(function(){const btn=document.getElementById('newContent');if(!btn)return;const home=btn.parentNode,mq=matchMedia('(min-width:1025px)');
+ const place=()=>{const aside=document.querySelector('body>aside');if(mq.matches&&aside){const nav=aside.querySelector('.nav-reveal');if(btn.parentNode!==aside||btn.nextElementSibling!==nav)aside.insertBefore(btn,nav);btn.classList.add('side-create')}else{if(btn.parentNode!==home)home.appendChild(btn);btn.classList.remove('side-create')}};
+ mq.addEventListener?.('change',place);place();})();

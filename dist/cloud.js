@@ -222,7 +222,7 @@
   function leaveLive(){const ch=live;live=null;liveOK=false;peers=new Map();if(ch)sdk?.removeChannel(ch);paintPeers()}
   function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>Array.from(w)[0]||'').join('').slice(0,2).toUpperCase()||'?'}
   function paintPeers(){let box=node('livePeers');const btn=node('newContent');
-    if(!box&&btn){box=document.createElement('span');box.id='livePeers';box.className='live-peers';box.setAttribute('role','status');btn.before(box)}
+    if(!box&&btn){box=document.createElement('span');box.id='livePeers';box.className='live-peers';box.setAttribute('role','status');const hd=document.querySelector('.workspace .heading');hd&&btn.parentNode!==hd?hd.appendChild(box):btn.before(box)}
     const list=[...peers.values()];if(box){box.hidden=!list.length;box.innerHTML=list.slice(0,5).map(p=>`<span class="lp-avatar" style="--c:${/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#8aae9d'}" title="${esc(p.name)}${p.editing?' is editing a card':' is here'}">${esc(initials(p.name))}</span>`).join('')+(list.length>5?`<span class="lp-more">+${list.length-5}</span>`:'')+(list.length?`<span class="lp-label">${list.length===1?esc(list[0].name)+' is here':list.length+' teammates here'}</span>`:'')}
     document.querySelectorAll('.pc-live,.live-note').forEach(e=>e.remove());
     list.filter(p=>p.editing).forEach(p=>{const card=document.querySelector(`.pcard[data-item="${CSS.escape(p.editing)}"] .pc-main`);if(card){const b=document.createElement('span');b.className='pc-live';b.style.setProperty('--c',/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#8aae9d');b.textContent=`${p.name} is editing`;card.prepend(b)}
