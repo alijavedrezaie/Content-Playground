@@ -940,3 +940,36 @@ html.dark #themeToggle .tt-sun{display:block}
 /* Phones/tablets: a filter on the header would trap the fixed menu drawer, so flip its parts instead */
 @media(max-width:1024px){html.dark body>aside{filter:none;background:#f4f4f4!important;border-color:#e6e6e6!important}
  html.dark body>aside>*{filter:hue-rotate(180deg) invert(1) contrast(1.25)}}
+
+/* Desktop: navigation in a white left sidebar (Profile + dark mode stay top right) */
+.brand-logo-ink{display:none}
+.nav-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1024px){body>aside nav .nav-ic{display:none}}
+@media(min-width:1025px){
+ body>aside{position:fixed!important;top:0;left:0;bottom:0;width:248px!important;height:auto!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:26px 18px 22px!important;background:#fff!important;border-right:1px solid var(--line)!important;border-bottom:0!important;z-index:60;overflow:visible}
+ body>main{margin-left:248px!important;width:calc(100% - 248px)!important}
+ body>aside .brand{margin:0 6px 22px;display:block}
+ body>aside .brand .brand-logo{display:none}
+ body>aside .brand .brand-logo-ink{display:block;height:24px;width:auto}
+ body>aside #brandSwitch{margin:0 0 22px;width:100%}
+ body>aside .bs-button{width:100%;background:#f7f7f5!important;color:var(--ink)!important;border:1px solid var(--line)!important;justify-content:flex-start}
+ body>aside .bs-button .bs-name{flex:1;text-align:left;max-width:none!important}
+ body>aside .bs-panel{left:0;right:auto;min-width:100%}
+ body>aside .nav-reveal{display:block!important;flex:none}
+ body>aside nav#primaryNavigation{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;gap:4px!important;flex:none!important}
+ body>aside nav .nav-label,body>aside nav .nav-label:first-child{display:block!important;flex:none!important;width:auto!important;height:auto!important;margin:14px 14px 6px!important;padding:0!important;background:none!important;opacity:1!important;font:600 11px 'Inter',sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#8a857b!important;align-self:auto!important}
+ body>aside nav .nav-label:first-child{margin-top:0!important}
+ body>aside nav .nav-sep{display:none!important}
+ body>aside nav button[data-view]{display:flex!important;align-items:center;gap:12px;width:100%;text-align:left;justify-content:flex-start;padding:11px 14px!important;font-size:15px!important;font-weight:500;color:#4a463f!important;background:transparent!important;border:0!important;transform:none!important}
+ body>aside nav button[data-view]:hover{background:#f3f3f1!important;color:var(--ink)!important}
+ body>aside nav button[data-view].active{background:#1F1B16!important;color:#fff!important}
+ body>aside #profileNav,body>aside nav #themeToggle{position:fixed;top:22px;z-index:61;height:42px;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;font-size:14px!important;display:inline-flex!important;align-items:center;gap:8px;transform:none!important}
+ body>aside #profileNav{right:32px;padding:0 16px 0 12px!important}
+ body>aside #profileNav .nav-ic{width:18px;height:18px}
+ body>aside nav #themeToggle{right:150px;width:42px!important;padding:0!important}
+ body>aside #profileNav:hover,body>aside nav #themeToggle:hover{background:#f3f3f1!important}
+ body>aside #profileNav[aria-expanded="true"],body>aside #profileNav.active{background:#1F1B16!important;color:#fff!important;border-color:#1F1B16!important}
+ body>main #newContent{margin-right:200px}
+ html.dark body>aside{filter:none}
+ html.dark body>aside .bs-avatar,html.dark body>aside img:not(.brand-logo-ink){filter:hue-rotate(180deg) invert(1) contrast(1.25)}
+}
