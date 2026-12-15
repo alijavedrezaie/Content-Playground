@@ -1006,3 +1006,6 @@ html.dark #themeToggle .tt-sun{display:block}
 .t-dot.t-reel{background:#E2553A}.t-dot.t-carousel{background:#6B4FA0}.t-dot.t-post{background:#D99A2B}.t-dot.t-shoot{background:#1F1B16}
 .cal-grid{overflow:visible}
 .cal-grid>.cal-wk:first-child{border-top-left-radius:17px}.cal-grid>.cal-wk:nth-child(7){border-top-right-radius:17px}
+/* Keep the calendar + a small circle at every screen size */
+.cal-grid .cal-add{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-height:28px!important;flex:0 0 28px!important;align-self:center!important;box-sizing:border-box!important;padding:0!important;margin:0!important;line-height:1!important;font-size:17px!important;border-radius:50%!important}
+.cal-grid .cal-top{min-height:28px;align-items:center!important}
