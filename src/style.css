@@ -789,4 +789,4 @@ body.view-only .brand-del{display:none!important}
 .metric>i{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0!important;border-radius:50%!important;aspect-ratio:1}
 .metric>i .ic{padding:0!important;border-radius:0!important;width:18px;height:18px}
 @media(max-width:700px){.metric>i{width:36px;height:36px}.metric>i .ic{width:16px;height:16px}}
-@media(max-width:700px){body>main #newContent{border-radius:50%!important}}
+@media(max-width:700px){body>main #newContent{border-radius:50%!important;position:relative}body>main #newContent .ic{position:absolute;inset:0;margin:auto!important}}
