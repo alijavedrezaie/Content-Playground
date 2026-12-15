@@ -59,7 +59,7 @@
   d.querySelector('#clockCsv').onclick=()=>{const rows=[['Brand','Month','Type','Start','End','Minutes worked','Break minutes'],...list.map(e=>[client().name,e.month,e.kind,e.start,e.end,e.minutes,e.breakMinutes||0])];download(rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n',client().name.replace(/[^a-z0-9]/gi,'-')+'-'+month+'-time.csv','text/csv');toast('Time log downloaded.')};
   if(!d.open)d.showModal();
  }
- window.SympleClock={afterRender:()=>{draw();window.SympleMonth?.draw()},clockIn,clockOut,startBreak,endBreak,active:()=>data().active,totals,openLog};
+ window.SympleClock={afterRender:()=>{draw();window.SympleMonth?.draw();window.SympleWorkspaces?.paint()},clockIn,clockOut,startBreak,endBreak,active:()=>data().active,totals,openLog};
 })();
 
 // Month picker in the same style as the clock card: a compact chip that opens a small dark card
