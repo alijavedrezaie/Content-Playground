@@ -850,3 +850,27 @@ button:not(.pc-add):not(.addcard):not(.today-tile):not(.close):not(.profile-avat
 .logo-field .form-hint{margin:0 0 8px}
 .logo-actions{display:flex;gap:8px;flex-wrap:wrap}
 .logo-actions button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px}
+
+/* Month picker card, styled like the clock card but compact */
+.mp-native{display:none!important}
+.mp{position:relative;display:inline-flex}
+.toolbar>div:first-child .mp{flex:1;min-width:0}
+.mp-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;white-space:nowrap;font-weight:600;min-width:0}
+.toolbar>div:first-child .mp-chip{width:100%}
+.mp-chip span{overflow:hidden;text-overflow:ellipsis}
+.mp-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mp-panel{position:absolute;top:calc(100% + 10px);left:0;z-index:40;width:264px;padding:8px;border-radius:22px;background:#1F1B16;box-shadow:0 24px 60px #1f1b1640;display:grid;gap:8px;animation:ckIn .22s cubic-bezier(.2,.8,.2,1)}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px;border-radius:15px;background:#fff;color:#1F1B16}
+.mp-year{display:grid;text-align:center;min-width:0}
+.mp-year b{font:800 22px/1.1 'Bricolage Grotesque',sans-serif}
+.mp-year span{font-size:12px;color:#5d584f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-nav{width:32px;height:32px;padding:0!important;display:grid;place-items:center;font-size:20px;line-height:1;border-radius:50%!important;background:#f3f3f1!important;border:0!important;color:#1F1B16!important}
+.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border-radius:15px;background:#2b2620}
+.mp-m{position:relative;padding:8px 0!important;font-size:13px;font-weight:600;background:transparent!important;color:#e7e2d8!important;border:1px solid #ffffff1f!important;justify-content:center}
+.mp-m:hover{border-color:#ffffff66!important}
+.mp-m.now{border-color:#E2553A!important}
+.mp-m.on{background:#fff!important;color:#1F1B16!important;border-color:#fff!important}
+.mp-m i{position:absolute;top:5px;right:9px;width:5px;height:5px;border-radius:50%;background:#E2553A}
+.mp-today{justify-self:center;background:transparent!important;border:0!important;color:#cfc8bb!important;font-size:12.5px;padding:2px 10px 4px!important}
+@media(max-width:700px){.mp-panel{position:fixed;left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto}}
+@media(prefers-reduced-motion:reduce){.mp-panel{animation:none}}

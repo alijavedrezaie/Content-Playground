@@ -59,5 +59,31 @@
   d.querySelector('#clockCsv').onclick=()=>{const rows=[['Brand','Month','Type','Start','End','Minutes worked','Break minutes'],...list.map(e=>[client().name,e.month,e.kind,e.start,e.end,e.minutes,e.breakMinutes||0])];download(rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n',client().name.replace(/[^a-z0-9]/gi,'-')+'-'+month+'-time.csv','text/csv');toast('Time log downloaded.')};
   if(!d.open)d.showModal();
  }
- window.SympleClock={afterRender:draw,clockIn,clockOut,startBreak,endBreak,active:()=>data().active,totals,openLog};
+ window.SympleClock={afterRender:()=>{draw();window.SympleMonth?.draw()},clockIn,clockOut,startBreak,endBreak,active:()=>data().active,totals,openLog};
+})();
+
+// Month picker in the same style as the clock card: a compact chip that opens a small dark card
+// with the year on a white tile and the 12 months as pills (dots show months with content).
+(function(){
+ const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let open=false,year=null;
+ const pad=n=>String(n).padStart(2,'0');
+ const label=m=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
+ const cal='<svg class="mp-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+ function draw(){const inp=document.getElementById('monthSelect');if(!inp||!/^\d{4}-\d{2}$/.test(month||''))return;inp.classList.add('mp-native');
+  let host=document.getElementById('monthPick');if(!host){host=document.createElement('div');host.id='monthPick';host.className='mp';inp.after(host)}
+  if(year===null||!open)year=Number(month.slice(0,4));
+  const now=new Date(),thisM=now.getFullYear()+'-'+pad(now.getMonth()+1),counts={};
+  state.items.forEach(i=>{if(i.clientId===clientId&&String(i.month||'').startsWith(year+'-'))counts[i.month]=(counts[i.month]||0)+1});
+  host.innerHTML=`<button type="button" class="mp-chip" aria-haspopup="dialog" aria-expanded="${open}" aria-label="Content month: ${h(label(month))}. Change month">${cal}<span>${h(label(month))}</span></button>`+(open?`<div class="mp-panel" role="dialog" aria-label="Choose a month">
+   <div class="mp-top"><button type="button" class="mp-nav" data-y="-1" aria-label="Previous year">‹</button><div class="mp-year"><b>${year}</b><span>${h(client().name)}</span></div><button type="button" class="mp-nav" data-y="1" aria-label="Next year">›</button></div>
+   <div class="mp-grid">${Array.from({length:12},(_,k)=>{const m=year+'-'+pad(k+1),n=counts[m]||0;return `<button type="button" class="mp-m${m===month?' on':''}${m===thisM?' now':''}" data-m="${m}" aria-pressed="${m===month}" title="${n?n+' planned':'Nothing planned yet'}">${new Date(year,k,1).toLocaleDateString(undefined,{month:'short'})}${n?'<i aria-hidden="true"></i>':''}</button>`}).join('')}</div>
+   ${month!==thisM?`<button type="button" class="mp-today" data-m="${thisM}">Jump to this month</button>`:''}</div>`:'');
+  host.querySelector('.mp-chip').onclick=()=>{open=!open;draw();if(open)host.querySelector('.mp-m.on,.mp-m')?.focus()};
+  host.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{year+=Number(b.dataset.y);draw()});
+  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{open=false;inp.value=b.dataset.m;inp.dispatchEvent(new Event('change',{bubbles:true}));draw()});
+ }
+ document.addEventListener('click',e=>{if(open&&e.target.isConnected&&!e.target.closest?.('#monthPick')){open=false;draw()}});
+ document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){open=false;draw();document.querySelector('.mp-chip')?.focus()}});
+ window.SympleMonth={draw};
 })();
