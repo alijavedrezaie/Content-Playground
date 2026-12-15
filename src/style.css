@@ -1009,3 +1009,16 @@ html.dark #themeToggle .tt-sun{display:block}
 /* Keep the calendar + a small circle at every screen size */
 .cal-grid .cal-add{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-height:28px!important;flex:0 0 28px!important;align-self:center!important;box-sizing:border-box!important;padding:0!important;margin:0!important;line-height:1!important;font-size:17px!important;border-radius:50%!important}
 .cal-grid .cal-top{min-height:28px;align-items:center!important}
+/* Profile dropdown */
+.pm{position:fixed;top:72px;right:28px;z-index:80;width:260px;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 22px 50px #1f1b1626;display:grid;gap:2px;animation:ckIn .18s cubic-bezier(.2,.8,.2,1)}
+.pm-head{display:flex;align-items:center;gap:12px;padding:8px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;min-width:0}
+.pm-head>div{display:grid;min-width:0}
+.pm-head b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-head small{font-size:12.5px;color:#6f6a60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm .pm-av{width:40px!important;height:40px!important;font-size:14px!important}
+.pm button{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;width:100%;border:0!important;background:transparent!important;padding:10px 12px!important;font-size:14px;font-weight:500;color:var(--ink);border-radius:12px!important}
+.pm button:hover,.pm button:focus-visible{background:#f3f3f1!important}
+.pm-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#6f6a60}
+.pm hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.pm .pm-out{color:#B8361C}.pm .pm-out .pm-ic{color:#B8361C}
+html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25)}

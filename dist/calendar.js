@@ -65,3 +65,32 @@
 (function(){const btn=document.getElementById('newContent');if(!btn)return;const home=btn.parentNode,mq=matchMedia('(min-width:1025px)');
  const place=()=>{const aside=document.querySelector('body>aside');if(mq.matches&&aside){const nav=aside.querySelector('.nav-reveal');if(btn.parentNode!==aside||btn.nextElementSibling!==nav)aside.insertBefore(btn,nav);btn.classList.add('side-create')}else{if(btn.parentNode!==home)home.appendChild(btn);btn.classList.remove('side-create')}};
  mq.addEventListener?.('change',place);place();})();
+
+// Desktop: clicking the profile photo opens a small account menu instead of jumping to the Profile page.
+(function(){const btn=document.getElementById('profileNav');if(!btn)return;const mq=matchMedia('(min-width:1025px)');
+ const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ic=d=>`<svg class="pm-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+ const ITEMS=[['profile','Personal details',ic('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')],
+  ['security','Email & password',ic('<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>')],
+  ['preferences','Preferences',ic('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')],
+  ['workspace','Workspace & team',ic('<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 6.2a3 3 0 0 1 0 5.6M17 14a5 5 0 0 1 3.5 5"/>')],
+  ['billing','Plan & billing',ic('<rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10.5h17M7.5 15h3"/>')],
+  ['data','Backups',ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')]];
+ const close=()=>{document.getElementById('profileMenu')?.remove();btn.setAttribute('aria-haspopup','menu')};
+ const go=tab=>{close();const bar=document.getElementById('accountBar');if(!bar){toast('Account settings are not configured for this copy.');return}
+  try{sessionStorage.setItem('sym-profile-tab',tab)}catch{}if(bar.hidden)toggleProfile();window.SympleProfileTab?.(tab);scrollTo({top:0})};
+ function open(){close();const name=document.getElementById('profileDisplayName')?.textContent.trim()||'Your profile',email=document.getElementById('profileSummaryEmail')?.textContent.trim()||'',av=document.getElementById('profileNavAvatar');
+  const m=document.createElement('div');m.id='profileMenu';m.className='pm';m.setAttribute('role','menu');
+  m.innerHTML=`<div class="pm-head"><span class="profile-avatar nav-avatar pm-av${av?.classList.contains('has-photo')?' has-photo':''}" style="${av?h(av.getAttribute('style')||''):''}">${av&&!av.classList.contains('has-photo')?h(av.textContent):''}</span><div><b>${h(name)}</b>${email&&email!=='—'?`<small>${h(email)}</small>`:''}</div></div>
+   ${ITEMS.map(([t,l,i])=>`<button type="button" role="menuitem" data-pm="${t}">${i}${h(l)}</button>`).join('')}
+   <hr><button type="button" role="menuitem" data-pm-theme>${ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')}${document.documentElement.classList.contains('dark')?'Light mode':'Dark mode'}</button>
+   ${document.getElementById('accountLogout')?`<button type="button" role="menuitem" data-pm-out class="pm-out">${ic('<path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 16l4-4-4-4M14 12H4.5"/>')}Log out</button>`:''}`;
+  document.body.appendChild(m);btn.setAttribute('aria-expanded','true');
+  m.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>go(b.dataset.pm));
+  m.querySelector('[data-pm-theme]').onclick=()=>{close();document.getElementById('themeToggle')?.click()};
+  const out=m.querySelector('[data-pm-out]');if(out)out.onclick=()=>{close();document.getElementById('accountLogout')?.click()};
+  m.querySelector('button').focus()}
+ btn.addEventListener('click',e=>{if(!mq.matches)return;e.stopImmediatePropagation();e.preventDefault();document.getElementById('profileMenu')?(close(),btn.setAttribute('aria-expanded',String(!document.getElementById('accountBar')?.hidden))):open()},true);
+ document.addEventListener('click',e=>{if(document.getElementById('profileMenu')&&!e.target.closest?.('#profileMenu,#profileNav'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('profileMenu')){close();btn.focus()}});
+ btn.setAttribute('aria-haspopup','menu')})();
