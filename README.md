@@ -150,3 +150,5 @@ One-time setup: run `supabase/roles.sql` in the Supabase SQL Editor (after `real
 
 In a team workspace, Manage team → **Bring in your existing plans** copies chosen brands from your private
 plans (content, inspiration, shoot days). Private plans are not changed, and copying twice doesn't duplicate.
+
+Clock card (Dec 2026): Clock in opens a card with the brand, date, time zone and a live analog clock, a large work timer, Start break / End break, and Clock out. Break time is tracked separately and excluded from worked minutes (CSV has a Break minutes column).

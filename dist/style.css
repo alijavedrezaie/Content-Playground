@@ -792,3 +792,39 @@ body.view-only .brand-del{display:none!important}
 @media(max-width:700px){body>main #newContent{border-radius:50%!important;position:relative}body>main #newContent .ic{position:absolute;inset:0;margin:auto!important}}
 
 /* Clean white look (Dec 15): page and card backgrounds are white, neutral grey lines */
+
+/* Clock card (Dec 15): place tile with an analog clock, big work timer, breaks */
+.clock-run.paused{background:#fff;color:#1F1B16;border-color:#E9A93B}
+.clock-run.paused .rec-dot{background:#E9A93B;animation:none}
+.ck-panel{position:absolute;top:calc(100% + 10px);left:0;z-index:40;width:320px;padding:10px;border-radius:26px;background:#1F1B16;box-shadow:0 24px 60px #1f1b1640;display:grid;gap:8px;animation:ckIn .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes ckIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.ck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 14px 16px 18px;border-radius:18px;background:#fff;color:#1F1B16}
+.ck-where{display:grid;gap:2px;min-width:0}
+.ck-where b{font:800 26px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-where span{font-size:13px;color:#5d584f}
+.ck-face{width:86px;height:86px;flex:none}
+.ck-rim{fill:#fff;stroke:#1F1B16;stroke-width:2.5}
+.ck-tick{stroke:#b9b4aa;stroke-width:1}.ck-tick.big{stroke:#1F1B16;stroke-width:2}
+.ck-h,.ck-m,.ck-s{stroke-linecap:round}
+.ck-h{stroke:#1F1B16;stroke-width:4}.ck-m{stroke:#1F1B16;stroke-width:2.6}.ck-s{stroke:#E2553A;stroke-width:1.3}
+.ck-pin{fill:#E2553A}
+.ck-bottom{display:grid;gap:4px;justify-items:start;padding:16px 18px 16px;border-radius:18px;background:#2b2620;color:#fff}
+.ck-bottom.on-break{background:#3a2f1a}
+.ck-label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#cfc8bb}
+.ck-big{font:300 52px/1 'Inter',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.ck-sub{font-size:13px;color:#e9c77b}.ck-sub b{font-variant-numeric:tabular-nums;font-weight:600}
+.ck-kinds{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ck-kind{border-radius:999px!important;padding:6px 12px!important;font-size:13px;background:transparent!important;color:#e7e2d8!important;border:1px solid #ffffff33!important}
+.ck-kind.on{background:#fff!important;color:#1F1B16!important;border-color:#fff!important}
+.ck-actions{display:flex;gap:8px;margin-top:10px;width:100%}
+.ck-btn{flex:1;justify-content:center;border-radius:14px!important;padding:11px 12px!important;font-weight:600;border:0!important}
+.ck-btn.in{background:#E2553A!important;color:#fff!important}
+.ck-btn.out{background:#fff!important;color:#1F1B16!important}
+.ck-btn.break{background:#ffffff1a!important;color:#fff!important;border:1px solid #ffffff33!important}
+.ck-btn.break.on{background:#E9A93B!important;color:#1F1B16!important;border-color:#E9A93B!important}
+.ck-loglink{justify-self:center;display:inline-flex!important;align-items:center;gap:6px;background:transparent!important;border:0!important;color:#cfc8bb!important;font-size:13px;padding:4px 10px!important}
+.ck-loglink .ic{background:currentColor}
+.ck-logbreak{display:block;font-size:11px;color:#8a8478;text-align:right}
+@media(max-width:700px){.ck-panel{position:fixed;left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto}.ck-big{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.ck-panel{animation:none}}
+.ck-where b{font-size:22px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:4px}
