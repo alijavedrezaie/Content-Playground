@@ -1108,3 +1108,14 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
  body[data-view=board] .toolbar #export{display:grid!important;place-items:center}
 }
 @media(max-width:700px){body[data-view=board] .more-menu{left:auto!important;right:0!important}}
+
+/* Card: back one step (round, like delete) and Undo in the toast */
+.pcard .pc-del,.pcard .pc-back{width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;flex:0 0 34px;padding:0!important;border-radius:50%!important;align-self:center}
+.pc-back{display:grid;place-items:center;border:0!important;background:rgba(255,255,255,.7)!important;color:#1F1B16!important;cursor:pointer}
+.pc-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-back:hover{background:#fff!important}
+@media(hover:hover) and (min-width:701px){.pc-back{opacity:0;transition:opacity .15s}.pcard:hover .pc-back,.pcard:focus-within .pc-back{opacity:1}}
+.pc-actions{display:inline-flex;align-items:center;gap:6px}
+#toast.has-action{display:flex;align-items:center;gap:14px}
+#toast .toast-action{background:transparent!important;border:1px solid #ffffff55!important;color:#fff!important;padding:5px 14px!important;font-size:13.5px;font-weight:700;min-height:0;flex:none}
+#toast .toast-action:hover{background:#ffffff1f!important}
