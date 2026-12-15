@@ -82,11 +82,13 @@
  function open(){close();const name=document.getElementById('profileDisplayName')?.textContent.trim()||'Your profile',email=document.getElementById('profileSummaryEmail')?.textContent.trim()||'',av=document.getElementById('profileNavAvatar');
   const m=document.createElement('div');m.id='profileMenu';m.className='pm';m.setAttribute('role','menu');
   m.innerHTML=`<div class="pm-head"><span class="profile-avatar nav-avatar pm-av${av?.classList.contains('has-photo')?' has-photo':''}" style="${av?h(av.getAttribute('style')||''):''}">${av&&!av.classList.contains('has-photo')?h(av.textContent):''}</span><div><b>${h(name)}</b>${email&&email!=='—'?`<small>${h(email)}</small>`:''}</div></div>
+   <button type="button" role="menuitem" data-pm-photo>${ic('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/>')}${av?.classList.contains('has-photo')?'Change photo':'Add photo'}</button>
    ${ITEMS.map(([t,l,i])=>`<button type="button" role="menuitem" data-pm="${t}">${i}${h(l)}</button>`).join('')}
    <hr><button type="button" role="menuitem" data-pm-theme>${ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')}${document.documentElement.classList.contains('dark')?'Light mode':'Dark mode'}</button>
    ${document.getElementById('accountLogout')?`<button type="button" role="menuitem" data-pm-out class="pm-out">${ic('<path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 16l4-4-4-4M14 12H4.5"/>')}Log out</button>`:''}`;
   document.body.appendChild(m);btn.setAttribute('aria-expanded','true');
   m.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>go(b.dataset.pm));
+  m.querySelector('[data-pm-photo]').onclick=()=>{go('profile');document.getElementById('profileAvatarButton')?.click()};
   m.querySelector('[data-pm-theme]').onclick=()=>{close();document.getElementById('themeToggle')?.click()};
   const out=m.querySelector('[data-pm-out]');if(out)out.onclick=()=>{close();document.getElementById('accountLogout')?.click()};
   m.querySelector('button').focus()}

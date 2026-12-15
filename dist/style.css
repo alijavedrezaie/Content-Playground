@@ -1022,3 +1022,8 @@ html.dark #themeToggle .tt-sun{display:block}
 .pm hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .pm .pm-out{color:#B8361C}.pm .pm-out .pm-ic{color:#B8361C}
 html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25)}
+/* Profile page: photo is changed from the avatar at the top, so the duplicate photo row is hidden */
+.profile-photo-row{display:none!important}
+.profile-summary{position:relative}
+.profile-photo-msg{position:absolute;left:0;bottom:-22px;margin:0;font-size:12.5px;color:#6f6a60;white-space:nowrap}
+.profile-photo-msg:empty{display:none}
