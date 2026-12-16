@@ -50,6 +50,14 @@ Lets you send a brand's month to a client who taps Approve, Change or Skip on ea
 
 What a client link can do: only call `planner_signoff_view` and `planner_signoff_answer` with its 64-character code. The code lives only in the link (after `#`, so it is not sent to web servers in logs) and the database stores a SHA-256 hash of it. Links expire after 30 days and can be turned off from the planner. A link shares a frozen copy of titles, ideas, captions, hooks, dates, pillars and shot titles; internal comments, people, notes and uploaded images are left out. The client page is `src/approve.html`; no new redirect URL is needed.
 
+## Invoice share links (Dec 2026)
+
+Invoicing is optional: each person turns it on in Profile > Preferences > Invoicing. Invoices, business details and invoice clients are saved inside the workspace plan, so they need no SQL. Only the client share link does.
+
+1. In SQL Editor (Sympleshot project), run all of `supabase/invoice-links.sql` once, after `schema.sql` and `roles.sql`. It adds `planner_invoice_links` and four functions. Existing tables, policies and Auth settings are not changed.
+
+What an invoice link can do: only call `planner_invoice_view` with its 64-character code, and it returns a frozen copy of that one invoice. The database stores a SHA-256 hash of the code. Owners and Editors can create, refresh and turn off links; Viewers cannot. Links last 180 days and are removed if the workspace or account is deleted. The client page is `src/invoice.html`.
+
 ## Deleting a team workspace
 
 Run `supabase/delete-workspace.sql` once in the SQL Editor. It adds `planner_delete_workspace`, which only the owner of a team workspace can use, and only after typing the workspace's exact name. Private workspaces can't be deleted this way. Deleting removes the workspace's plans, members, invitations and sign-off links, and it cannot be undone.
