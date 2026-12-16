@@ -1234,3 +1234,4 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 #accountGate #forgotPassword,#accountGate #resendConfirmation{background:transparent!important;border:0!important;padding:4px 0!important;min-height:0;color:#6f6a60!important;font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-right:16px}
 #accountGate .account-card #accountMessage{font-size:14px;color:#6f6a60;margin:12px 0 0}
 @media(max-width:560px){#accountGate{padding:20px 14px!important}#accountGate .account-wrap .account-card{padding:30px 22px 26px!important}}
+#accountGate .social-auth[hidden],#accountGate .social-btn[hidden]{display:none!important}
