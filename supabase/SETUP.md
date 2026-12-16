@@ -53,3 +53,22 @@ What a client link can do: only call `planner_signoff_view` and `planner_signoff
 ## Deleting a team workspace
 
 Run `supabase/delete-workspace.sql` once in the SQL Editor. It adds `planner_delete_workspace`, which only the owner of a team workspace can use, and only after typing the workspace's exact name. Private workspaces can't be deleted this way. Deleting removes the workspace's plans, members, invitations and sign-off links, and it cannot be undone.
+
+## Google and Apple sign-in
+
+The sign-in page shows "Continue with Google" / "Continue with Apple" automatically once the provider is switched on in Supabase (Authentication > Sign In / Providers). No code change is needed. Keep client secrets in Supabase only.
+
+Supabase callback URL for both: `https://kzqltjheuwzeswtqptfi.supabase.co/auth/v1/callback`
+
+**Google**
+1. Google Cloud Console > Google Auth Platform: set up Branding (app name Sympleshot, support email, authorized domain `sympleshot.com`), Audience External, then publish the app.
+2. Clients > Create client > Web application. Authorized JavaScript origins: `https://sympleshot.com`. Authorized redirect URIs: the Supabase callback URL above.
+3. In Supabase > Providers > Google: enable it, paste the Client ID and Client secret, then Save.
+
+**Apple** (needs the paid Apple Developer Program)
+1. Certificates, IDs & Profiles > Identifiers: create an App ID with "Sign in with Apple" ticked.
+2. Identifiers > Services IDs: create one (e.g. `com.sympleshot.web`), enable Sign in with Apple, and Configure it. Primary App ID: the one from step 1. Domains: `kzqltjheuwzeswtqptfi.supabase.co`. Return URL: the Supabase callback URL.
+3. Keys: create a key with Sign in with Apple, download the .p8 file once, and note the Key ID and your Team ID.
+4. In Supabase > Providers > Apple: enable it. Client IDs: the Services ID. Secret Key: generate it with the tool on Supabase's "Login with Apple" docs page (Team ID, Key ID, Services ID, .p8). Apple makes this secret expire every 6 months, so set a reminder to make a new one.
+
+Also check Authentication > URL Configuration: Site URL `https://sympleshot.com/src/`, with `https://sympleshot.com/src/` in Redirect URLs.
