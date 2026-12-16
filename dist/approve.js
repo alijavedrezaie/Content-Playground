@@ -45,7 +45,7 @@ function card(c){
  const a=answers[c.id];
  return `<article class="card" data-card="${esc(c.id)}">${c.cover?`<img src="${esc(c.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="body">
  <div class="meta">${c.type?`<span>${esc(c.type)}</span>`:''}${c.date?`<span>${esc(fmt(c.date))}</span>`:''}${c.pillar?`<span>${esc(c.pillar)}</span>`:''}${a?`<span class="status">${esc(labels[a.decision]||'')}</span>`:''}</div>
- <h2>${esc(c.title)}</h2>${c.hook?`<p class="hook">“${esc(c.hook)}”</p>`:''}${c.idea?`<p>${esc(c.idea)}</p>`:''}
+ <h2>${esc(c.title)}</h2>${c.hook?`<p class="hook">“${esc(c.hook)}”</p>`:''}${c.idea?`<p>${esc(c.idea)}</p>`:''}${c.ref&&window.SympleEmbed?.parse(c.ref)?`<div class="label">Reference video</div>${window.SympleEmbed.html(c.ref,{compact:true})}`:''}
  ${c.caption?`<div class="label">Caption</div><p>${esc(c.caption)}</p>`:''}
  ${c.shots?.length?`<div class="label">What we’ll film</div><ul>${c.shots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>
  <div class="actions" role="group" aria-label="Your answer for ${esc(c.title)}">${['approve','change','skip'].map(d=>`<button type="button" class="${d}" data-decide="${d}" aria-pressed="${a?.decision===d}">${{approve:'Approve',change:'Change',skip:'Skip'}[d]}</button>`).join('')}</div>

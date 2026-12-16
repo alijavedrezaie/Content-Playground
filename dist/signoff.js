@@ -9,7 +9,7 @@
  function buildSnapshot({brand,month,monthLabel,shoot},list){
   return {v:1,brand:clip(brand,100),month,monthLabel:clip(monthLabel,40),shootDate:/^\d{4}-\d{2}-\d{2}$/.test(shoot?.date||'')?shoot.date:'',
    cards:list.slice(0,200).map(i=>({id:String(i.id),title:clip(i.title,160)||'Untitled idea',type:clip(i.type,20),date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')?i.date:'',
-    idea:clip(i.concept,1200),caption:clip(i.caption,1500),hook:clip(i.hook,200),pillar:clip(i.pillar,80),cover:httpsOnly(i.previewImage),
+    idea:clip(i.concept,1200),caption:clip(i.caption,1500),hook:clip(i.hook,200),pillar:clip(i.pillar,80),cover:httpsOnly(i.previewImage),ref:httpsOnly(i.reference),
     shots:(i.shots||[]).slice(0,15).map(s=>clip(s.title||s.description,160)).filter(Boolean)}))};
  }
  function summarize(cards,answers){
