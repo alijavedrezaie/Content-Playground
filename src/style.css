@@ -1217,3 +1217,20 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 #accountGate .social-or::before,#accountGate .social-or::after{content:'';display:block;flex:1 1 auto;height:1px;background:#E8E3D8}
 #accountGate .legal-note{font-size:12.5px;color:#8a8478;margin-top:14px}
 #accountGate .legal-note a{color:#6f6a60;text-decoration:underline;text-underline-offset:2px}
+
+/* Simple sign-in: one centered card, no dark side panel */
+#accountGate .account-aside{display:none!important}
+#accountGate{place-items:center;background:#FFF8EC!important}
+#accountGate .account-wrap{grid-template-columns:1fr!important;max-width:460px!important;border-radius:28px;box-shadow:0 24px 60px -28px rgba(31,27,22,.28),0 0 0 1px #EFE8DA}
+#accountGate .account-wrap .account-card{padding:40px 40px 32px!important;text-align:left}
+#accountGate .account-card>.brand,#accountGate .account-card>a:first-child{display:block!important;margin:0 0 26px!important}
+#accountGate .account-card .brand-logo{height:28px!important;width:auto}
+#accountGate .account-card .eyebrow{display:none}
+#accountGate .account-card h1{font-size:30px!important;margin:0 0 6px;letter-spacing:-.02em}
+#accountGate .account-card>.muted{font-size:15px;margin:0 0 4px}
+#accountGate .account-card .filters{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#F4F0E7;border-radius:999px;margin:20px 0 4px}
+#accountGate .account-card .filters button{border:0!important;background:transparent!important;color:#6f6a60!important;justify-content:center;min-height:40px}
+#accountGate .account-card .filters button.selected{background:#fff!important;color:#1F1B16!important;box-shadow:0 1px 3px rgba(31,27,22,.12)}
+#accountGate #forgotPassword,#accountGate #resendConfirmation{background:transparent!important;border:0!important;padding:4px 0!important;min-height:0;color:#6f6a60!important;font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-right:16px}
+#accountGate .account-card #accountMessage{font-size:14px;color:#6f6a60;margin:12px 0 0}
+@media(max-width:560px){#accountGate{padding:20px 14px!important}#accountGate .account-wrap .account-card{padding:30px 22px 26px!important}}
