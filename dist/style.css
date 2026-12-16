@@ -1538,3 +1538,8 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .cv-play,.pc-tile .cv-play{flex:none;aspect-ratio:1/1;min-width:0!important;min-height:0!important;max-width:none;line-height:0;border-radius:50%!important;overflow:hidden}
 .pc-tile .cv-play{width:38px!important;height:38px!important}
 .cardvisual .cv-play{width:44px!important;height:44px!important}
+/* Cover play button: centred without transforms, so press animations can't shift it */
+.cv-play,.pc-tile .cv-play,.cardvisual .cv-play{left:0!important;top:0!important;right:0!important;bottom:0!important;margin:auto!important;transform:none!important;translate:none!important;transition:scale .15s ease,background-color .15s ease!important}
+.cv-play:hover{scale:1.08}
+.cv-play:active{scale:.94}
+@media (prefers-reduced-motion:reduce){.cv-play:hover,.cv-play:active{scale:1}}
