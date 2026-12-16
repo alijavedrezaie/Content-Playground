@@ -215,7 +215,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 </div><div class="mobile-menu" id="mobileMenu" inert><a href="#how">How it works</a><a href="#who">Who it’s for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/src/" data-curtain>Log in</a></div></header>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero" id="try"><div class="wrap">
  <div>
   <span class="kicker">For freelancers and creators who batch-shoot</span>
   <h1 class="split"><span class="ln"><span>Plan the month.</span></span><span class="ln"><span>Shoot it in <span class="gold">one day.</span></span></span></h1>
@@ -223,25 +223,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   <div class="ctas"><a class="btn red" href="/src/#signup" data-curtain>Start free</a><a class="btn light" href="#how">See how it works</a></div>
   <small>Free while in early access. No card needed.</small>
  </div>
- <div class="stage" aria-hidden="true">
-  <img class="laptop" src="assets/planner.jpg" alt="" width="1600" height="1000">
-  <img class="phone" src="assets/shoot-mode.jpg" alt="" width="750" height="1624">
- </div>
-</div></section>
-
-<section class="problem"><div class="wrap">
- <h2>Your plan shouldn’t live in five different places.</h2>
- <p>Ideas in a spreadsheet, approvals buried in WhatsApp, the shot list in your notes app. Sympleshot puts the whole month, from first idea to ready-to-edit, in one simple place.</p>
- <div class="chips"><span>Spreadsheets</span><span>WhatsApp approvals</span><span>Notes app shot lists</span><span>Chasing clients</span></div>
-</div></section>
-
-<section class="try" id="try"><div class="wrap">
- <span class="kicker">Try it · 20 seconds</span>
- <h2>Plan a shoot with Snappy.</h2>
- <p class="try-sub">Three quick steps, no sign-up. This is how a post goes from idea to client yes.</p>
  <div class="try-box" id="tryBox">
   <div class="sn-side">
-   <div class="sn-bubble" id="snBubble" aria-live="polite">Hi, I’m Snappy! Let’s plan a shoot together.</div>
+   <div class="sn-bubble" id="snBubble" aria-live="polite">Hi, I’m Snappy! Try me 👋</div>
    <img class="sn-img" id="snImg" src="assets/snappy/wave.svg" alt="Snappy, a cheerful red clapperboard" width="324" height="386" loading="lazy">
   </div>
   <div class="demo" id="demo">
@@ -282,6 +266,20 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
    </div>
   </div>
   <div class="sn-confetti" id="snConfetti" aria-hidden="true"></div>
+ </div>
+</div></section>
+
+<section class="problem"><div class="wrap">
+ <h2>Your plan shouldn’t live in five different places.</h2>
+ <p>Ideas in a spreadsheet, approvals buried in WhatsApp, the shot list in your notes app. Sympleshot puts the whole month, from first idea to ready-to-edit, in one simple place.</p>
+ <div class="chips"><span>Spreadsheets</span><span>WhatsApp approvals</span><span>Notes app shot lists</span><span>Chasing clients</span></div>
+</div></section>
+
+<section class="showcase"><div class="wrap">
+ <div class="sc-copy"><span class="kicker">The real thing</span><h2>Your whole month on one screen.</h2><p>Plan on your laptop, then run the shoot from your phone. Everything stays in sync.</p></div>
+ <div class="stage" aria-hidden="true">
+  <img class="laptop" src="assets/planner.jpg" alt="" width="1600" height="1000" loading="lazy">
+  <img class="phone" src="assets/shoot-mode.jpg" alt="" width="750" height="1624" loading="lazy">
  </div>
 </div></section>
 
@@ -522,6 +520,38 @@ header nav .btn{white-space:nowrap;width:auto!important;margin-top:0!important}
  .days{grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.sn-img,.idea,.panel,.sn-bubble{animation:none!important;transition:none!important}}
+/* Snappy in the hero */
+.hero .wrap{align-items:center}
+.hero .try-box{grid-template-columns:1fr;gap:4px;max-width:520px;width:100%;margin:0 0 0 auto;padding-bottom:60px;animation:float-in 1.3s var(--expo) .45s both}
+.hero .sn-side{flex-direction:row;align-items:flex-end;justify-content:center;gap:6px}
+.hero .sn-img{width:170px;order:-1}
+.hero .sn-img{filter:drop-shadow(2px 0 0 #FFF8EC) drop-shadow(-2px 0 0 #FFF8EC) drop-shadow(0 2px 0 #FFF8EC) drop-shadow(0 -2px 0 #FFF8EC)}
+.hero .sn-bubble{margin-bottom:70px;max-width:250px;text-align:left}
+.hero .sn-bubble:after{left:-11px;bottom:16px;transform:rotate(135deg) skew(8deg,8deg)}
+.hero .demo{color:var(--ink);box-shadow:0 30px 80px #0008;border-color:#fff}
+.hero .demo .btn{color:#fff}
+.sn-side{position:relative}
+.sn-burst{position:absolute;width:0;height:0;pointer-events:none;z-index:3}
+.sn-burst i{position:absolute;left:-3px;top:0;width:6px;height:22px;border-radius:3px;background:var(--gold);box-shadow:0 0 0 2px var(--ink);transform-origin:50% 0;opacity:0;animation:snRay .65s cubic-bezier(.2,.8,.3,1) forwards}
+.sn-burst i:nth-child(3n+2){background:var(--red)}
+.sn-burst i:nth-child(3n){background:#fff}
+.sn-burst.big i{height:30px;animation-duration:.85s}
+@keyframes snRay{0%{opacity:1;transform:rotate(var(--a)) translateY(34px) scaleY(.2)}45%{opacity:1;transform:rotate(var(--a)) translateY(52px) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(84px) scaleY(.15)}}
+.sn-burst b{position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:snStar .7s cubic-bezier(.3,1.5,.5,1) forwards}
+.sn-burst b:nth-of-type(2n){background:#fff}
+@keyframes snStar{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(0) rotate(0)}40%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.25) rotate(40deg)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4) rotate(90deg)}}
+/* Old hero screenshots, now further down */
+.showcase{background:var(--ink);color:var(--cream);padding:90px 0 0;overflow:hidden}
+.showcase .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.showcase h2{margin:0 0 14px;text-align:left}
+.showcase p{color:#e9e0cf;margin:0 0 40px}
+.showcase .stage{height:480px}
+@media(max-width:900px){
+ .hero .try-box{margin:10px auto 0;padding-bottom:40px}
+ .showcase{padding-top:64px}.showcase .wrap{grid-template-columns:1fr;gap:10px;text-align:center}.showcase h2{text-align:center}.showcase p{margin-bottom:10px}
+}
+@media(max-width:520px){.hero .sn-img{width:112px}.hero .sn-bubble{font-size:15px;margin-bottom:46px}}
+@media(prefers-reduced-motion:reduce){.hero .try-box{animation:none!important}.sn-burst{display:none}}
 </style>
 <script>
 (()=>{const box=document.getElementById('tryBox');if(!box)return;
@@ -548,8 +578,12 @@ header nav .btn{white-space:nowrap;width:auto!important;margin-top:0!important}
  const show=n=>{panels.forEach(p=>{const on=+p.dataset.p===n;p.classList.toggle('on',on);p.classList.toggle('out',!on&&+p.dataset.p<n);p.inert=!on});steps.forEach(li=>{const s=+li.dataset.s;li.classList.toggle('cur',s===n);li.classList.toggle('done',s<n)})};
  const LINES={1:touch?'Drag that idea into Planned, boss. Or just tap it.':'Drag that idea into Planned, boss.',2:'Now pick a shoot day.',3:'Send it to your client for a yes.'};
  const go=n=>{step=n;show(n);if(n<4){pose('point','pop');say(LINES[n]);if(n===1&&!reduce.matches)idea.classList.add('cue')}};
- const win=(el,line,next)=>{clearTimeout(timer);pose('snap','pop');say(line);clap();confetti(el);timer=setTimeout(()=>next(),reduce.matches?900:1300)};
- const finish=()=>{step=4;show(4);pose('celebrate','jump');say('That’s a wrap! Planned, booked and approved.');clap(0,.2);clap(.14,.18);chime();confetti(img,32)};
+ const spark=(big)=>{if(reduce.matches)return;const side=img.parentElement,b=document.createElement('div');b.className='sn-burst'+(big?' big':'');b.style.left=(img.offsetLeft+img.offsetWidth/2)+'px';b.style.top=(img.offsetTop+img.offsetHeight*.3)+'px';
+   for(let k=0;k<12;k++){const r=document.createElement('i');r.style.setProperty('--a',(k*30+(k%2?8:0))+'deg');r.style.animationDelay=(k%2?40:0)+'ms';b.append(r)}
+   [[-1,-1],[1,-1.2],[1.15,.4],[-1.2,.5],[0,-1.5]].forEach(([x,y],k)=>{const st=document.createElement('b');st.style.setProperty('--x',x*(img.offsetWidth*.62)+'px');st.style.setProperty('--y',y*(img.offsetWidth*.5)+'px');st.style.animationDelay=(60+k*45)+'ms';b.append(st)});
+   side.append(b);setTimeout(()=>b.remove(),1100)};
+ const win=(el,line,next)=>{clearTimeout(timer);pose('snap','pop');spark();say(line);clap();confetti(el);timer=setTimeout(()=>next(),reduce.matches?900:1300)};
+ const finish=()=>{step=4;show(4);pose('celebrate','jump');spark(true);say('That’s a wrap! Planned, booked and approved.');clap(0,.2);clap(.14,.18);chime();confetti(img,32)};
  // Step 1: drag (or tap) the idea into Planned
  let drag=null;
  const place=()=>{if(step!==1)return;step=1.5;idea.classList.remove('cue','lift');idea.style.transform='';idea.classList.add('placed');drop.querySelector('.slot').replaceWith(idea);idea.setAttribute('aria-disabled','true');win(idea,'Snap! It’s planned.',()=>go(2))};
@@ -566,13 +600,13 @@ header nav .btn{white-space:nowrap;width:auto!important;margin-top:0!important}
  // Step 3: send for sign-off
  const send=$('snSend'),status=$('snStatus');
  send.addEventListener('click',()=>{if(step!==3)return;step=3.5;send.disabled=true;send.textContent='Sending…';pose('neutral');say('Waiting for Café Luna…');
-   timer=setTimeout(()=>{send.textContent='Sent';status.textContent='✓ Café Luna approved it';clap();confetti(status,22);pose('snap','pop');say('They said yes!');timer=setTimeout(finish,reduce.matches?900:1300)},reduce.matches?400:1100)});
+   timer=setTimeout(()=>{send.textContent='Sent';status.textContent='✓ Café Luna approved it';clap();spark();confetti(status,22);pose('snap','pop');say('They said yes!');timer=setTimeout(finish,reduce.matches?900:1300)},reduce.matches?400:1100)});
  // Play again
  $('snAgain').addEventListener('click',()=>{clearTimeout(timer);const col=idea.closest('.col');if(col===drop){const slot=document.createElement('div');slot.className='slot';slot.textContent='Drop it here';drop.append(slot);box.querySelector('.panel[data-p="1"] .col').insertBefore(idea,box.querySelector('.idea.faint'))}
    idea.classList.remove('placed');idea.removeAttribute('aria-disabled');box.querySelectorAll('.days .pick').forEach(b=>b.classList.remove('pick'));send.disabled=false;send.textContent='Send for sign-off';status.textContent='';go(1);idea.focus({preventScroll:true})});
  // Start when the demo scrolls into view
  show(1);steps[0].classList.add('cur');
- const start=()=>{preload();timer=setTimeout(()=>{if(step===1)go(1)},1400)};
+ const start=()=>{preload();timer=setTimeout(()=>{if(step===1)go(1)},2600)};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();start()}},{threshold:.35});io.observe(box)}else start();
 })();
 </script>
