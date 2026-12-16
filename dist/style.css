@@ -1496,3 +1496,11 @@ html.dark .iv-dialog.iv-doc{background:#F7F3EA}
  .iv-sum>.iv-disc,.iv-sum>.iv-taxrow{grid-column:1/-1}.iv-sum>.iv-disc .iv-pick,.iv-sum>.iv-taxrow .iv-pick{justify-content:flex-start}
  .iv-sum>.iv-disc+b,.iv-sum>.iv-taxrow+b{grid-column:2;margin-top:-6px}
 }
+/* Invoice: plain white, bigger logo */
+.iv-dialog.iv-doc,html.dark .iv-dialog.iv-doc{background:#fff}
+.iv-doc .iv-card{border-color:#E6E6E6}
+.iv-doc .iv-ihead{background:#fff}
+.iv-doc .iv-item:nth-of-type(odd){background:#fff}
+.iv-paper{background:#fff;border:1px solid #E6E6E6}
+.iv-logoside img{max-height:130px;max-width:320px}
+.iv-addlogo{background:#fff!important;border-color:#d6d6d6!important;padding:40px 46px!important}
