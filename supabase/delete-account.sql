@@ -44,6 +44,8 @@ begin
   where d.workspace_id=w.id and d.updated_by=uid and w.owner_id<>uid;
  update public.planner_signoff_links l set created_by=w.owner_id from public.planner_workspaces w
   where l.workspace_id=w.id and l.created_by=uid and w.owner_id<>uid;
+ -- Remove this person's own workspaces first (their plans, members, invites and sign-off links go with them).
+ delete from public.planner_workspaces where owner_id=uid;
  delete from auth.users where id=uid;
 end; $$;
 

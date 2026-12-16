@@ -1266,3 +1266,15 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 .del-account{width:min(560px,calc(100vw - 32px))!important}
 .da-reason{padding:8px 12px;font-size:14px;line-height:1.3}
 @media(min-width:560px){.da-reasons{grid-template-columns:1fr 1fr}}
+
+/* Goodbye screen after deleting an account */
+#goodbye{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:#FFF8EC}
+.gb-card{width:min(460px,100%);background:#fff;border-radius:28px;padding:40px 34px 32px;text-align:center;box-shadow:0 24px 60px -28px rgba(31,27,22,.28),0 0 0 1px #EFE8DA}
+.gb-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#E8F1E4;color:#4F7A3A;display:grid;place-items:center}
+.gb-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gb-card h1{font-size:26px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
+.gb-card p{color:#5d574c;margin:0 0 10px;line-height:1.55}
+.gb-card .gb-small{font-size:14px;color:#8a8478}
+.gb-actions{display:grid;gap:10px;margin-top:22px}
+.gb-btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px!important;font-weight:600;text-decoration:none;border:1px solid #E2DDD2;background:#fff;color:#1F1B16;cursor:pointer;font-size:15.5px}
+.gb-btn.dark{background:#1F1B16;color:#fff;border-color:#1F1B16}
