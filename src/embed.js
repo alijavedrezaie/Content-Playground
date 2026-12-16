@@ -29,12 +29,12 @@
    return {provider:'instagram',open,id:m[2],vertical:true,tall:true,src:`https://www.instagram.com/${kind}/${m[2]}/embed/`}}
   return null}
  const playable=raw=>!!parse(raw)?.src;
- function html(raw,{compact=false}={}){
+ function html(raw,{compact=false,cover=false,thumb=''}={}){
   const v=parse(raw);if(!v)return '';const name=NAMES[v.provider];
   const openLink=`<a class="sym-embed-open" href="${esc(v.open)}" target="_blank" rel="noopener noreferrer">Open on ${name}<span aria-hidden="true"> ↗</span></a>`;
   if(!v.src)return `<div class="sym-embed sym-embed-none">${openLink}<small>This ${name} link can’t play here. Use the full video link to play it inside Sympleshot.</small></div>`;
-  const shape=v.tall?'tall':v.vertical?'vertical':'wide';
-  return `<div class="sym-embed${compact?' compact':''}" data-shape="${shape}" data-provider="${v.provider}"><div class="sym-embed-frame"><button type="button" class="sym-embed-play" data-src="${esc(v.src)}" aria-label="Play the ${name} reference video here">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="sym-embed-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sym-embed-label">Play ${name} video</span></button></div>${openLink}</div>`}
+  const shape=v.tall?'tall':v.vertical?'vertical':'wide',img=/^https:\/\//.test(thumb||'')?thumb:v.thumb;
+  return `<div class="sym-embed${compact?' compact':''}${cover?' cover':''}" data-shape="${shape}" data-provider="${v.provider}"><div class="sym-embed-frame"><button type="button" class="sym-embed-play" data-src="${esc(v.src)}" aria-label="Play the ${name} reference video here">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="sym-embed-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sym-embed-label">Play ${name} video</span></button></div>${openLink}</div>`}
  function play(btn){
   const src=btn.dataset.src;
   if(src?.startsWith('resolve:')){const url=src.slice(8),label=btn.querySelector('.sym-embed-label');if(label)label.textContent='Loading…';
@@ -42,9 +42,9 @@
     .catch(()=>{if(label)label.textContent='This video can’t play here. Use Open on TikTok.'});return}
   if(!/^https:\/\/(www\.youtube-nocookie\.com|www\.tiktok\.com|www\.instagram\.com)\//.test(src||''))return;
   const f=document.createElement('iframe');f.src=src;f.title='Reference video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin';if(/instagram\.com/.test(src))f.setAttribute('scrolling','no');f.loading='eager';f._btn=btn;btn.replaceWith(f)}
+  f.referrerPolicy='strict-origin-when-cross-origin';if(/instagram\.com/.test(src))f.setAttribute('scrolling','no');f.loading='eager';f._btn=btn;const box=btn.closest('.sym-embed');box?.classList.add('playing');btn.replaceWith(f);if(box?.classList.contains('cover')&&box.dataset.shape==='tall')f.style.height=Math.round(f.clientWidth*1.25+230)+'px'}
  // Stop playback when the dialog holding the player closes.
- document.addEventListener('close',e=>{e.target?.querySelectorAll?.('.sym-embed-frame iframe').forEach(f=>{if(f._btn){const l=f._btn.querySelector('.sym-embed-label');if(l&&/Loading/.test(l.textContent))l.textContent='Play video';f.replaceWith(f._btn)}else f.remove()})},true);
+ document.addEventListener('close',e=>{e.target?.querySelectorAll?.('.sym-embed-frame iframe').forEach(f=>{if(f._btn){const l=f._btn.querySelector('.sym-embed-label');if(l&&/Loading/.test(l.textContent))l.textContent='Play video';f.closest('.sym-embed')?.classList.remove('playing');f.replaceWith(f._btn)}else f.remove()})},true);
  document.addEventListener('click',e=>{const b=e.target.closest?.('.sym-embed-play');if(b){e.preventDefault();e.stopPropagation();play(b)}},true);
  const css=`.sym-embed{display:grid;gap:8px;justify-items:start;margin:4px 0;max-width:100%}
 .sym-embed-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
@@ -64,6 +64,20 @@
 .sym-embed-label{position:relative;font:600 13px/1.2 Inter,system-ui,sans-serif;text-shadow:0 1px 6px #0008;padding:0 10px}
 .sym-embed-open{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#C8361C;text-decoration:none}
 .sym-embed-open:hover{text-decoration:underline}
+.sym-embed.cover{display:block;margin:0}
+.sym-embed.cover .sym-embed-frame{border-radius:0;width:100%!important;aspect-ratio:auto;height:auto;border:0;background:#111}
+.sym-embed.cover:not(.playing) .sym-embed-play{position:relative;display:grid;min-height:200px}
+.sym-embed.cover:not(.playing) .sym-embed-play img{position:static;grid-area:1/1;width:100%;max-height:380px;object-fit:cover;opacity:1;display:block}
+.sym-embed.cover:not(.playing) .sym-embed-btn,.sym-embed.cover:not(.playing) .sym-embed-label{grid-area:1/1}
+.sym-embed.cover:not(.playing) .sym-embed-label{align-self:end;margin-bottom:14px}
+.sym-embed.cover:not(.playing) .sym-embed-play:not(:has(img)){aspect-ratio:4/5}
+.sym-embed.cover[data-shape=wide]:not(.playing) .sym-embed-play:not(:has(img)){aspect-ratio:16/9}
+.sym-embed.cover.playing[data-shape=wide] .sym-embed-frame{aspect-ratio:16/9}
+.sym-embed.cover.playing[data-shape=vertical] .sym-embed-frame{display:flex;justify-content:center;background:#000;aspect-ratio:auto;height:auto}
+.sym-embed.cover.playing[data-shape=vertical] .sym-embed-frame iframe{position:relative;width:min(100%,360px);aspect-ratio:9/16;height:auto}
+.sym-embed.cover.playing[data-shape=tall] .sym-embed-frame{display:flex;justify-content:center;background:#fff;padding:12px 0}
+.sym-embed.cover.playing[data-shape=tall] .sym-embed-frame iframe{position:relative;width:min(100%,380px);height:705px;border:1px solid #e6e6e6;border-radius:10px}
+.sym-embed.cover .sym-embed-open{display:inline-block;margin:10px 22px 0}
 .sym-embed-none small{color:#6f665a;font:12px/1.4 Inter,system-ui,sans-serif}`;
  const st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).append(st);
  window.SympleEmbed={parse,playable,html};
