@@ -72,3 +72,7 @@ Supabase callback URL for both: `https://kzqltjheuwzeswtqptfi.supabase.co/auth/v
 4. In Supabase > Providers > Apple: enable it. Client IDs: the Services ID. Secret Key: generate it with the tool on Supabase's "Login with Apple" docs page (Team ID, Key ID, Services ID, .p8). Apple makes this secret expire every 6 months, so set a reminder to make a new one.
 
 Also check Authentication > URL Configuration: Site URL `https://sympleshot.com/src/`, with `https://sympleshot.com/src/` in Redirect URLs.
+
+## Delete my account
+
+Run `supabase/delete-account.sql` once in the SQL Editor. It adds `planner_delete_account` (deletes only the caller's own account, and refuses while a paid plan is still renewing) and the table `planner_account_deletions`, which stores why people left: the reason, an optional note and two counts, with no email or id. To read the answers, open Table Editor > planner_account_deletions.
