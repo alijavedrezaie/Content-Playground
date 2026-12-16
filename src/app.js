@@ -33,7 +33,9 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-play-ref
  const card=b.closest('.card,.pcard'),title=card?.querySelector('h3,h4,.title')?.textContent||'Reference video';
  d.dataset.shape=v.tall?'tall':v.vertical?'vertical':'wide';
  d.innerHTML=`<div class="rl-head"><b>${esc(title)}</b><button type="button" class="close" aria-label="Close">×</button></div>${window.SympleEmbed.html(url)}`;
- d.querySelector('.close').onclick=()=>d.close();d.showModal();d.querySelector('.sym-embed-play')?.click()},true);
+ d.querySelector('.close').onclick=()=>d.close();
+ if(v.tall){const fr=d.querySelector('.sym-embed-frame'),avail=Math.min(innerHeight*0.92,900)-120,w=Math.min(innerWidth*0.94-40,Math.max(340,Math.min(400,(avail-230)/1.25)));fr.style.width=w+'px';fr.style.height=Math.round(w*1.25+230)+'px'}
+ d.showModal();d.querySelector('.sym-embed-play')?.click();d.querySelector('.close').blur()},true);
 function card(i,idea=false){return `<div class="card ${(i.type||'').toLowerCase()}" tabindex="0" role="button" data-${idea?'idea':'item'}="${esc(i.id)}" aria-label="Edit ${esc(i.title)}">${visual(i)}<div class="cardbody"><h3 class="cardtitle">${esc(i.title)}</h3>${!idea&&window.SympleSignoff?SympleSignoff.badge(i):''}${!idea&&i.dueDate?`<span class="due-tag">${esc(i.deal||'Brand deal')} · due ${esc(formatContentDate(i.dueDate))}</span>`:''}<div class="cardmeta"><span>${idea?'Saved inspiration':i.date?formatContentDate(i.date):'No date yet'}</span><span class="pill ${['Ready','Published'].includes(i.status)?'ready':i.status!=='Idea'?'progress':''}">${esc(i.status||'Idea')}</span></div></div></div>`}
 function wireCards(){document.querySelectorAll('[data-item],[data-idea]').forEach(el=>{const run=()=>el.dataset.idea?openIdea(el.dataset.idea):openItem(el.dataset.item);el.onclick=run;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run()}}})}
 function plainText(html){const d=document.createElement('div');d.innerHTML=String(html||'').replace(/<(br|\/p|\/div|\/li)[^>]*>/gi,' ');return (d.textContent||'').replace(/\s+/g,' ').trim()}

@@ -42,16 +42,16 @@
     .catch(()=>{if(label)label.textContent='This video can’t play here. Use Open on TikTok.'});return}
   if(!/^https:\/\/(www\.youtube-nocookie\.com|www\.tiktok\.com|www\.instagram\.com)\//.test(src||''))return;
   const f=document.createElement('iframe');f.src=src;f.title='Reference video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin';f.loading='eager';f._btn=btn;btn.replaceWith(f)}
+  f.referrerPolicy='strict-origin-when-cross-origin';if(/instagram\.com/.test(src))f.setAttribute('scrolling','no');f.loading='eager';f._btn=btn;btn.replaceWith(f)}
  // Stop playback when the dialog holding the player closes.
  document.addEventListener('close',e=>{e.target?.querySelectorAll?.('.sym-embed-frame iframe').forEach(f=>{if(f._btn){const l=f._btn.querySelector('.sym-embed-label');if(l&&/Loading/.test(l.textContent))l.textContent='Play video';f.replaceWith(f._btn)}else f.remove()})},true);
  document.addEventListener('click',e=>{const b=e.target.closest?.('.sym-embed-play');if(b){e.preventDefault();e.stopPropagation();play(b)}},true);
  const css=`.sym-embed{display:grid;gap:8px;justify-items:start;margin:4px 0;max-width:100%}
 .sym-embed-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
 .sym-embed[data-shape=vertical] .sym-embed-frame{width:min(100%,320px);aspect-ratio:9/16}
-.sym-embed[data-shape=tall] .sym-embed-frame{width:min(100%,360px);aspect-ratio:auto;height:620px;background:#fff;border:1px solid #e6e6e6}
+.sym-embed[data-shape=tall] .sym-embed-frame{width:min(100%,360px);aspect-ratio:auto;height:680px;background:#fff;border:1px solid #e6e6e6}
 .sym-embed.compact[data-shape=vertical] .sym-embed-frame{width:min(100%,260px)}
-.sym-embed.compact[data-shape=tall] .sym-embed-frame{width:min(100%,320px);height:560px}
+.sym-embed.compact[data-shape=tall] .sym-embed-frame{width:min(100%,320px);height:630px}
 .sym-embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .sym-embed-play{all:unset;box-sizing:border-box;position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;cursor:pointer;color:#fff;text-align:center;background:linear-gradient(160deg,#2a2622,#11100e)}
 .sym-embed[data-provider=tiktok] .sym-embed-play{background:linear-gradient(160deg,#151515,#000)}
