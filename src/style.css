@@ -1303,3 +1303,13 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 .tr-empty p{margin:8px 0 0}
 @media(max-width:560px){.tr-list li{flex-wrap:wrap}.tr-btns{width:100%;padding-left:48px}.tr-btns button{flex:1}}
 body.view-only #trashEmpty{display:none!important}
+
+/* Contact phone country picker */
+.cc-label>span:first-child{display:block}
+.cc-field{display:flex;gap:8px;margin-top:6px}
+.cc-pick{position:relative;flex:none;display:flex;align-items:center;gap:6px;min-width:96px;padding:0 30px 0 12px;border:1px solid var(--line,#E2DDD2);border-radius:12px;background:#fff;font-weight:600;white-space:nowrap}
+.cc-pick:after{content:'';position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.55}
+.cc-pick:focus-within{outline:3px solid var(--gold,#FFC23D);outline-offset:1px}
+.cc-show{font-size:15px}
+.cc-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0!important;border:0!important}
+.cc-num{flex:1;min-width:0;margin-top:0!important}
