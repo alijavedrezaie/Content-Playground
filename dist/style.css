@@ -1185,3 +1185,33 @@ html.dark .pm .pm-av.has-photo{filter:hue-rotate(180deg) invert(1) contrast(1.25
 .ws-del-field input:focus{outline:none;border-color:#E2553A;box-shadow:0 0 0 4px rgba(226,85,58,.12);background:#fff}
 .ws-del-msg:empty{display:none}
 .cd-delete:disabled{opacity:.45;cursor:not-allowed}
+
+/* Sign in: Google / Apple buttons */
+.social-auth{display:grid;gap:10px;margin:18px 0 4px}
+.social-btn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:1px solid #E2DDD2!important;background:#fff!important;color:#1F1B16!important;border-radius:999px!important;font-weight:600;font-size:15.5px;cursor:pointer}
+.social-btn:hover{background:#FAF8F3!important;border-color:#CFC8B8!important}
+.social-btn:disabled{opacity:.6;cursor:progress}
+.social-btn svg{width:20px;height:20px;flex:none}
+.social-btn[data-provider=apple]{background:#1F1B16!important;color:#fff!important;border-color:#1F1B16!important}
+.social-btn[data-provider=apple]:hover{background:#000!important}
+.social-or{display:flex;align-items:center;gap:12px;margin:8px 0 0;color:#8a8478;font-size:13px}
+.social-or::before,.social-or::after{content:'';flex:1;height:1px;background:#E8E3D8}
+
+/* Sign up: check your email popup */
+.check-email{width:min(440px,calc(100vw - 32px))!important;padding:30px 28px 24px!important}
+.check-email .ce-icon{position:relative;width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:#FDECE6;color:#E2553A;display:grid;place-items:center}
+.check-email .ce-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.check-email .ce-badge{position:absolute;top:2px;right:0;width:20px;height:20px;border-radius:50%;background:#E2553A;color:#fff;font:700 11px/20px 'Inter',sans-serif;border:2px solid #fff}
+.check-email h2{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.check-email p{margin:0 0 6px;color:#5d574c;line-height:1.5}
+.check-email p b{color:#1F1B16;word-break:break-all}
+.ce-steps{text-align:left;margin:16px auto 12px;padding:14px 16px 14px 36px;background:#FAF8F3;border-radius:16px;display:grid;gap:6px;font-size:14.5px;color:#3d3830;max-width:320px}
+.ce-hint{font-size:13px!important;color:#8a8478!important}
+.ce-actions{display:grid;gap:10px;margin-top:16px}
+.ce-actions>*{width:100%;min-height:48px;justify-content:center;display:flex;align-items:center;border-radius:999px!important;font-weight:600;text-decoration:none}
+.ce-actions .ce-link{background:transparent!important;border:0!important;min-height:36px;color:#6f6a60!important;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ce-actions button:disabled{opacity:.55;cursor:default}
+.ce-status{font-size:13px!important;min-height:1em;margin-top:8px!important}
+.ce-status:empty{display:none}
+#accountGate .social-or{display:flex!important;align-items:center;gap:12px;width:100%}
+#accountGate .social-or::before,#accountGate .social-or::after{content:'';display:block;flex:1 1 auto;height:1px;background:#E8E3D8}
