@@ -603,6 +603,10 @@ header nav .btn{white-space:nowrap;width:auto!important;margin-top:0!important}
  // Play again
  $('snAgain').addEventListener('click',()=>{clearTimeout(timer);const col=idea.closest('.col');if(col===drop){const slot=document.createElement('div');slot.className='slot';slot.textContent='Drop it here';drop.append(slot);box.querySelector('.panel[data-p="1"] .col').insertBefore(idea,box.querySelector('.idea.faint'))}
    idea.classList.remove('placed');idea.removeAttribute('aria-disabled');box.querySelectorAll('.days .pick').forEach(b=>b.classList.remove('pick'));send.disabled=false;send.textContent='Send for sign-off';status.textContent='';go(1);idea.focus({preventScroll:true})});
+ // On phones, "How it works" links go to the demo (with room for the sticky top bar)
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#how"]');if(!a||!matchMedia('(max-width:900px)').matches)return;e.preventDefault();
+   const top=()=>{let y=0,el=box;while(el){y+=el.offsetTop;el=el.offsetParent}return y-(document.querySelector('header')?.offsetHeight||70)-12};
+   setTimeout(()=>window.scrollTo({top:top(),behavior:reduce.matches?'auto':'smooth'}),a.closest('#mobileMenu')?60:0);history.replaceState(null,'','#try')});
  // Start when the demo scrolls into view
  show(1);steps[0].classList.add('cur');
  const start=()=>{preload();timer=setTimeout(()=>{if(step===1)go(1)},2600)};
