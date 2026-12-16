@@ -1505,3 +1505,21 @@ html.dark .iv-dialog.iv-doc{background:#F7F3EA}
 .iv-logoside img{max-height:130px;max-width:320px}
 .iv-addlogo{background:#fff!important;border-color:#d6d6d6!important;padding:40px 46px!important}
 html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
+/* Play reference video from a card cover */
+.cardvisual{position:relative}
+.cv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;padding:0!important;border:0!important;border-radius:50%!important;background:#FF4D2Ee6!important;display:grid!important;place-items:center;box-shadow:0 4px 14px #0004;cursor:pointer;transition:transform .15s;z-index:2}
+.cv-play:hover{transform:translate(-50%,-50%) scale(1.1)}
+.cv-play:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cv-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+#refLightbox{width:min(900px,94vw);padding:16px 18px 18px;border-radius:16px}
+#refLightbox[data-shape=vertical],#refLightbox[data-shape=tall]{width:min(420px,94vw)}
+#refLightbox .sym-embed{justify-items:center}
+#refLightbox .sym-embed-frame{margin:0 auto}
+#refLightbox[data-shape=vertical] .sym-embed-frame{width:min(100%,360px)}
+.rl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.rl-head b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-head .close{border:0;font-size:22px;padding:4px 8px}
+.pc-tile{position:relative}.pc-tile .cv-play{width:40px;height:40px}
+#refLightbox[data-shape=vertical] .sym-embed-frame{width:min(100%,360px,calc((88dvh - 100px) * 9 / 16))}
+#refLightbox[data-shape=tall] .sym-embed-frame{height:min(620px,calc(88dvh - 100px))}
+#refLightbox{max-height:94dvh;overflow:auto}
