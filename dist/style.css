@@ -1543,3 +1543,6 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .cv-play:hover{scale:1.08}
 .cv-play:active{scale:.94}
 @media (prefers-reduced-motion:reduce){.cv-play:hover,.cv-play:active{scale:1}}
+.signoff-renew{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:4px 0 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.signoff-renew p{margin:0;flex:1 1 260px}
+.signoff-old{margin-top:6px}.signoff-old>summary{cursor:pointer;font-weight:600;color:#6f665a;margin-bottom:12px}
