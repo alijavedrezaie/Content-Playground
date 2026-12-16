@@ -235,6 +235,56 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  <div class="chips"><span>Spreadsheets</span><span>WhatsApp approvals</span><span>Notes app shot lists</span><span>Chasing clients</span></div>
 </div></section>
 
+<section class="try" id="try"><div class="wrap">
+ <span class="kicker">Try it · 20 seconds</span>
+ <h2>Plan a shoot with Snappy.</h2>
+ <p class="try-sub">Three quick steps, no sign-up. This is how a post goes from idea to client yes.</p>
+ <div class="try-box" id="tryBox">
+  <div class="sn-side">
+   <div class="sn-bubble" id="snBubble" aria-live="polite">Hi, I’m Snappy! Let’s plan a shoot together.</div>
+   <img class="sn-img" id="snImg" src="assets/snappy/wave.svg" alt="Snappy, a cheerful red clapperboard" width="324" height="386" loading="lazy">
+  </div>
+  <div class="demo" id="demo">
+   <div class="demo-top">
+    <ol class="demo-steps" aria-label="Demo progress"><li data-s="1">Plan</li><li data-s="2">Shoot day</li><li data-s="3">Sign-off</li></ol>
+    <button type="button" class="sn-sound" id="snSound" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+   </div>
+   <div class="panels">
+    <div class="panel on" data-p="1">
+     <div class="cols">
+      <div class="col"><h4>Ideas</h4>
+       <button type="button" class="idea" id="snIdea"><span class="tag">Reel</span><b>Latte art in slow-mo</b><small>Café Luna</small></button>
+       <div class="idea faint" aria-hidden="true"><span class="tag">Carousel</span><b>Meet the baristas</b><small>Café Luna</small></div>
+      </div>
+      <div class="col drop" id="snDrop"><h4>Planned</h4><div class="slot">Drop it here</div></div>
+     </div>
+    </div>
+    <div class="panel" data-p="2" inert>
+     <p class="p-label">Pick a shoot day for <b>Latte art in slow-mo</b></p>
+     <div class="days" id="snDays"><button type="button" data-d="Mon 11">Mon<b>11</b></button><button type="button" data-d="Tue 12">Tue<b>12</b></button><button type="button" data-d="Wed 13">Wed<b>13</b></button><button type="button" data-d="Thu 14">Thu<b>14</b></button><button type="button" data-d="Fri 15">Fri<b>15</b></button><button type="button" data-d="Sat 16">Sat<b>16</b></button><button type="button" data-d="Sun 17">Sun<b>17</b></button></div>
+    </div>
+    <div class="panel" data-p="3" inert>
+     <div class="client">
+      <div class="c-head"><span class="c-av">CL</span><div><b>Café Luna</b><small>Client sign-off link</small></div></div>
+      <div class="c-card"><span class="tag">Reel</span><b>Latte art in slow-mo</b><small id="snDayLbl">Shoot day: Thu 14</small></div>
+      <button type="button" class="btn red c-send" id="snSend">Send for sign-off</button>
+      <p class="c-status" id="snStatus" aria-live="polite"></p>
+     </div>
+    </div>
+    <div class="panel" data-p="4" inert>
+     <div class="wrapup">
+      <p class="w-title">That’s a wrap!</p>
+      <ul><li>Planned</li><li id="snDone2">Shoot day booked</li><li>Approved by Café Luna</li></ul>
+      <a class="btn red" href="/src/#signup" data-curtain>Start free</a>
+      <button type="button" class="sn-again" id="snAgain">Play again</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="sn-confetti" id="snConfetti" aria-hidden="true"></div>
+ </div>
+</div></section>
+
 <section class="steps" id="how"><div class="wrap">
  <div class="step">
   <div class="copy"><div class="num">01 · PLAN</div><h3>Plan every brand’s month in one view.</h3>
@@ -388,6 +438,143 @@ header nav .btn{white-space:nowrap;width:auto!important;margin-top:0!important}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
  document.addEventListener('click',e=>{if(m.classList.contains('open')&&(!e.target.closest('header')||e.target.tagName==='HEADER'))set(false)});
  matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
+</script>
+<style>
+/* Snappy demo */
+.try{background:var(--cream);padding:90px 0;text-align:center;overflow:hidden}
+.try h2{margin-bottom:10px}
+.try-sub{color:var(--soft);max-width:560px;margin:0 auto 40px}
+.try-box{position:relative;display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:end;max-width:920px;margin:0 auto;text-align:left}
+.sn-side{position:relative;display:flex;flex-direction:column;align-items:center}
+.sn-img{width:240px;height:auto;display:block;transform-origin:50% 90%}
+.sn-img.pop{animation:snPop .5s cubic-bezier(.3,1.6,.5,1)}
+.sn-img.jump{animation:snJump .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes snPop{0%{transform:scale(1)}35%{transform:scale(1.08,.92)}100%{transform:scale(1)}}
+@keyframes snJump{0%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-3deg)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+.sn-bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 18px;font:800 17px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);max-width:280px;text-align:center;margin-bottom:6px;box-shadow:0 6px 0 #1f1b1614;transition:transform .25s ease,opacity .25s ease}
+.sn-bubble:after{content:'';position:absolute;left:58%;bottom:-13px;width:18px;height:18px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.sn-bubble.swap{transform:scale(.92);opacity:0}
+.demo{background:#fff;border:1px solid #EAE2D2;border-radius:24px;padding:18px;box-shadow:0 24px 60px -30px #1f1b1640;min-height:330px;display:flex;flex-direction:column}
+.demo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.demo-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:s}
+.demo-steps li{counter-increment:s;font-size:13px;font-weight:600;color:var(--muted);background:#F6F1E7;border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:6px;transition:background .3s,color .3s}
+.demo-steps li:before{content:counter(s);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;font-size:11.5px}
+.demo-steps li.cur{background:var(--ink);color:#fff}.demo-steps li.cur:before{color:var(--ink)}
+.demo-steps li.done{background:#E6F0DF;color:#3F6B33}.demo-steps li.done:before{content:'✓';background:#3F6B33;color:#fff}
+.sn-sound{width:38px;height:38px;border-radius:50%;border:1px solid #E5DECF;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.sn-sound svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sn-sound svg path:first-child{fill:currentColor}
+.sn-sound .x{display:none}.sn-sound[aria-pressed=false] .x{display:inline}.sn-sound[aria-pressed=false] .w{display:none}
+.panels{position:relative;flex:1;display:grid}
+.panel{grid-area:1/1;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.out{transform:translateX(-24px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%}
+.col{background:#F8F5EE;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.col h4{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.col.drop{border:2px dashed #D9CFBC;background:#FFFCF6;transition:border-color .2s,background .2s}
+.col.drop.hot{border-color:var(--red);background:#FFF1EC}
+.slot{flex:1;display:grid;place-items:center;color:#B3A891;font-size:14px;font-weight:600;border-radius:12px}
+.idea{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #E7E0D1;border-radius:14px;padding:12px;box-shadow:0 2px 0 #1f1b160d;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s,transform .2s}
+.idea b{font-size:15px;line-height:1.3}.idea small{color:var(--muted);font-size:12.5px}
+.idea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.idea.lift{cursor:grabbing;box-shadow:0 18px 30px -12px #1f1b1659;transform:rotate(-2deg) scale(1.03);transition:box-shadow .2s;z-index:5;position:relative}
+.idea.cue{animation:snCue 1.6s ease-in-out infinite}
+@keyframes snCue{0%,100%{transform:none}50%{transform:translateX(6px)}}
+.idea.faint{opacity:.5;box-shadow:none;cursor:default}
+.idea.placed{cursor:default;border-color:#CFE2C6;background:#F7FBF4}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FFE7E0;color:#C8361C;border-radius:999px;padding:2px 8px}
+.p-label{margin:6px 0 14px;font-size:15.5px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0;border-radius:14px;background:#F8F5EE;border:1px solid #EEE6D6;font-size:12.5px;color:var(--muted);cursor:pointer;transition:background .2s,transform .2s,color .2s}
+.days button b{font-size:19px;color:var(--ink)}
+.days button:hover{background:#FFF1EC;transform:translateY(-2px)}
+.days button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.days button.pick{background:var(--red);border-color:var(--red);color:#fff}.days button.pick b{color:#fff}
+.client{max-width:340px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.c-head{display:flex;align-items:center;gap:10px}.c-head small{display:block;color:var(--muted);font-size:12.5px}
+.c-av{width:38px;height:38px;border-radius:50%;background:#2E4A3A;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.c-card{display:flex;flex-direction:column;gap:3px;background:#F8F5EE;border-radius:14px;padding:12px}
+.c-card small{color:var(--muted)}
+.c-send{justify-content:center;width:100%;margin:0!important}
+.c-send[disabled]{opacity:.7;cursor:default}
+.c-status{margin:0;min-height:24px;font-weight:700;color:#3F6B33;text-align:center}
+.wrapup{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
+.w-title{font:800 28px/1.1 'Bricolage Grotesque',system-ui,sans-serif;margin:0}
+.wrapup ul{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.wrapup li{background:#E6F0DF;color:#3F6B33;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.wrapup li:before{content:'✓ '}
+.wrapup .btn{width:auto!important;margin:0!important;padding:13px 30px}
+.sn-again{all:unset;cursor:pointer;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.sn-confetti{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sn-confetti i{position:absolute;width:9px;height:14px;border-radius:2px}
+@media(max-width:760px){
+ .try{padding:64px 0}
+ .try-sub{margin-bottom:24px}
+ .try-box{grid-template-columns:1fr;gap:6px}
+ .sn-side{flex-direction:row;align-items:flex-end;justify-content:center;gap:4px}
+ .sn-img{width:112px;order:-1}
+ .sn-bubble{font-size:15px;padding:10px 14px;margin-bottom:46px;max-width:220px;text-align:left}
+ .sn-bubble:after{left:-11px;bottom:16px;transform:rotate(135deg) skew(8deg,8deg)}
+ .demo{padding:14px;min-height:300px}
+ .demo-steps{gap:4px}.demo-steps li{padding:5px 8px 5px 5px;font-size:12px;white-space:nowrap;gap:5px}
+ .col{min-height:200px;padding:10px}
+ .days{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.sn-img,.idea,.panel,.sn-bubble{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{const box=document.getElementById('tryBox');if(!box)return;
+ const $=id=>document.getElementById(id),img=$('snImg'),bub=$('snBubble'),idea=$('snIdea'),drop=$('snDrop'),soundBtn=$('snSound'),conf=$('snConfetti');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');const touch=matchMedia('(pointer:coarse)').matches;
+ const POSES=['neutral','wave','point','snap','celebrate'];let preloaded=false;
+ const preload=()=>{if(preloaded)return;preloaded=true;POSES.forEach(p=>{const i=new Image();i.src='assets/snappy/'+p+'.svg'})};
+ let step=1,timer=0;
+ const pose=(p,anim)=>{img.src='assets/snappy/'+p+'.svg';if(anim&&!reduce.matches){img.classList.remove('pop','jump');void img.offsetWidth;img.classList.add(anim)}};
+ const say=t=>{if(reduce.matches){bub.textContent=t;return}bub.classList.add('swap');setTimeout(()=>{bub.textContent=t;bub.classList.remove('swap')},180)};
+ let soundOn=localStorage.getItem('snSound')!=='off',ac=null;
+ const setSound=on=>{soundOn=on;soundBtn.setAttribute('aria-pressed',String(on));soundBtn.setAttribute('aria-label',on?'Sound on':'Sound off');try{localStorage.setItem('snSound',on?'on':'off')}catch(e){}};
+ setSound(soundOn);soundBtn.onclick=()=>setSound(!soundOn);
+ const clap=(when=0,vol=.22)=>{if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+   const t=ac.currentTime+when,len=Math.floor(ac.sampleRate*.12),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);
+   const src=ac.createBufferSource();src.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+   src.connect(f).connect(g).connect(ac.destination);src.start(t)}catch(e){}};
+ const chime=()=>{if(!soundOn||!ac)return;try{[523.25,659.25,783.99].forEach((hz,k)=>{const t=ac.currentTime+.18+k*.09,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55)})}catch(e){}};
+ const confetti=(el,n=18)=>{if(reduce.matches)return;const b=box.getBoundingClientRect(),r=el.getBoundingClientRect(),cx=r.left+r.width/2-b.left,cy=r.top+r.height/2-b.top,cols=['#FF4D2E','#FFC23D','#8FB996','#1F1B16','#FF9C86'];
+   for(let k=0;k<n;k++){const i=document.createElement('i');i.style.left=cx+'px';i.style.top=cy+'px';i.style.background=cols[k%cols.length];conf.append(i);
+    const a=Math.random()*Math.PI*2,v=60+Math.random()*110,dx=Math.cos(a)*v,dy=Math.sin(a)*v-70;
+    i.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+120}px)) rotate(${Math.random()*540-270}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>i.remove()}};
+ const steps=[...box.querySelectorAll('.demo-steps li')],panels=[...box.querySelectorAll('.panel')];
+ const show=n=>{panels.forEach(p=>{const on=+p.dataset.p===n;p.classList.toggle('on',on);p.classList.toggle('out',!on&&+p.dataset.p<n);p.inert=!on});steps.forEach(li=>{const s=+li.dataset.s;li.classList.toggle('cur',s===n);li.classList.toggle('done',s<n)})};
+ const LINES={1:touch?'Drag that idea into Planned, boss. Or just tap it.':'Drag that idea into Planned, boss.',2:'Now pick a shoot day.',3:'Send it to your client for a yes.'};
+ const go=n=>{step=n;show(n);if(n<4){pose('point','pop');say(LINES[n]);if(n===1&&!reduce.matches)idea.classList.add('cue')}};
+ const win=(el,line,next)=>{clearTimeout(timer);pose('snap','pop');say(line);clap();confetti(el);timer=setTimeout(()=>next(),reduce.matches?900:1300)};
+ const finish=()=>{step=4;show(4);pose('celebrate','jump');say('That’s a wrap! Planned, booked and approved.');clap(0,.2);clap(.14,.18);chime();confetti(img,32)};
+ // Step 1: drag (or tap) the idea into Planned
+ let drag=null;
+ const place=()=>{if(step!==1)return;step=1.5;idea.classList.remove('cue','lift');idea.style.transform='';idea.classList.add('placed');drop.querySelector('.slot').replaceWith(idea);idea.setAttribute('aria-disabled','true');win(idea,'Snap! It’s planned.',()=>go(2))};
+ idea.addEventListener('pointerdown',e=>{if(step!==1)return;preload();drag={x:e.clientX,y:e.clientY,moved:false};idea.setPointerCapture(e.pointerId);idea.classList.remove('cue')});
+ idea.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;idea.classList.add('lift');idea.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg) scale(1.03)`;const r=drop.getBoundingClientRect();drop.classList.toggle('hot',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)});
+ const end=e=>{if(!drag)return;const moved=drag.moved,hot=drop.classList.contains('hot');drag=null;drop.classList.remove('hot');
+   if(!moved||hot){place();return}
+   idea.classList.remove('lift');if(reduce.matches){idea.style.transform=''}else{idea.animate([{transform:idea.style.transform},{transform:'none'}],{duration:300,easing:'cubic-bezier(.3,1.3,.5,1)'});idea.style.transform=''}
+   say('Almost! Drop it in the Planned column.')};
+ idea.addEventListener('pointerup',end);idea.addEventListener('pointercancel',end);
+ idea.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&step===1){e.preventDefault();place()}});
+ // Step 2: pick a day
+ $('snDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||step!==2)return;step=2.5;b.classList.add('pick');const d=b.dataset.d;$('snDayLbl').textContent='Shoot day: '+d;$('snDone2').textContent='Shoot day: '+d;win(b,'Booked for '+d+'!',()=>go(3))});
+ // Step 3: send for sign-off
+ const send=$('snSend'),status=$('snStatus');
+ send.addEventListener('click',()=>{if(step!==3)return;step=3.5;send.disabled=true;send.textContent='Sending…';pose('neutral');say('Waiting for Café Luna…');
+   timer=setTimeout(()=>{send.textContent='Sent';status.textContent='✓ Café Luna approved it';clap();confetti(status,22);pose('snap','pop');say('They said yes!');timer=setTimeout(finish,reduce.matches?900:1300)},reduce.matches?400:1100)});
+ // Play again
+ $('snAgain').addEventListener('click',()=>{clearTimeout(timer);const col=idea.closest('.col');if(col===drop){const slot=document.createElement('div');slot.className='slot';slot.textContent='Drop it here';drop.append(slot);box.querySelector('.panel[data-p="1"] .col').insertBefore(idea,box.querySelector('.idea.faint'))}
+   idea.classList.remove('placed');idea.removeAttribute('aria-disabled');box.querySelectorAll('.days .pick').forEach(b=>b.classList.remove('pick'));send.disabled=false;send.textContent='Send for sign-off';status.textContent='';go(1);idea.focus({preventScroll:true})});
+ // Start when the demo scrolls into view
+ show(1);steps[0].classList.add('cur');
+ const start=()=>{preload();timer=setTimeout(()=>{if(step===1)go(1)},1400)};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();start()}},{threshold:.35});io.observe(box)}else start();
+})();
 </script>
 </body>
 </html>

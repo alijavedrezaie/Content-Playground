@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -44 324 386" role="img" aria-label="Snappy"><defs>
+<pattern id="stf5" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+<rect width="26" height="26" fill="#FFF8EC"/><rect width="13" height="26" fill="#1F1B16"/></pattern>
+</defs>
+<ellipse cx="150" cy="318" rx="60" ry="9" fill="#1F1B16" opacity="0.08"/>
+<rect x="33" y="36" width="14" height="8" rx="2" fill="#FFC23D" stroke="#1F1B16" stroke-width="2.5" transform="rotate(20 40 40)"/><rect x="255" y="42" width="14" height="8" rx="2" fill="#8FB996" stroke="#1F1B16" stroke-width="2.5" transform="rotate(-30 262 46)"/><rect x="23" y="146" width="14" height="8" rx="2" fill="#FF4D2E" stroke="#1F1B16" stroke-width="2.5" transform="rotate(45 30 150)"/><rect x="263" y="166" width="14" height="8" rx="2" fill="#FFC23D" stroke="#1F1B16" stroke-width="2.5" transform="rotate(10 270 170)"/><rect x="57" y="92" width="14" height="8" rx="2" fill="#8FB996" stroke="#1F1B16" stroke-width="2.5" transform="rotate(60 64 96)"/><rect x="229" y="96" width="14" height="8" rx="2" fill="#FF4D2E" stroke="#1F1B16" stroke-width="2.5" transform="rotate(-15 236 100)"/><rect x="143" y="10" width="14" height="8" rx="2" fill="#FFC23D" stroke="#1F1B16" stroke-width="2.5" transform="rotate(30 150 14)"/><rect x="101" y="26" width="14" height="8" rx="2" fill="#FF4D2E" stroke="#1F1B16" stroke-width="2.5" transform="rotate(-40 108 30)"/><rect x="189" y="20" width="14" height="8" rx="2" fill="#8FB996" stroke="#1F1B16" stroke-width="2.5" transform="rotate(25 196 24)"/>
+<g transform="translate(0 -22)">
+<path d="M124 230 Q96 250 112 276 Q118 290 104 298" fill="none" stroke="#1F1B16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 230 Q204 250 188 276 Q182 290 196 298" fill="none" stroke="#1F1B16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(104 298) rotate(-20) scale(-1 1)">
+<path d="M-12 -12 Q-14 -2 -12 6 L30 6 Q38 4 36 -6 Q32 -18 14 -16 Q4 -15 -2 -18 Q-10 -19 -12 -12 Z" fill="#FFFFFF" stroke="#1F1B16" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-12 6 L30 6" stroke="#1F1B16" stroke-width="5" stroke-linecap="round"/>
+<path d="M18 -12 Q24 -11 28 -6" fill="none" stroke="#1F1B16" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+</g><g transform="translate(196 298) rotate(20) scale(1 1)">
+<path d="M-12 -12 Q-14 -2 -12 6 L30 6 Q38 4 36 -6 Q32 -18 14 -16 Q4 -15 -2 -18 Q-10 -19 -12 -12 Z" fill="#FFFFFF" stroke="#1F1B16" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-12 6 L30 6" stroke="#1F1B16" stroke-width="5" stroke-linecap="round"/>
+<path d="M18 -12 Q24 -11 28 -6" fill="none" stroke="#1F1B16" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+</g>
+<path d="M82 168 Q56 140 60 92" fill="none" stroke="#1F1B16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M218 168 Q244 140 240 92" fill="none" stroke="#1F1B16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="100" width="140" height="132" rx="16" fill="#FF4D2E" stroke="#1F1B16" stroke-width="6" stroke-linejoin="round"/>
+<path d="M92 220 L208 220" stroke="#1F1B16" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+<rect x="80" y="78" width="140" height="24" rx="5" fill="url(#stf5)" stroke="#1F1B16" stroke-width="6" stroke-linejoin="round"/>
+<g transform="rotate(-36 84 78)">
+<rect x="80" y="54" width="146" height="24" rx="5" fill="url(#stf5)" stroke="#1F1B16" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<circle cx="86" cy="78" r="6" fill="#FFC23D" stroke="#1F1B16" stroke-width="4"/>
+<g transform="translate(60 84) rotate(-10) scale(1 1)"><rect x="-17" y="9" width="34" height="9" rx="4.5" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="-14" y="-30" width="8" height="22" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="-5" y="-34" width="8" height="26" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="4" y="-31" width="8" height="23" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="15" ry="14" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="11" y="-10" width="16" height="8" rx="4" transform="rotate(-25 11 -6)" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/></g><g transform="translate(240 84) rotate(10) scale(-1 1)"><rect x="-17" y="9" width="34" height="9" rx="4.5" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="-14" y="-30" width="8" height="22" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="-5" y="-34" width="8" height="26" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="4" y="-31" width="8" height="23" rx="4" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="15" ry="14" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/><rect x="11" y="-10" width="16" height="8" rx="4" transform="rotate(-25 11 -6)" stroke="#1F1B16" stroke-width="4.5" fill="#FFFFFF" stroke-linejoin="round"/></g>
+<path d="M110 156 Q128 126 146 156" fill="none" stroke="#1F1B16" stroke-width="7" stroke-linecap="round"/><path d="M154 156 Q172 126 190 156" fill="none" stroke="#1F1B16" stroke-width="7" stroke-linecap="round"/><clipPath id="mf5"><path d="M120 188 Q150 196 180 188 Q178 226 150 226 Q122 226 120 188 Z"/></clipPath>
+<path d="M120 188 Q150 196 180 188 Q178 226 150 226 Q122 226 120 188 Z" fill="#1F1B16"/>
+<ellipse cx="150" cy="230" rx="20" ry="14" fill="#FF9C86" clip-path="url(#mf5)"/>
+<path d="M120 188 Q150 196 180 188 Q178 226 150 226 Q122 226 120 188 Z" fill="none" stroke="#1F1B16" stroke-width="4" stroke-linejoin="round"/><ellipse cx="104" cy="190" rx="9" ry="5" fill="#FFC23D" opacity=".7"/><ellipse cx="196" cy="190" rx="9" ry="5" fill="#FFC23D" opacity=".7"/>
+</g></svg>
