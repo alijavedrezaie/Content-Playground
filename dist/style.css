@@ -1566,3 +1566,10 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .pc-sparks i.star{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @keyframes pcSpark{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}25%{opacity:1;transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55)) rotate(calc(var(--rot)*.5)) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 18px)) rotate(var(--rot)) scale(.3)}}
 @media (prefers-reduced-motion:reduce){.pc-celebrate,.pc-celebrate .pc-steps span,.pc-celebrate .pc-steps.full::after{animation:none!important}}
+/* Done cards turn green */
+.pc-steps.full span.on{background:#2E9E5B!important;transition:background-color .5s ease}
+.pc-celebrate .pc-steps.full span{animation:pcGreen 1.1s ease both,pcGlowG 1s .4s ease-out}
+.pc-celebrate .pc-steps.full span:last-child{animation:pcFill .42s cubic-bezier(.3,.7,.3,1) both,pcGreen 1.1s ease both,pcGlowG 1s .4s ease-out}
+@keyframes pcGreen{0%,35%{background:var(--bar)}100%{background:#2E9E5B}}
+@keyframes pcGlowG{0%{box-shadow:0 0 0 0 rgba(46,158,91,0)}35%{box-shadow:0 0 10px 2px rgba(60,200,110,.7)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+.pcard:has(.pc-steps.full) .pc-info b,.pc-donemark{color:#2E9E5B}

@@ -365,7 +365,7 @@ function openTrash(){let d=document.getElementById('trashDialog');if(!d){d=docum
  function burst(card){const bar=card.querySelector('.pc-steps');if(!bar)return;card.classList.remove('pc-celebrate');void card.offsetWidth;card.classList.add('pc-celebrate');setTimeout(()=>card.classList.remove('pc-celebrate'),1600);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const r=bar.getBoundingClientRect(),layer=document.createElement('div');layer.className='pc-sparks';layer.setAttribute('aria-hidden','true');document.body.append(layer);
-  const cols=['#FF4D2E','#FFB020','#FF7A59','#FFD166','#F25C9A'];
+  const cols=['#2E9E5B','#FFB020','#4CD07D','#FFD166','#FF4D2E'];
   for(let n=0;n<34;n++){const sp=document.createElement('i'),x=r.left+r.width*(n<8?1:Math.random()),y=r.top+r.height/2,a=(n<8?-Math.PI*(0.15+Math.random()*0.7):Math.random()*Math.PI*2),d=45+Math.random()*95,star=n%3===0;
    sp.className=star?'star':'';sp.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-14}px;--c:${cols[n%cols.length]};--rot:${Math.round(Math.random()*360)}deg;animation-delay:${380+Math.random()*160}ms`;layer.append(sp)}
   setTimeout(()=>layer.remove(),1700)}
