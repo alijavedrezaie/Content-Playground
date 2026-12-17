@@ -1546,3 +1546,23 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .signoff-renew{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:4px 0 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .signoff-renew p{margin:0;flex:1 1 260px}
 .signoff-old{margin-top:6px}.signoff-old>summary{cursor:pointer;font-weight:600;color:#6f665a;margin-bottom:12px}
+/* Mark as done + celebration */
+.pc-next.pc-done{display:inline-flex;align-items:center;gap:5px}
+.pc-next.pc-done svg,.pc-donemark{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pc-donemark{display:inline-block;vertical-align:-2px;margin-right:4px;color:var(--bar)}
+.pc-steps{position:relative}
+.pc-steps.full::after{content:"";position:absolute;inset:-1px 0;border-radius:999px;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) no-repeat;background-size:40% 100%;background-position:-60% 0;opacity:0}
+.pc-celebrate .pc-steps span:last-child{transform-origin:left center;animation:pcFill .42s cubic-bezier(.3,.7,.3,1) both}
+.pc-celebrate .pc-steps.full::after{animation:pcShine .9s .42s ease-out both}
+.pc-celebrate .pc-steps span{animation:pcGlow 1s .4s ease-out}
+.pc-celebrate .pc-steps span:last-child{animation:pcFill .42s cubic-bezier(.3,.7,.3,1) both,pcGlow 1s .4s ease-out}
+.pc-celebrate{animation:pcPop .6s .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pcFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pcShine{0%{opacity:1;background-position:-60% 0}100%{opacity:1;background-position:160% 0}}
+@keyframes pcGlow{0%{box-shadow:0 0 0 0 rgba(255,77,46,0)}35%{box-shadow:0 0 10px 2px rgba(255,140,60,.75)}100%{box-shadow:0 0 0 0 rgba(255,77,46,0)}}
+@keyframes pcPop{0%{scale:1}40%{scale:1.025}100%{scale:1}}
+.pc-sparks{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.pc-sparks i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;box-shadow:0 0 6px var(--c);border-radius:50%;background:var(--c);opacity:0;animation:pcSpark .85s cubic-bezier(.15,.7,.35,1) both}
+.pc-sparks i.star{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes pcSpark{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}25%{opacity:1;transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55)) rotate(calc(var(--rot)*.5)) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 18px)) rotate(var(--rot)) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.pc-celebrate,.pc-celebrate .pc-steps span,.pc-celebrate .pc-steps.full::after{animation:none!important}}
