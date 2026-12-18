@@ -1589,3 +1589,4 @@ body.pc-dragmode,body.pc-dragmode *{cursor:grabbing!important;user-select:none!i
 [data-filter="Done"]{display:inline-flex;align-items:center;gap:4px}
 [data-filter="Done"] .fcount{opacity:.6;font-weight:600}
 [data-filter="Done"].selected .pc-donemark{color:#5BD08A}
+.done-empty{grid-column:1/-1;margin:8px 0}
