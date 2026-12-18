@@ -1573,3 +1573,9 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 @keyframes pcGreen{0%,35%{background:var(--bar)}100%{background:#2E9E5B}}
 @keyframes pcGlowG{0%{box-shadow:0 0 0 0 rgba(46,158,91,0)}35%{box-shadow:0 0 10px 2px rgba(60,200,110,.7)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
 .pcard:has(.pc-steps.full) .pc-info b,.pc-donemark{color:#2E9E5B}
+/* Move to inspiration library */
+.pcard .pc-lib{display:grid;place-items:center;width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;flex:0 0 34px;padding:0!important;border:0!important;border-radius:50%!important;align-self:center;background:rgba(255,255,255,.7)!important;color:#1F1B16!important;cursor:pointer}
+.pc-lib:hover{background:#fff!important}
+.pc-lib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+@media(hover:hover) and (min-width:701px){.pc-lib{opacity:0;transition:opacity .15s}.pcard:hover .pc-lib,.pcard:focus-within .pc-lib{opacity:1}}
+#editor .dialogfoot .lib-move{margin-right:auto}
