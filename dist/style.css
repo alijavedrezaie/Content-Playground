@@ -1579,3 +1579,10 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .pc-lib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 @media(hover:hover) and (min-width:701px){.pc-lib{opacity:0;transition:opacity .15s}.pcard:hover .pc-lib,.pcard:focus-within .pc-lib{opacity:1}}
 #editor .dialogfoot .lib-move{margin-right:auto}
+/* Drag to reorder planner cards */
+.pcards .pcard[data-item]{touch-action:pan-y}
+@media(hover:hover){.pcards:not(.selecting) .pcard[data-item]{cursor:grab}}
+.pcard.pc-dragging{opacity:.35;transform:none!important;box-shadow:none!important;outline:2px dashed rgba(31,27,22,.25);outline-offset:-2px}
+.pc-ghost{position:fixed!important;z-index:9998;pointer-events:none;margin:0!important;transform:rotate(2deg) scale(1.03)!important;box-shadow:0 24px 48px -12px rgba(31,27,22,.45)!important;transition:none!important;opacity:.97}
+body.pc-dragmode,body.pc-dragmode *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.sort-date{font-size:13px}
