@@ -1586,3 +1586,6 @@ html.dark .sym-embed-frame{filter:invert(1) hue-rotate(180deg)}
 .pc-ghost{position:fixed!important;z-index:9998;pointer-events:none;margin:0!important;transform:rotate(2deg) scale(1.03)!important;box-shadow:0 24px 48px -12px rgba(31,27,22,.45)!important;transition:none!important;opacity:.97}
 body.pc-dragmode,body.pc-dragmode *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .sort-date{font-size:13px}
+[data-filter="Done"]{display:inline-flex;align-items:center;gap:4px}
+[data-filter="Done"] .fcount{opacity:.6;font-weight:600}
+[data-filter="Done"].selected .pc-donemark{color:#5BD08A}
