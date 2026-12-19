@@ -1694,3 +1694,7 @@ html.dark .sched-pick{filter:invert(.9) hue-rotate(180deg)}
  .sched-arrow{transform:rotate(90deg)}.sched.closed .sched-arrow{transform:rotate(-90deg)}
 }
 @media(prefers-reduced-motion:reduce){.cal-wrap,.sched-body,.sched-arrow,.sched-mini{transition:none!important}}
+/* YouTube is red */
+.pcard.pc-youtube{--bg:#FCDCDC;--fg:#1F1B16;--sub:#7A1414;--tile:#E31B1B;--tileink:#fff;--chip:#CC0000;--chipink:#fff;--bar:#CC0000;--barbg:rgba(204,0,0,.18);--line:rgba(204,0,0,.18);--btn:#fff;--btnink:#B00000;box-shadow:0 10px 26px rgba(204,0,0,.12)}
+.cal-ev.k-publish.t-youtube,.sched-card.t-youtube{--k:#D90F0F}
+.t-dot.t-youtube{background:#D90F0F}
