@@ -1590,6 +1590,55 @@ body.pc-dragmode,body.pc-dragmode *{cursor:grabbing!important;user-select:none!i
 [data-filter="Done"] .fcount{opacity:.6;font-weight:600}
 [data-filter="Done"].selected .pc-donemark{color:#5BD08A}
 .done-empty{grid-column:1/-1;margin:8px 0}
+/* Calendar: Ready to schedule panel */
+.cal-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.cal-wrap:has(.sched.closed){grid-template-columns:44px minmax(0,1fr)}
+.cal-main{min-width:0}
+.sched{position:sticky;top:16px;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:14px 12px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;transition:background-color .15s,box-shadow .15s}
+.sched h3{margin:0 0 2px;font:700 15px/1.3 'Inter',sans-serif;padding-right:30px}
+.sched>.sched-body>p.muted{margin:0 0 10px;font-size:12px}
+.sched-body{display:flex;flex-direction:column;min-height:0}
+.sched-toggle{position:absolute;top:10px;right:10px;width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:#fff!important;display:grid;place-items:center;font-size:16px;line-height:1;cursor:pointer}
+.sched.closed{padding:10px 6px;align-items:center}
+.sched.closed .sched-body{display:none}
+.sched.closed .sched-toggle{position:static;display:flex;flex-direction:column;gap:4px;height:auto!important;max-height:none!important;padding:6px 0!important;border-radius:14px!important}
+.sched-count{font:700 12px 'Inter',sans-serif}
+.sched-show{display:inline-flex;gap:2px;background:#F2F1EC;border-radius:999px;padding:3px;margin-bottom:10px;align-self:flex-start}
+.sched-show button{border:0!important;background:transparent!important;border-radius:999px!important;padding:5px 11px!important;font:600 12px 'Inter',sans-serif;min-height:0!important;cursor:pointer;color:#6f665a}
+.sched-show button.on{background:#1F1B16!important;color:#fff!important}
+.sched-list{display:grid;gap:6px;overflow:auto;min-height:0;padding:2px}
+.sched-card{--k:#999;display:grid!important;gap:1px;text-align:left;width:100%;padding:7px 10px!important;border-radius:10px!important;border:0!important;background:color-mix(in srgb,var(--k) 12%,#fff)!important;box-shadow:inset 3px 0 0 var(--k);color:#1F1B16!important;font-size:12.5px;line-height:1.25;cursor:grab;touch-action:pan-y;min-height:0!important}
+.sched-card:hover{background:color-mix(in srgb,var(--k) 22%,#fff)!important}
+.sched-card.t-reel{--k:#E2553A}.sched-card.t-carousel{--k:#6B4FA0}.sched-card.t-post{--k:#D99A2B}.sched-card.t-youtube{--k:#C4302B}.sched-card.t-other{--k:#7A8A7A}
+.sched-type{font:700 10px/1.2 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 75%,#1F1B16)}
+.sched-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sched-empty{font-size:12.5px;color:#6f665a;margin:4px 2px}
+.sched-hint{font-size:11.5px;color:#6f665a;margin:10px 2px 0}.sched-hint .phone{display:none}
+.sched.sched-over{background:#FFF4EF;box-shadow:inset 0 0 0 2px #FF4D2E}
+.cal-cell.sched-over{background:#FFF4EF!important;box-shadow:inset 0 0 0 2px #FF4D2E}
+.cal-grid .cal-ev.k-publish{touch-action:pan-y}
+.sched-dragging{opacity:.35}
+.sched-ghost{position:fixed!important;z-index:9998;pointer-events:none;transform:rotate(2deg);box-shadow:0 14px 28px -8px rgba(31,27,22,.45)!important;opacity:.97}
+body.sched-dragmode,body.sched-dragmode *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.sched-pick{position:fixed;z-index:9999;left:50%;bottom:16px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -10px rgba(31,27,22,.45);padding:14px 14px 16px;color:#1F1B16}
+.sched-pick .sp-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sched-pick .sp-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sched-pick .sp-x{width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:#fff!important;font-size:18px;flex:none}
+.sched-pick p{margin:2px 0 10px;font-size:12px}
+.sp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.sp-wk{font:600 11px 'Inter',sans-serif;color:#8a8275}
+.sp-grid button{aspect-ratio:1;border:0!important;border-radius:50%!important;background:#F4F3EE!important;padding:0!important;min-height:0!important;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.sp-grid button:hover,.sp-grid button:focus-visible{background:#FF4D2E!important;color:#fff!important}
+html.dark .sched-pick{filter:invert(.9) hue-rotate(180deg)}
+@media(max-width:900px){
+ .cal-wrap,.cal-wrap:has(.sched.closed){grid-template-columns:minmax(0,1fr)}
+ .sched{position:relative;top:auto;max-height:none;padding:12px}
+ .sched.closed{align-items:stretch}
+ .sched.closed .sched-toggle{flex-direction:row;justify-content:center;width:100%!important;padding:6px!important}
+ .sched-list{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}
+ .sched-card{flex:0 0 auto;width:auto!important;max-width:200px;cursor:pointer;scroll-snap-align:start}
+ .sched-hint .desk{display:none}.sched-hint .phone{display:inline}
+}
 </style></head><body><div id="curtain" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -700 5406 856'%3E%3Cg transform='scale%281%2C-1%29'%3E%3Cpath transform='translate%280 0%29' d='M267 -14Q214 -14 168.5 -3.5Q123 7 89.5 30.0Q56 53 38.5 91.5Q21 130 24 185L165 197Q167 164 180.0 142.5Q193 121 216.0 111.0Q239 101 272 101Q303 101 325.5 111.5Q348 122 348 147Q348 160 340.0 168.5Q332 177 310.5 184.5Q289 192 248 202Q197 215 156.0 228.0Q115 241 86.0 259.0Q57 277 42.0 303.5Q27 330 27 369Q27 424 56.5 462.5Q86 501 138.0 521.5Q190 542 258 542Q319 542 372.0 523.0Q425 504 455.5 461.0Q486 418 478 347L340 334Q343 363 332.0 383.5Q321 404 300.0 414.5Q279 425 249 425Q215 425 196.5 412.5Q178 400 178 381Q178 366 189.5 355.5Q201 345 225.5 337.5Q250 330 289 321Q323 314 360.0 303.0Q397 292 429.0 273.5Q461 255 481.0 225.0Q501 195 501 149Q501 100 474.0 63.0Q447 26 395.0 6.0Q343 -14 267 -14Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%28489 0%29' d='M225 -156Q195 -156 159.0 -151.0Q123 -146 87.0 -135.0Q51 -124 20 -107L57 56Q93 22 137.5 8.0Q182 -6 217 -6Q266 -6 299.5 13.5Q333 33 350.0 70.5Q367 108 367 162V254H358Q356 184 335.5 139.5Q315 95 280.0 74.0Q245 53 199 53Q142 53 104.5 82.0Q67 111 48.0 169.0Q29 227 29 314V528H190V356Q190 271 208.0 232.0Q226 193 265 193Q285 193 300.5 203.5Q316 214 326.0 235.5Q336 257 341.0 289.5Q346 322 346 365V528H507V156Q507 102 496.0 54.5Q485 7 463.0 -31.5Q441 -70 407.5 -98.0Q374 -126 328.5 -141.0Q283 -156 225 -156Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%281000 0%29' d='M36 0V293V528H173V313H181Q188 397 208.5 447.0Q229 497 263.5 519.5Q298 542 346 542Q396 542 427.0 517.5Q458 493 473.0 442.5Q488 392 487 313H495Q502 396 524.0 446.0Q546 496 582.0 519.0Q618 542 667 542Q708 542 738.0 527.0Q768 512 788.5 482.0Q809 452 819.0 406.5Q829 361 829 300V0H667V286Q667 324 660.5 349.5Q654 375 641.0 387.5Q628 400 608 400Q582 400 560.0 376.5Q538 353 524.5 306.0Q511 259 511 187V0H353V290Q353 328 346.5 352.0Q340 376 326.5 388.0Q313 400 293 400Q268 400 246.5 379.5Q225 359 211.5 312.0Q198 265 198 187V0Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%281832 0%29' d='M36 -148V340V528H178V365H185Q196 424 218.0 463.5Q240 503 274.5 522.5Q309 542 358 542Q420 542 463.5 510.5Q507 479 529.5 417.5Q552 356 552 266Q552 169 526.5 107.0Q501 45 457.0 15.5Q413 -14 357 -14Q312 -14 277.5 5.0Q243 24 220.5 63.5Q198 103 189 163H180Q185 134 189.0 102.5Q193 71 195.5 40.5Q198 10 198 -18V-148ZM296 119Q328 119 348.5 139.0Q369 159 378.5 191.5Q388 224 388 260Q388 300 377.5 332.5Q367 365 346.5 384.5Q326 404 296 404Q277 404 259.0 395.5Q241 387 227.0 369.5Q213 352 204.5 325.0Q196 298 196 260V254Q196 224 202.0 202.0Q208 180 218.0 164.0Q228 148 241.0 138.0Q254 128 268.0 123.5Q282 119 296 119Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%282378 0%29' d='M36 0V700H198V0Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%282584 0%29' d='M287 -14Q212 -14 161.5 7.5Q111 29 80.0 66.5Q49 104 35.5 152.0Q22 200 22 253Q22 310 36.5 362.0Q51 414 81.5 454.5Q112 495 160.5 518.5Q209 542 277 542Q345 542 393.5 518.5Q442 495 471.0 453.0Q500 411 508.5 356.0Q517 301 506 237L123 231V319L382 324L361 273Q367 319 359.5 350.5Q352 382 332.0 398.5Q312 415 277 415Q240 415 218.0 396.0Q196 377 187.0 342.5Q178 308 178 261Q178 180 205.0 143.0Q232 106 288 106Q312 106 328.0 112.0Q344 118 354.0 129.5Q364 141 368.0 157.5Q372 174 371 195L519 187Q522 154 512.5 119.0Q503 84 477.0 54.0Q451 24 404.5 5.0Q358 -14 287 -14Z' fill='%23FFF8EC'/%3E%3Cpath transform='translate%283138 0%29' d='M267 -14Q214 -14 168.5 -3.5Q123 7 89.5 30.0Q56 53 38.5 91.5Q21 130 24 185L165 197Q167 164 180.0 142.5Q193 121 216.0 111.0Q239 101 272 101Q303 101 325.5 111.5Q348 122 348 147Q348 160 340.0 168.5Q332 177 310.5 184.5Q289 192 248 202Q197 215 156.0 228.0Q115 241 86.0 259.0Q57 277 42.0 303.5Q27 330 27 369Q27 424 56.5 462.5Q86 501 138.0 521.5Q190 542 258 542Q319 542 372.0 523.0Q425 504 455.5 461.0Q486 418 478 347L340 334Q343 363 332.0 383.5Q321 404 300.0 414.5Q279 425 249 425Q215 425 196.5 412.5Q178 400 178 381Q178 366 189.5 355.5Q201 345 225.5 337.5Q250 330 289 321Q323 314 360.0 303.0Q397 292 429.0 273.5Q461 255 481.0 225.0Q501 195 501 149Q501 100 474.0 63.0Q447 26 395.0 6.0Q343 -14 267 -14Z' fill='%23FF4D2E'/%3E%3Cpath transform='translate%283627 0%29' d='M36 0V279V700H198V568Q198 547 195.5 512.5Q193 478 188.5 439.0Q184 400 179.5 364.5Q175 329 172 305H181Q190 388 212.0 440.5Q234 493 272.0 517.5Q310 542 364 542Q449 542 490.0 481.5Q531 421 531 299V0H369V292Q369 348 354.0 374.0Q339 400 305 400Q275 400 251.0 377.5Q227 355 212.5 306.0Q198 257 198 179V0Z' fill='%23FF4D2E'/%3E%3Cpath transform='translate%284161 0%29' d='M282 -14Q206 -14 147.0 16.5Q88 47 55.0 108.5Q22 170 22 263Q22 360 56.5 421.5Q91 483 150.5 512.5Q210 542 285 542Q363 542 421.5 511.5Q480 481 512.5 419.5Q545 358 545 264Q545 167 510.5 105.5Q476 44 416.5 15.0Q357 -14 282 -14ZM286 105Q317 105 338.0 122.5Q359 140 370.0 174.0Q381 208 381 255Q381 307 369.0 342.5Q357 378 334.5 397.0Q312 416 280 416Q250 416 229.0 398.5Q208 381 197.0 347.0Q186 313 186 265Q186 189 212.5 147.0Q239 105 286 105Z' fill='%23FF4D2E'/%3E%3Cpath transform='translate%284700 0%29' d='M247 -12Q154 -12 108.5 35.5Q63 83 63 183V402H5V504H8Q70 512 96.0 545.5Q122 579 128 647V649H223V528H344V398H223V198Q223 160 241.5 144.0Q260 128 287 128Q301 128 316.0 132.0Q331 136 344 143V2Q313 -7 289.0 -9.5Q265 -12 247 -12Z' fill='%23FF4D2E'/%3E%3Ccircle cx='5248' cy='118' r='118' fill='%23FF4D2E'/%3E%3C/g%3E%3C/svg%3E" alt=""></div><script>(function(){const html=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C=window.SympleCurtain={go(url){const c=document.getElementById('curtain');if(!c||reduce){location.assign(url);return}try{sessionStorage.setItem('sym-curtain','1')}catch{}c.classList.remove('lift');void c.offsetWidth;c.classList.add('cover');setTimeout(()=>location.assign(url),780)},
 lift(){const c=document.getElementById('curtain');if(!c||!html.classList.contains('curtain-up'))return;c.classList.add('lift');html.classList.remove('curtain-up');html.classList.add('curtain-lifting');setTimeout(()=>{c.classList.remove('lift');html.classList.remove('curtain-lifting')},1000)}};
@@ -3099,12 +3148,12 @@ window.SympleInvoices=(()=>{
   while(cells.length%7)cells.push('<div class="cal-cell pad" aria-hidden="true"></div>');
   const counts={shoot:0,edit:0,publish:0,due:0};list.forEach(e=>counts[e.kind]++);
   const agenda=list.length?Object.keys(by).sort().map(iso=>{const dt=new Date(iso+'T12:00:00');return `<div class="cal-aday${iso===today?' today':''}"><div class="cal-adate"><b>${dt.getDate()}</b><span>${h(dt.toLocaleDateString(undefined,{weekday:'short'}))}</span></div><div class="cal-aevs">${by[iso].map(e=>chip(e,all)).join('')}</div></div>`}).join(''):'';
-  $('#content').innerHTML=`<div class="cal-head">
+  $('#content').innerHTML=`<div class="cal-wrap">${window.SympleSchedule?SympleSchedule.panel(all):''}<div class="cal-main"><div class="cal-head">
     <div class="cal-legend">${['shoot','edit','publish','due'].map(k=>`<span class="lg k-${k}"><i></i>${KIND[k]} <b>${counts[k]}</b></span>`).join('')}</div>
     <div class="cal-scope" role="group" aria-label="Show"><button type="button" data-cal-scope="brand" aria-pressed="${!all}" class="${!all?'on':''}">${h(client().name)}</button><button type="button" data-cal-scope="all" aria-pressed="${all}" class="${all?'on':''}">All brands</button></div></div>
    <div class="cal-grid" role="grid" aria-label="${h(first.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}">${wk.map(w=>`<div class="cal-wk" role="columnheader">${h(w)}</div>`).join('')}${cells.join('')}</div>
    <div class="cal-agenda">${agenda||'<p class="muted cal-empty">Nothing dated this month yet.</p>'}</div>
-   ${list.length?'':`<div class="note cal-tip">Add a <b>publish date</b> or an <b>Edit by</b> date to any content brief, or set the <b>shoot date</b> on Shoot day, and it appears here automatically.</div>`}`;
+   ${list.length?'':`<div class="note cal-tip">Add a <b>publish date</b> or an <b>Edit by</b> date to any content brief, or set the <b>shoot date</b> on Shoot day, and it appears here automatically.</div>`}</div></div>`;window.SympleSchedule?.wire(all);
   document.querySelectorAll('[data-cal-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.calScope;try{localStorage.setItem('sym-cal-scope',scope)}catch{}render()});
   const wire=root=>{
    root.querySelectorAll('[data-cal-item]').forEach(b=>b.onclick=()=>{const it=state.items.find(i=>i.id===b.dataset.calItem);if(!it)return;if(it.clientId!==clientId){clientId=it.clientId;save()}openItem(it.id)});
@@ -3122,6 +3171,53 @@ window.SympleInvoices=(()=>{
   if(!render.bound){render.bound=true;document.addEventListener('click',e=>{if(!e.target.closest?.('.cal-menu'))document.querySelector('.cal-menu')?.remove()});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.cal-menu')?.remove()})}
  }
  window.SympleCalendar={render,events};
+})();
+
+// Calendar scheduling panel: this month's cards with no publish date, dragged onto a day to set it.
+(function(){
+ 'use strict';
+ const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const DAY=/^\d{4}-\d{2}-\d{2}$/,LABEL={YouTube:'YouTube'};
+ let show='done',closed=false;try{show=localStorage.getItem('sym-sched-show')||'done';closed=localStorage.getItem('sym-sched-closed')==='1'}catch{}
+ const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ function pool(all){return state.items.filter(i=>i.month===month&&(all||i.clientId===clientId)&&!DAY.test(i.date||''))}
+ function panel(all){const list=pool(all),done=list.filter(i=>i.status==='Published'),shown=(show==='all'?list:done).slice().sort((a,b)=>(a.lineup??1e9)-(b.lineup??1e9));
+  const brands=Object.fromEntries(state.clients.map(c=>[c.id,c.name]));
+  return `<aside class="sched${closed?' closed':''}" data-sched-drop aria-label="Ready to schedule">
+   <button type="button" class="sched-toggle" data-sched-toggle aria-expanded="${!closed}" title="${closed?'Show':'Hide'} cards to schedule">${closed?`<span class="sched-count">${shown.length}</span>›`:'‹'}</button>
+   <div class="sched-body"><h3>Ready to schedule</h3><p class="muted">${show==='all'?'Cards':'Done cards'} with no publish date · ${shown.length}</p>
+   <div class="sched-show" role="group" aria-label="Show"><button type="button" data-sched-show="done" class="${show==='done'?'on':''}" aria-pressed="${show==='done'}">Done</button><button type="button" data-sched-show="all" class="${show==='all'?'on':''}" aria-pressed="${show==='all'}">All cards</button></div>
+   <div class="sched-list">${shown.map(i=>`<button type="button" class="sched-card t-${h((i.type||'Post').toLowerCase())}" data-sched-item="${h(i.id)}" title="Drag onto a day to set the publish date"><span class="sched-type">${h(LABEL[i.type]||i.type||'Post')}${all?` · ${h(brands[i.clientId]||'')}`:''}</span><span class="sched-title">${h(i.title||'Untitled')}</span></button>`).join('')||`<p class="sched-empty">${show==='done'?(list.length?'No done cards waiting. Switch to All cards to schedule the rest.':'Every card this month has a publish date.'):'Every card this month has a publish date.'}</p>`}</div>
+   <p class="sched-hint"><span class="desk">Drag a card onto a day. Drag a publish chip back here to clear its date.</span><span class="phone">Tap a card, then pick its publish day.</span></p></div></aside>`}
+ function setDate(id,iso){const it=state.items.find(i=>i.id===id);if(!it)return;const was=it.date||'';if(was===(iso||''))return;it.date=iso||'';save();SympleCalendar.render();
+  toast(iso?`“${it.title||'Untitled'}” set to publish ${fmt(iso)}.`:`Publish date cleared for “${it.title||'Untitled'}”.`,{label:'Undo',run:()=>{const x=state.items.find(i=>i.id===id);if(!x)return;x.date=was;save();SympleCalendar.render()}})}
+ function picker(id,anchor){document.querySelector('.sched-pick')?.remove();const [y,mo]=month.split('-').map(Number),days=new Date(y,mo,0).getDate(),lead=(new Date(y,mo-1,1).getDay()+6)%7,it=state.items.find(i=>i.id===id);
+  const d=document.createElement('div');d.className='sched-pick';d.setAttribute('role','dialog');d.setAttribute('aria-label','Pick a publish day');
+  d.innerHTML=`<div class="sp-head"><b>${h(it?.title||'Untitled')}</b><button type="button" class="sp-x" aria-label="Close">×</button></div><p class="muted">Pick its publish day</p><div class="sp-grid">${Array.from({length:7},(_,k)=>`<span class="sp-wk">${h(new Date(2024,0,1+k).toLocaleDateString(undefined,{weekday:'narrow'}))}</span>`).join('')}${'<span></span>'.repeat(lead)}${Array.from({length:days},(_,k)=>{const iso=month+'-'+String(k+1).padStart(2,'0');return `<button type="button" data-sp-day="${iso}">${k+1}</button>`}).join('')}</div>`;
+  document.body.append(d);d.querySelector('.sp-x').onclick=()=>d.remove();d.querySelectorAll('[data-sp-day]').forEach(b=>b.onclick=()=>{d.remove();setDate(id,b.dataset.spDay)});d.querySelector('[data-sp-day]').focus()}
+ // Drag: mouse drags after a small move, touch after a short hold. Works for panel cards and publish chips on the grid.
+ let drag=null,start=null,timer=null;const phone=()=>matchMedia('(max-width:900px)').matches;
+ function begin(src,id,x,y){const r=src.getBoundingClientRect(),g=src.cloneNode(true);g.classList.add('sched-ghost');g.style.cssText=`width:${Math.min(r.width,220)}px;left:${x-20}px;top:${y-16}px`;document.body.append(g);src.classList.add('sched-dragging');document.body.classList.add('sched-dragmode');drag={src,id,g,fromCal:!src.closest('.sched'),over:null};navigator.vibrate?.(10)}
+ function target(x,y){const el=document.elementFromPoint(x,y);return el?.closest('.cal-cell[data-cal-day]')||el?.closest('[data-sched-drop]')}
+ function move(x,y){drag.g.style.left=x-20+'px';drag.g.style.top=y-16+'px';const t=target(x,y);if(t!==drag.over){drag.over?.classList.remove('sched-over');drag.over=t;t?.classList.add('sched-over')}if(y<60)scrollBy(0,-12);else if(y>innerHeight-60)scrollBy(0,12)}
+ function end(){clearTimeout(timer);timer=null;start=null;if(!drag)return;const {src,id,g,over,fromCal}=drag;drag=null;g.remove();src.classList.remove('sched-dragging');document.body.classList.remove('sched-dragmode');over?.classList.remove('sched-over');
+  const kill=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',kill,true);setTimeout(()=>removeEventListener('click',kill,true),350);
+  if(!over)return;if(over.dataset.calDay)setDate(id,over.dataset.calDay);else if(fromCal)setDate(id,'')}
+ let bound=false;
+ function wire(all){
+  document.querySelectorAll('[data-sched-show]').forEach(b=>b.onclick=()=>{show=b.dataset.schedShow;try{localStorage.setItem('sym-sched-show',show)}catch{}SympleCalendar.render()});
+  document.querySelector('[data-sched-toggle]')?.addEventListener('click',()=>{closed=!closed;try{localStorage.setItem('sym-sched-closed',closed?'1':'0')}catch{}SympleCalendar.render()});
+  document.querySelectorAll('[data-sched-item]').forEach(b=>b.onclick=e=>{if(phone())picker(b.dataset.schedItem,b);else{const it=state.items.find(i=>i.id===b.dataset.schedItem);if(it){if(it.clientId!==clientId){clientId=it.clientId;save()}openItem(it.id)}}});
+  if(bound)return;bound=true;
+  document.addEventListener('pointerdown',e=>{if(e.button>0||view!=='calendar'||document.body.classList.contains('view-only'))return;const src=e.target.closest('[data-sched-item],.cal-grid .cal-ev.k-publish[data-cal-item]');if(!src)return;if(src.matches('[data-sched-item]')&&phone())return;
+   start={x:e.clientX,y:e.clientY,src,id:src.dataset.schedItem||src.dataset.calItem,touch:e.pointerType!=='mouse'};if(start.touch)timer=setTimeout(()=>{if(start){begin(start.src,start.id,start.x,start.y);move(start.x,start.y)}},380)});
+  document.addEventListener('pointermove',e=>{if(drag){e.preventDefault();move(e.clientX,e.clientY);return}if(!start)return;const d=Math.hypot(e.clientX-start.x,e.clientY-start.y);if(start.touch){if(d>10){clearTimeout(timer);start=null}return}if(d>6){begin(start.src,start.id,e.clientX,e.clientY);move(e.clientX,e.clientY)}});
+  document.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  document.addEventListener('contextmenu',e=>{if(drag||timer)e.preventDefault()});
+  document.addEventListener('click',e=>{const p=document.querySelector('.sched-pick');if(p&&!p.contains(e.target)&&!e.target.closest('[data-sched-item]'))p.remove()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.sched-pick')?.remove()})}
+ window.SympleSchedule={panel,wire,setDate};
 })();
 
 // Dark mode toggle (saved per device). The <head> script applies it before first paint.
