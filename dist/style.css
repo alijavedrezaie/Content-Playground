@@ -1673,3 +1673,24 @@ html.dark .sched-pick{filter:invert(.9) hue-rotate(180deg)}
 .sched h3{font-size:15.5px}
 .cal-aday{border-color:#D6D2C6}
 .cal-ev.done{opacity:.82}.cal-ev.done .cal-k::after{content:" ✓"}
+/* Schedule panel: smooth open / close */
+.cal-wrap{transition:grid-template-columns .38s cubic-bezier(.2,.8,.2,1)}
+.cal-wrap.sched-closed,.cal-wrap:has(.sched.closed){grid-template-columns:44px minmax(0,1fr)}
+.sched,.sched.closed{width:auto;overflow:hidden;padding:14px 12px;align-items:stretch}
+.sched-body{display:flex!important;width:214px;transition:opacity .22s .14s ease,transform .3s .1s cubic-bezier(.2,.8,.2,1)}
+.sched.closed .sched-body{opacity:0;transform:translateX(-12px);visibility:hidden;position:absolute;transition:opacity .12s ease,transform .2s ease,visibility 0s .12s}
+.sched-toggle,.sched.closed .sched-toggle{position:absolute;top:10px;right:7px;left:auto;display:grid;place-items:center;width:28px!important;height:28px!important;max-height:28px!important;padding:0!important;border-radius:50%!important;flex-direction:row}
+.sched-arrow{display:block;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sched.closed .sched-arrow{transform:rotate(180deg)}
+.sched-mini{position:absolute;top:46px;left:0;right:0;text-align:center;font:800 13px 'Inter',sans-serif;color:#1F1B16;opacity:0;transition:opacity .2s}
+.sched.closed{min-height:76px}
+.sched.closed .sched-mini{opacity:1;transition:opacity .25s .18s}
+@media(max-width:900px){
+ .cal-wrap,.cal-wrap.sched-closed,.cal-wrap:has(.sched.closed){grid-template-columns:minmax(0,1fr)}
+ .sched-body{width:auto}
+ .sched.closed{min-height:52px}
+ .sched-mini{top:16px;left:14px;right:auto;text-align:left}
+ .sched.closed .sched-mini::after{content:" cards ready to schedule";font-weight:600;color:#6f665a}
+ .sched-arrow{transform:rotate(90deg)}.sched.closed .sched-arrow{transform:rotate(-90deg)}
+}
+@media(prefers-reduced-motion:reduce){.cal-wrap,.sched-body,.sched-arrow,.sched-mini{transition:none!important}}

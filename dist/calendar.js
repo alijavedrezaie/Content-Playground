@@ -29,7 +29,7 @@
   while(cells.length%7)cells.push('<div class="cal-cell pad" aria-hidden="true"></div>');
   const counts={shoot:0,edit:0,publish:0,due:0};list.forEach(e=>counts[e.kind]++);
   const agenda=list.length?Object.keys(by).sort().map(iso=>{const dt=new Date(iso+'T12:00:00');return `<div class="cal-aday${iso===today?' today':''}"><div class="cal-adate"><b>${dt.getDate()}</b><span>${h(dt.toLocaleDateString(undefined,{weekday:'short'}))}</span></div><div class="cal-aevs">${by[iso].map(e=>chip(e,all)).join('')}</div></div>`}).join(''):'';
-  $('#content').innerHTML=`<div class="cal-wrap">${window.SympleSchedule?SympleSchedule.panel(all):''}<div class="cal-main"><div class="cal-head">
+  $('#content').innerHTML=`<div class="cal-wrap${window.SympleSchedule?.closed()?' sched-closed':''}">${window.SympleSchedule?SympleSchedule.panel(all):''}<div class="cal-main"><div class="cal-head">
     <div class="cal-legend">${['shoot','edit','publish','due'].map(k=>`<span class="lg k-${k}"><i></i>${KIND[k]} <b>${counts[k]}</b></span>`).join('')}</div>
     <div class="cal-scope" role="group" aria-label="Show"><button type="button" data-cal-scope="brand" aria-pressed="${!all}" class="${!all?'on':''}">${h(client().name)}</button><button type="button" data-cal-scope="all" aria-pressed="${all}" class="${all?'on':''}">All brands</button></div></div>
    <div class="cal-grid" role="grid" aria-label="${h(first.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}">${wk.map(w=>`<div class="cal-wk" role="columnheader">${h(w)}</div>`).join('')}${cells.join('')}</div>
@@ -65,7 +65,7 @@
  function panel(all){const list=pool(all),done=list.filter(i=>i.status==='Published'),shown=(show==='all'?list:done).slice().sort((a,b)=>(a.lineup??1e9)-(b.lineup??1e9));
   const brands=Object.fromEntries(state.clients.map(c=>[c.id,c.name]));
   return `<div class="sched${closed?' closed':''}" role="complementary" data-sched-drop aria-label="Ready to schedule">
-   <button type="button" class="sched-toggle" data-sched-toggle aria-expanded="${!closed}" title="${closed?'Show':'Hide'} cards to schedule">${closed?`<span class="sched-count">${shown.length}</span>›`:'‹'}</button>
+   <button type="button" class="sched-toggle" data-sched-toggle aria-expanded="${!closed}" title="${closed?'Show':'Hide'} cards to schedule"><span class="sched-arrow" aria-hidden="true">‹</span></button><span class="sched-mini" aria-hidden="true">${shown.length}</span>
    <div class="sched-body"><h3>Ready to schedule</h3><p class="muted">${show==='all'?'Cards':'Done cards'} with no publish date · ${shown.length}</p>
    <div class="sched-show" role="group" aria-label="Show"><button type="button" data-sched-show="done" class="${show==='done'?'on':''}" aria-pressed="${show==='done'}">Done</button><button type="button" data-sched-show="all" class="${show==='all'?'on':''}" aria-pressed="${show==='all'}">All cards</button></div>
    <div class="sched-list">${shown.map(i=>`<button type="button" class="sched-card t-${h((i.type||'Post').toLowerCase())}" data-sched-item="${h(i.id)}" title="Drag onto a day to set the publish date"><span class="sched-type">${h(LABEL[i.type]||i.type||'Post')}${all?` · ${h(brands[i.clientId]||'')}`:''}</span><span class="sched-title">${h(i.title||'Untitled')}</span></button>`).join('')||`<p class="sched-empty">${show==='done'?(list.length?'No done cards waiting. Switch to All cards to schedule the rest.':'Every card this month has a publish date.'):'Every card this month has a publish date.'}</p>`}</div>
@@ -87,7 +87,9 @@
  let bound=false;
  function wire(all){
   document.querySelectorAll('[data-sched-show]').forEach(b=>b.onclick=()=>{show=b.dataset.schedShow;try{localStorage.setItem('sym-sched-show',show)}catch{}SympleCalendar.render()});
-  document.querySelector('[data-sched-toggle]')?.addEventListener('click',()=>{closed=!closed;try{localStorage.setItem('sym-sched-closed',closed?'1':'0')}catch{}SympleCalendar.render()});
+  document.querySelector('[data-sched-toggle]')?.addEventListener('click',e=>{const s=e.currentTarget.closest('.sched'),wrap=s.closest('.cal-wrap'),h0=s.offsetHeight;closed=!closed;try{localStorage.setItem('sym-sched-closed',closed?'1':'0')}catch{}
+   s.classList.toggle('closed',closed);wrap.classList.toggle('sched-closed',closed);e.currentTarget.setAttribute('aria-expanded',String(!closed));e.currentTarget.title=(closed?'Show':'Hide')+' cards to schedule';
+   const h1=s.offsetHeight;if(h0!==h1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.animate([{height:h0+'px'},{height:h1+'px'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})});
   document.querySelectorAll('[data-sched-item]').forEach(b=>b.onclick=e=>{if(phone())picker(b.dataset.schedItem,b);else{const it=state.items.find(i=>i.id===b.dataset.schedItem);if(it){if(it.clientId!==clientId){clientId=it.clientId;save()}openItem(it.id)}}});
   if(bound)return;bound=true;
   document.addEventListener('pointerdown',e=>{if(e.button>0||view!=='calendar'||document.body.classList.contains('view-only'))return;const src=e.target.closest('[data-sched-item],.cal-grid .cal-ev.k-publish[data-cal-item]');if(!src)return;if(src.matches('[data-sched-item]')&&phone())return;
@@ -98,7 +100,7 @@
   document.addEventListener('contextmenu',e=>{if(drag||timer)e.preventDefault()});
   document.addEventListener('click',e=>{const p=document.querySelector('.sched-pick');if(p&&!p.contains(e.target)&&!e.target.closest('[data-sched-item]'))p.remove()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.sched-pick')?.remove()})}
- window.SympleSchedule={panel,wire,setDate};
+ window.SympleSchedule={panel,wire,setDate,closed:()=>closed};
 })();
 
 // Dark mode toggle (saved per device). The <head> script applies it before first paint.
