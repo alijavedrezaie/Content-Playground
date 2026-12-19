@@ -1639,3 +1639,6 @@ html.dark .sched-pick{filter:invert(.9) hue-rotate(180deg)}
  .sched-card{flex:0 0 auto;width:auto!important;max-width:200px;cursor:pointer;scroll-snap-align:start}
  .sched-hint .desk{display:none}.sched-hint .phone{display:inline}
 }
+.sched{position:sticky;inset:auto;width:auto;min-width:0;box-sizing:border-box}
+.sched.closed{width:44px}
+@media(max-width:900px){.sched,.sched.closed{width:auto}}
